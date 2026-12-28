@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '../../lib/supabase';
@@ -58,6 +58,53 @@ function PublishStudioContent() {
   ]);
 
   const [showBulkImport, setShowBulkImport] = useState(false);
+    const jsonInputRef = useRef<HTMLInputElement>(null);
+
+  // Charger un livre complet depuis un fichier .json
+  const handleJsonUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const data = JSON.parse(event.target?.result as string);
+
+        // Remplissage automatique des métadonnées et du classement
+        if (data.title_ar) setTitleAr(data.title_ar);
+        if (data.title_phonetic) setTitlePhonetic(data.title_phonetic);
+        if (data.title_fr) setTitleFr(data.title_fr);
+        if (data.title_en) setTitleEn(data.title_en);
+        if (data.author_name) setAuthorName(data.author_name);
+        if (data.collection_id) setCollectionId(data.collection_id);
+        if (data.sub_collection) setSubCollection(data.sub_collection);
+        if (data.sub_section) setSubSection(data.sub_section);
+
+        // Remplissage de tous les vers (Arabe, Phonétique, FR, EN)
+        if (Array.isArray(data.verses) && data.verses.length > 0) {
+          const importedVerses: DraftVerse[] = data.verses.map((v: Record<string, string>, index: number) => ({
+            id: `${Date.now()}-${index}`,
+            arabic_sadr: v.arabic_sadr || '',
+            arabic_ajuz: v.arabic_ajuz || '',
+            phonetic_sadr: v.phonetic_sadr || '',
+            phonetic_ajuz: v.phonetic_ajuz || '',
+            translation_fr: v.translation_fr || '',
+            translation_en: v.translation_en || '',
+          }));
+          setVerses(importedVerses);
+          setShowBulkImport(false);
+          setErrorMsg(null);
+        } else {
+          setErrorMsg('Le fichier JSON ne contient aucun tableau "verses".');
+        }
+      } catch {
+        setErrorMsg("Erreur : Le fichier sélectionné n'est pas un JSON valide.");
+      }
+    };
+    reader.readAsText(file, 'UTF-8');
+    e.target.value = '';
+  };
+
   const [bulkArabicText, setBulkArabicText] = useState('');
   const [isPublishing, setIsPublishing] = useState(false);
   const [isGeneratingAI, setIsGeneratingAI] = useState(false);
@@ -609,6 +656,32 @@ function PublishStudioContent() {
                 >
                   Découper automatiquement en vers
                 </button>
+                <div className="flex flex-wrap items-center gap-3">
+  <input
+    type="file"
+    accept=".json"
+    ref={jsonInputRef}
+    onChange={handleJsonUpload}
+    className="hidden"
+  />
+
+  <button
+    type="button"
+    onClick={() => jsonInputRef.current?.click()}
+    className="border-2 border-amber-700 text-amber-800 hover:bg-amber-700 hover:text-white text-xs font-bold px-4 py-2 rounded-full transition"
+  >
+    Charger fichier JSON
+  </button>
+
+  <button
+    type="button"
+    onClick={handleBulkParse}
+    className="bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold px-4 py-2 rounded-full transition"
+  >
+    Découper automatiquement en vers
+  </button>
+</div>
+
               </div>
             )}
           </section>
