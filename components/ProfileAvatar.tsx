@@ -6,11 +6,11 @@ import styles from "./ProfileAvatar.module.css";
 const bucket="fayda-avatars";
 const path=(id:string)=>id+"/avatar.webp";
 const accepted=["image/jpeg","image/png","image/webp"];
-export function ProfileAvatar({db,id,name,version=0}:{db:SupabaseClient|null;id:string;name:string;version?:number}){
+export function ProfileAvatar({db,id,name,version=0,compact=false}:{db:SupabaseClient|null;id:string;name:string;version?:number;compact?:boolean}){
  const url=db?.storage.from(bucket).getPublicUrl(path(id)).data.publicUrl;
  const source=url?url+"?v="+version:"";
  const [failed,setFailed]=useState("");
- return <span className={styles.avatar}>
+ return <span className={styles.avatar+(compact?" "+styles.compact:"")}>
   {source&&failed!==source?<><span className={styles.initials} aria-hidden="true">{name.trim().slice(0,2).toUpperCase()||"?"}</span><img src={source} alt={"Photo de "+name} loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(source)}/></>:<span aria-label={"Avatar de "+name}>{name.trim().slice(0,2).toUpperCase()||"?"}</span>}
  </span>;
 }

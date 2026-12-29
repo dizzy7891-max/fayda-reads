@@ -46,3 +46,4 @@
  .root label input,.root textarea,.root select{font-size:16px}
  .root .primary,.root .secondary{min-height:44px}
 }
+.activityLabel{display:inline-block;color:#326446;font-weight:700}.authorFacts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:13px;color:#53685a}.authorFacts span{border:1px solid #dce5d9;border-radius:9px;padding:8px 11px}.authorFacts strong{font-size:18px;color:#23563f}.commentAuthor{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.commentAuthor button{font-weight:700;color:#23563f;text-align:left}.discussionHeader{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}.discussionHeader label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.discussionHeader select{max-width:100%}

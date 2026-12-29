@@ -8,3 +8,4 @@
 .controls p{font-size:13px;margin:5px 0;color:#23563f}
 .controls .error{color:#9b352b}
 @media(max-width:420px){.editor{gap:10px;padding:13px}.avatar{width:58px;height:58px;font-size:19px}}
+.avatar.compact{width:44px;height:44px;font-size:15px}

@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {followingActivity,notificationMatches,latestEventTime,socialText} from "../lib/social.ts";
+const work=(id,author_id,status="published",published_at="2026-12-01T10:00:00Z")=>({id,author_id,status,published_at,title:id,category:"Poésie",synopsis:"",language:"fr",updated_at:"2026-12-01T10:00:00Z",author:null});
+const event=(story_id,kind,occurred_at)=>({event_key:story_id+occurred_at,kind,story_id,occurred_at,title:story_id});
+const events=[event("a","chapter","2026-12-03T10:00:00Z"),event("a","chapter","2026-12-04T10:00:00Z"),event("b","chapter","2026-12-05T10:00:00Z"),event("c","chapter","2026-12-06T10:00:00Z"),event("a","comment","2026-12-07T10:00:00Z"),event("a","chapter","invalid"),event("d","chapter","2026-11-01T10:00:00Z")];
+const rows=followingActivity([work("a","A"),work("b","B"),work("c","A","draft"),work("d","A")],events,["A"]);
+assert.deepEqual(rows.map(x=>[x.story.id,x.kind]),[["a","chapter"],["a","publication"],["d","publication"]]);
+assert.equal(rows[0].occurredAt,"2026-12-04T10:00:00Z");
+assert.equal(followingActivity([work("a","A")],events,[]).length,0);
+assert.equal(notificationMatches(events[0],"publications"),true);
+assert.equal(notificationMatches(events[4],"interactions"),true);
+assert.equal(notificationMatches(events[4],"editorial"),false);
+assert.equal(notificationMatches(event("a","decision","2026-12-07"),"editorial"),true);
+assert.equal(latestEventTime(events),"2026-12-07T10:00:00Z");
+assert.equal(socialText(" ÉCRITS "), "ecrits");
+assert.equal(socialText("فَــيْضَة"), "فيضة");
+console.log("V3.6 : 10 assertions réussies.");
