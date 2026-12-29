@@ -12,9 +12,11 @@ import {ChallengeAdmin} from "./Challenges";
 import BookManager from "./BookManager";
 import CatalogueAudit from "./CatalogueAudit";
 import PasswordAuth from "./PasswordAuth";
+import AdminMfaGate from "./AdminMfaGate";
+import MemberManager from "./MemberManager";
 
 type Role="admin"|"editor"|"reviewer";
-type Tab="overview"|"corpus"|"import"|"team"|"audit"|"books"|"challenges";
+type Tab="overview"|"corpus"|"import"|"team"|"audit"|"books"|"challenges"|"members";
 type Profile={id:string;display_name:string};
 type Summary={id:string;source_id:string;title:string;collection:string;author:string;status:CorpusRow["status"];updated_at:string};
 type Audit={actor_id:string;from_status:string;to_status:string;created_at:string};
@@ -27,7 +29,7 @@ export default function AdminConsole(){
  useEffect(()=>{if(!configured)return;let stopped=false;let off:(()=>void)|undefined;void import("../lib/supabase").then(({getSupabase})=>{const supabase=getSupabase();if(stopped)return;setDb(supabase);const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,s)=>{if(!stopped){setUser(s?.user||null);setReady(true);}});off=()=>subscription.unsubscribe();}).catch(()=>{if(!stopped){setAuthError("Connexion impossible.");setReady(true);}});return()=>{stopped=true;off?.();};},[]);
  if(!ready)return <main className={styles.root}><h1>Administration</h1><p>Vérification du compte…</p></main>;
  if(!db||!user)return <main className={styles.root}><Link href="/" className={styles.link}><ArrowLeft size={17}/> Bibliothèque</Link><div className={styles.gate}><ShieldCheck size={35}/><h1>Administration FayḍaReads</h1><p>{authError||"Connecte-toi avec ton adresse e-mail et ton mot de passe."}</p><PasswordAuth admin/></div></main>;
- return <StaffDashboard key={user.id} db={db} user={user}/>;
+ return <AdminMfaGate key={user.id} db={db}><StaffDashboard db={db} user={user}/></AdminMfaGate>;
 }
 function StaffDashboard({db,user}:{db:SupabaseClient;user:User}){
  const [role,setRole]=useState<Role|null>(null),[checking,setChecking]=useState(true),[tab,setTab]=useState<Tab>("overview"),[error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[stats,setStats]=useState<Record<string,number>>({}),[rows,setRows]=useState<Summary[]>([]),[filter,setFilter]=useState("all"),[search,setSearch]=useState(""),[page,setPage]=useState(0),[item,setItem]=useState<CorpusRow|null>(null),[verse,setVerse]=useState(0),[dirty,setDirty]=useState(false),[note,setNote]=useState(""),[audit,setAudit]=useState<Audit[]>([]),[filePoems,setFilePoems]=useState<CorpusPoem[]>([]),[fileName,setFileName]=useState(""),[author,setAuthor]=useState(""),[collection,setCollection]=useState("Non classé"),[imported,setImported]=useState(0),[profiles,setProfiles]=useState<Profile[]>([]),[staff,setStaff]=useState<{user_id:string;role:"editor"|"reviewer"}[]>([]),[mods,setMods]=useState<string[]>([]),[teamQuery,setTeamQuery]=useState(""),[selectedUser,setSelectedUser]=useState(""),[assign,setAssign]=useState<"editor"|"reviewer">("editor");
@@ -62,10 +64,11 @@ function StaffDashboard({db,user}:{db:SupabaseClient;user:User}){
  const canEdit=Boolean(item&&["draft","rejected"].includes(item.status)&&["admin","editor"].includes(role));
  const canReview=Boolean(item&&item.status==="pending"&&item.imported_by!==user.id&&item.submitted_by!==user.id&&["admin","reviewer"].includes(role));
  const current=item?.reviewed.verses[verse];
- const nav=[{id:"overview",label:"Vue globale",icon:LayoutDashboard},{id:"corpus",label:"Corpus",icon:BookOpen},{id:"books",label:"Ouvrages",icon:BookOpen},{id:"audit",label:"Contrôle du catalogue",icon:Search},...(["admin","editor"].includes(role)?[{id:"import",label:"Importer JSON",icon:FileUp}]:[]),...(role==="admin"?[{id:"team",label:"Équipe",icon:Users},{id:"challenges",label:"Défis",icon:BookOpen}]:[])] as const;
- return <main className={styles.root}><header className={styles.header}><Link href="/" className={styles.brand}><span>ف</span><div>FayḍaReads<small>Administration</small></div></Link><div className={styles.user}><strong>{roleLabels[role]}</strong><button className={styles.secondary} onClick={()=>void db.auth.signOut()}><LogOut size={16}/> Déconnexion</button></div></header>
+ const nav=[{id:"overview",label:"Vue globale",icon:LayoutDashboard},{id:"corpus",label:"Corpus",icon:BookOpen},{id:"books",label:"Ouvrages",icon:BookOpen},{id:"audit",label:"Contrôle du catalogue",icon:Search},...(["admin","editor"].includes(role)?[{id:"import",label:"Importer JSON",icon:FileUp}]:[]),...(role==="admin"?[{id:"members",label:"Membres",icon:Users},{id:"team",label:"Équipe",icon:Users},{id:"challenges",label:"Défis",icon:BookOpen}]:[])] as const;
+ return <main className={styles.root}><header className={styles.header}><Link href="/" className={styles.brand}><span>ف</span><div>FayḍaReads<small>Administration</small></div></Link><div className={styles.user}><strong>{roleLabels[role]}</strong><Link href="/securite" className={styles.secondary}><ShieldCheck size={16}/> Sécurité</Link><button className={styles.secondary} onClick={()=>void db.auth.signOut()}><LogOut size={16}/> Déconnexion</button></div></header>
  <nav className={styles.nav}>{nav.map(n=><button key={n.id} aria-current={tab===n.id?"page":undefined} className={tab===n.id?styles.active:""} onClick={()=>go(n.id as Tab)}><n.icon size={18}/>{n.label}</button>)}<Link href="/communaute" className={styles.link}>Communauté</Link><Link href="/patrimoine" className={styles.link}>Patrimoine public</Link></nav>
  {error&&<p className={styles.error} role="alert">{error}</p>}{notice&&<p className={styles.notice} role="status">{notice}</p>}
+ {tab==="members"&&role==="admin"&&<MemberManager db={db} userId={user.id}/>}
  {tab==="challenges"&&role==="admin"&&<ChallengeAdmin db={db} userId={user.id}/>}
  {tab==="books"&&<BookManager db={db} role={role} userId={user.id} onOpen={id=>{go("corpus");void open(id);}}/>}
  {tab==="audit"&&<CatalogueAudit db={db}/>}

@@ -11,3 +11,12 @@
 .arabic{text-align:right;word-break:normal;hyphens:none;line-height:2.2;unicode-bidi:plaintext}
 .shell button{min-height:44px}
 @media(max-width:520px){.shell{padding:11px}.passage{padding:15px 12px}.arabic{line-height:2.1}.shell input,.shell select,.shell textarea{font-size:16px}.controls button{min-height:48px}.readerActions button{flex:1}.progress select{width:100%}.shell[data-focus=true]{padding:8px}.shell[data-focus=true] .passage{border-radius:10px;padding:14px 10px}}
+
+/* V3.5 — distinct Arabic scale, reading density and personal markers */
+.shell[data-arabic-size="0"]{--ar:1.5rem}.shell[data-arabic-size="1"]{--ar:1.75rem}.shell[data-arabic-size="2"]{--ar:2rem}.shell[data-arabic-size="3"]{--ar:2.4rem}.shell[data-arabic-size="4"]{--ar:2.8rem}
+.shell[data-spacing=compact] :is(.phonetic,.translation,.body){line-height:1.5}.shell[data-spacing=relaxed] :is(.phonetic,.translation,.body){line-height:2.15}.shell[data-spacing=compact] .arabic{line-height:1.9}.shell[data-spacing=relaxed] .arabic{line-height:2.6}
+.shell[data-typeface=serif] :is(.phonetic,.translation,.body){font-family:Georgia,"Times New Roman",serif}
+.workProgress{flex:1;min-width:120px}.workProgress progress{width:100%;flex:none}
+.searchPanel,.quoteEditor{border:1px solid var(--line);background:var(--card);padding:15px;border-radius:13px;margin:12px 0}.searchPanel input{width:100%;box-sizing:border-box}.searchPanel small{color:var(--muted);font-size:12px}.searchResults{display:grid;gap:5px;margin:10px 0;max-height:250px;overflow-y:auto}.searchResults button{justify-content:space-between;text-align:left}
+.quoteEditor h3{font-size:16px;margin-bottom:10px}.quotePreview{display:grid;gap:16px;text-align:center;white-space:pre-wrap;padding:22px 15px;border:1px solid #c9b47d;outline:1px solid #c9b47d;outline-offset:-7px;margin:12px 0;background:#173e32;color:#fbf6e6;max-height:380px;overflow:auto}.quotePreview[data-palette=paper]{background:#f6efdf;color:#253c30;border-color:#997d45;outline-color:#997d45}.quotePreview[data-palette=night]{background:#19231f;color:#f6f1e7;border-color:#9fb0a0;outline-color:#9fb0a0}.quotePreview p{font-family:var(--font-amiri),Georgia,serif;font-size:1.25rem;line-height:1.75;margin:0}.quotePreview small{font-size:11px}.shell[data-focus=true] :is(.searchPanel,.quoteEditor){display:none}
+@media(max-width:520px){.progress>div{flex:1}.settings{gap:13px}.settings>label{flex:1 1 135px;min-width:0}.settings .group{flex-wrap:wrap}.settings input[type=range]{width:100%}}
