@@ -10,7 +10,7 @@ import {coverIndex} from "../lib/author-studio";
 import { useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import Link from "./SmartLink";
-import { BookOpen, Bookmark, ChevronRight, Compass, Feather, House, LibraryBig, Search, UserRound, Plus, ArrowLeft, Trash2, Check, LogOut, Headphones, Users, Bell } from "lucide-react";
+import { BookOpen, Bookmark, ChevronRight, Compass, Feather, House, LibraryBig, Search, UserRound, Plus, ArrowLeft, Trash2, Check, LogOut, Headphones, Users, Bell, ShieldCheck } from "lucide-react";
 import styles from "./FaydaHome.module.css";
 import {storageKeys,type Position} from "../lib/reading";
 
@@ -60,6 +60,8 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
   const [preview, setPreview] = useState(false);
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
+  const [staffRole,setStaffRole]=useState<{id:string;role:string}|null>(null);
+  const editorialRole=staffRole?.id===user?.id?staffRole?.role:null;
   const [authBusy, setAuthBusy] = useState(false);
   const [notice, setNotice] = useState("");
 
@@ -93,6 +95,13 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
     }).catch(()=>{});
     return()=>{stopped=true;unsubscribe?.()};
   },[mobile.ready]);
+
+  const accountId=user?.id;
+  useEffect(()=>{
+    if(!accountId)return;let stopped=false;
+    void import("../lib/supabase").then(({getSupabase})=>getSupabase().rpc("fayda_editorial_role")).then(r=>{if(!stopped)setStaffRole(!r.error&&["admin","editor","reviewer"].includes(r.data)?{id:accountId,role:r.data}:null);}).catch(()=>{if(!stopped)setStaffRole(null);});
+    return()=>{stopped=true;};
+  },[accountId]);
 
   useEffect(()=>{
     if(!configured||!mobile.ready||!ready||!needsCatalogue)return;
@@ -181,7 +190,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
     <aside className={styles.sidebar}>
       <button className={styles.brand} onClick={() => navigate("home")}><span className={styles.mark}>ف</span><span>FayḍaReads<small>Lire, écrire et transmettre</small></span></button>
       <nav aria-label="Navigation principale">{nav}</nav>
-      <Link href="/communaute" className={styles.catalogueLink}>Communauté <ChevronRight size={16}/></Link>
+      <Link href="/communaute" className={styles.catalogueLink}>Communauté <ChevronRight size={16}/></Link>{editorialRole&&<Link href="/admin" className={styles.staffNav}><ShieldCheck size={18}/>{editorialRole==="admin"?"Administration":"Espace éditorial"}<ChevronRight size={16}/></Link>}
       <div className={styles.sidebarFoot}>Bibliothèque spirituelle<br/>et littéraire</div>
     </aside>
     <main className={styles.main}>
@@ -230,14 +239,15 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
         <p role="status" className={styles.muted}>{loading?"Chargement du catalogue…":`${filtered.length} résultat(s)${error?" · catalogue partiel":""}`}</p>
         {filtered.length?<><div className={styles.books}>{filtered.slice(0,limit).map(tile)}</div>{filtered.length>limit&&<button className={styles.secondary} style={{marginTop:24}} onClick={()=>setLimit(n=>n+48)}>Afficher plus de textes</button>}</>:empty(loading?"Chargement du catalogue…":!configured?"Configure Supabase pour accéder aux textes.":error?"Aucun résultat dans les sources accessibles.":"Aucun texte correspondant.")}</>}
       {page === "library" && <><div className={styles.pageHeading}><h1>Ma bibliothèque</h1></div><p className={styles.muted}>Tes favoris sont conservés sur cet appareil.</p><a href="/hors-connexion/index.html" className={styles.resume}><BookOpen/><div><strong>Ma bibliothèque hors connexion</strong><p>Retrouve les textes enregistrés sur cet appareil.</p></div><ChevronRight/></a>{shelf("Mes favoris", favoriteWorks)}{last && <Link className={styles.resume} href={`/read/${encodeURIComponent(last.slug)}`}><BookOpen/><div><strong>Reprendre la lecture</strong><p>{last.title_phonetic}</p></div><ChevronRight/></Link>}</>}
-      {page === "write" && <><div className={styles.pageHeading}><h1>Mon atelier</h1>{draft ? <button className={styles.secondary} onClick={() => {setDraft(null);setPreview(false);}}><ArrowLeft size={17}/> Mes brouillons</button> : <button className={styles.primary} onClick={() => setDraft(makeDraft())}><Plus size={18}/> Nouveau texte</button>}</div>
-        <p className={styles.muted}>Cet atelier conserve les brouillons sur cet appareil. Pour écrire avec ton compte et soumettre une œuvre à validation, ouvre le nouvel atelier communautaire.</p>
-        <Link href="/communaute?onglet=works" className={styles.primary}>Ouvrir l’atelier communautaire <ChevronRight size={16}/></Link>
+      {page === "write" && <><div className={styles.pageHeading}><h1>Mon atelier</h1></div>
+        {!draft&&<section className={styles.studioEntry}><span className={styles.studioIcon}><Feather size={25}/></span><div><h2>Mes œuvres</h2><p>Écris, retrouve tes œuvres en ligne et soumets-les à validation.</p></div><Link href="/communaute?onglet=works" className={styles.primary}>{user?"Ouvrir mon espace auteur":"Écrire avec mon compte"} <ChevronRight size={16}/></Link></section>}
+        <div className={styles.pageHeading+ " "+styles.localTitle}><h2>Brouillons sur cet appareil</h2>{draft ? <button className={styles.secondary} onClick={() => {setDraft(null);setPreview(false);}}><ArrowLeft size={17}/> Mes brouillons</button> : <button className={styles.secondary} onClick={() => setDraft(makeDraft())}><Plus size={18}/> Nouveau brouillon</button>}</div>
+        {!draft&&<p className={styles.muted}>Ces brouillons ne sont pas publiés. Tu peux les reprendre dans ton espace auteur ou écrire sans compte.</p>}
         {!draft ? <div className={styles.panel}>{drafts.length ? drafts.map(d => <div className={styles.draftRow} key={d.id}><button onClick={() => {setDraft(d);setPreview(false);}}><strong>{d.title || "Sans titre"}</strong><small>{d.category} · {d.chapters.length} chapitre(s)</small></button><button aria-label="Supprimer le brouillon" onClick={() => {if (confirm("Supprimer ce brouillon local ?")) {const next=drafts.filter(x=>x.id!==d.id);if(safeWrite("fayda_v2_drafts",next))setDrafts(next);}}}><Trash2 size={17}/></button></div>) : empty("Commence ton premier texte.")}</div> : <div className={styles.panel}>
           {preview ? <div className={styles.preview}><h2>{draft.title || "Sans titre"}</h2><p>{draft.category}</p>{draft.chapters.map((c,i) => <article key={i} dir="auto"><h3>{c.title}</h3><div>{c.text}</div></article>)}</div> : <><label>Titre de l’œuvre<input value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})} placeholder="Titre de ton œuvre"/></label><label>Catégorie<select value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}>{categories.map(c=><option key={c}>{c}</option>)}</select></label>{draft.chapters.map((c,i)=><div className={styles.chapter} key={i}><label>Titre du chapitre {i+1}<input value={c.title} onChange={e=>editChapter(i,"title",e.target.value)}/></label><label>Texte<textarea dir="auto" value={c.text} onChange={e=>editChapter(i,"text",e.target.value)} placeholder="Commence à écrire…"/></label>{draft.chapters.length>1&&<button className={styles.secondary} onClick={()=>setDraft({...draft,chapters:draft.chapters.filter((_,j)=>j!==i)})}>Retirer ce chapitre</button>}</div>)}<button className={styles.secondary} onClick={()=>setDraft({...draft,chapters:[...draft.chapters,{title:`Chapitre ${draft.chapters.length+1}`,text:""}]})}><Plus size={17}/> Ajouter un chapitre</button></>}
           <div className={styles.formActions}><button className={styles.secondary} onClick={()=>setPreview(!preview)}>{preview?"Modifier":"Prévisualiser"}</button><button className={styles.primary} onClick={saveDraft}><Check size={18}/> Enregistrer</button></div>
         </div>}</>}
-      {page === "profile" && <><div className={styles.pageHeading}><h1>Mon profil</h1></div><div className={styles.panel}>{user ? <><div className={styles.profileLine}><UserRound size={32}/><div><strong>{user.email}</strong><p className={styles.muted}>Compte connecté</p></div></div><button className={styles.secondary} onClick={logout} disabled={authBusy}><LogOut size={17}/> Déconnexion</button></>:<><h2>Se connecter</h2><p className={styles.muted}>Accède à ton compte avec ton e-mail et ton mot de passe.</p><PasswordAuth/></>}</div><Link href="/admin" className={styles.textLink}>Administration éditoriale <ChevronRight size={16}/></Link><Link href="/communaute?onglet=profile" className={styles.textLink}>Mon profil auteur <ChevronRight size={16}/></Link><MobileSettings/><div className={styles.panel}><h2>Sur cet appareil</h2><p>{favorites.length} favori(s) · {drafts.length} brouillon(s)</p></div></>}
+      {page === "profile" && <><div className={styles.pageHeading}><h1>Mon profil</h1></div><div className={styles.panel}>{user ? <><div className={styles.profileLine}><UserRound size={32}/><div><strong>{user.email}</strong><p className={styles.muted}>Compte connecté</p></div></div><button className={styles.secondary} onClick={logout} disabled={authBusy}><LogOut size={17}/> Déconnexion</button></>:<><h2>Se connecter</h2><p className={styles.muted}>Accède à ton compte avec ton e-mail et ton mot de passe.</p><PasswordAuth/></>}</div>{user&&<div className={styles.profileActions}><Link href="/communaute?onglet=profile" className={styles.secondary}><UserRound size={19}/> Mon profil auteur <ChevronRight size={16}/></Link>{editorialRole&&<Link href="/admin" className={styles.primary}><ShieldCheck size={19}/>{editorialRole==="admin"?"Tableau de bord administrateur":"Espace éditorial"}<ChevronRight size={16}/></Link>}</div>}<MobileSettings/><div className={styles.panel}><h2>Sur cet appareil</h2><p>{favorites.length} favori(s) · {drafts.length} brouillon(s)</p></div></>}
       {notice && <div className={styles.notice} role="status">{notice}</div>}
     </main>
     <nav className={styles.mobileNav} aria-label="Navigation mobile">{nav}</nav>

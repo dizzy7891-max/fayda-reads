@@ -122,3 +122,18 @@
 /* Visible password-login entry, also on compact screens. */
 .top .profileButton:has(span){display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:44px;padding:0 12px;border-radius:12px;font-size:12px;font-weight:650;white-space:nowrap}
 @media(max-width:370px){.top .profileButton:has(span){padding:0 8px;font-size:11px;gap:4px}.top .profileButton:has(span) svg{width:17px}}
+
+/* V3.3 — align short views at the top and clarify the author workspace. */
+.main{margin:0 auto}
+.staffNav{display:flex;align-items:center;gap:8px;color:var(--green);font-size:13px;font-weight:650;background:var(--soft);border-radius:10px;padding:12px 10px}
+.staffNav svg:last-child{margin-left:auto}
+.profileActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:15px 0}
+.profileActions a{min-height:44px}
+.studioEntry{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.studioEntry>div{flex:1;min-width:0}
+.studioEntry h2,.localTitle h2{font-size:19px;font-weight:650}
+.studioEntry p{font-size:14px;color:var(--sub);margin-top:5px}
+.studioIcon{width:52px;height:52px;flex-shrink:0;border-radius:12px;background:var(--soft);color:var(--green);display:grid;place-items:center}
+.studioEntry a{min-height:44px}
+.localTitle{margin-top:25px}
+@media(max-width:740px){.studioEntry{padding:15px;flex-wrap:wrap}.studioEntry a{width:100%}.profileActions a{width:100%}.localTitle h2{font-size:16px}}
