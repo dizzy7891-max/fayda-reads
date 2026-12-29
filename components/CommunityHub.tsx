@@ -24,7 +24,7 @@ type Tab = "discover"|"works"|"profile"|"following"|"moderation"|"reader"|"autho
 const categories=["Poésie spirituelle","Méditation","Témoignage","Enseignement","Récit"];
 const langs=[["fr","Français"],["ar","Arabe"],["wo","Wolof"],["en","Anglais"]];
 import {configured} from "../lib/supabase-config";
-const summary="id,author_id,title,synopsis,category,language,status,published_at,updated_at,cover_style,challenge_id,author:fayda_profiles(display_name,bio)";
+const summary="id,author_id,title,synopsis,category,language,status,published_at,updated_at,cover_style,challenge_id,author:fayda_profiles!fayda_stories_author_id_fkey(display_name,bio)";
 const statusLabel={draft:"Brouillon",pending:"En attente de validation",published:"Publié",rejected:"À réviser"};
 const fresh=():Editor=>({coverStyle:"auto",title:"",synopsis:"",category:categories[0],language:"fr",chapters:[{title:"Chapitre 1",text:""}]});
 const readLocal=():Editor[]=>{try{return (JSON.parse(localStorage.getItem("fayda_v2_drafts")||"[]") as Editor[]).filter(d=>Array.isArray(d.chapters));}catch{return [];}};

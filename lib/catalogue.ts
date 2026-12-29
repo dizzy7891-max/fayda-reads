@@ -29,7 +29,7 @@ export async function loadCatalogue(db:SupabaseClient,sampleLimit?:number){
  const requests=await Promise.allSettled([
   readPages<Legacy>(async(a,b)=>await db.from("works").select("*,verses(count)").order("created_at",{ascending:false}).order("id").range(a,b),sampleLimit),
   readPages<Editorial>(async(a,b)=>{const r=await db.from("fayda_heritage").select("id,title,author,collection,edition").order("collection").order("title").order("id").range(a,b);if(r.error?.code==="42703")return await db.from("fayda_heritage").select("id,title,author,collection").order("collection").order("title").order("id").range(a,b);return r;},sampleLimit),
-  readPages<Story>(async(a,b)=>await db.from("fayda_stories").select("id,title,category,language,synopsis,cover_style,author:fayda_profiles(display_name)").eq("status","published").order("published_at",{ascending:false}).order("id").range(a,b),sampleLimit),
+  readPages<Story>(async(a,b)=>await db.from("fayda_stories").select("id,title,category,language,synopsis,cover_style,author:fayda_profiles!fayda_stories_author_id_fkey(display_name)").eq("status","published").order("published_at",{ascending:false}).order("id").range(a,b),sampleLimit),
  ]);
  const items:CatalogueItem[]=[],errors:string[]=[];
  const labels=["archives historiques","patrimoine validé","publications communautaires"];

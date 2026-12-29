@@ -20,7 +20,7 @@ export async function fetchPublicHeritage(slug:string):Promise<ReadingBook>{
  return heritageBook(w.data as HeritageWork,verses);
 }
 export async function fetchPublicCommunity(id:string):Promise<ReadingBook>{
- const r=await publicDb().from("fayda_stories").select("id,author_id,title,language,chapters,author:fayda_profiles(display_name)").eq("id",id).eq("status","published").single();if(r.error||!r.data)throw Error("Œuvre non publique.");return communityBook(r.data as unknown as PublicStory);
+ const r=await publicDb().from("fayda_stories").select("id,author_id,title,language,chapters,author:fayda_profiles!fayda_stories_author_id_fkey(display_name)").eq("id",id).eq("status","published").single();if(r.error||!r.data)throw Error("Œuvre non publique.");return communityBook(r.data as unknown as PublicStory);
 }
 export async function fetchPublicEditorial(id:string):Promise<ReadingBook>{
  let r=await publicDb().from("fayda_heritage").select("id,title,author,poem,edition").eq("id",id).single();if(r.error?.code==="42703")r=await publicDb().from("fayda_heritage").select("id,title,author,poem").eq("id",id).single() as typeof r;if(r.error||!r.data)throw Error("Œuvre non publiée.");const {editorialBook}=await import("./editorial");return editorialBook(r.data);
