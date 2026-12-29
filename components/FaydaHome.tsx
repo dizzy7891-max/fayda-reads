@@ -1,5 +1,6 @@
 "use client";
 import MobileSettings from "./MobileSettings";
+import PasswordAuth from "./PasswordAuth";
 import HomeRail from "./HomeRail";
 import CoverArt from "./CoverArt";
 import {safeHttps} from "../lib/books";
@@ -59,7 +60,6 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
   const [preview, setPreview] = useState(false);
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-  const [email, setEmail] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
   const [notice, setNotice] = useState("");
 
@@ -138,14 +138,6 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
     if (!draft) return;
     setDraft({ ...draft, chapters: draft.chapters.map((chapter, i) => i === index ? { ...chapter, [field]: val } : chapter) });
   }
-  async function login(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault(); setAuthBusy(true); setNotice("");
-    try {
-      const {getSupabase}=await import("../lib/supabase");const supabase=getSupabase();
-      const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: window.location.origin + "/#profil" } });
-      setNotice(error ? "Connexion indisponible : vérifie la configuration Auth ou réessaie." : "Consulte ta boîte e-mail pour confirmer la connexion.");
-    } catch { setNotice("Connexion indisponible."); } finally { setAuthBusy(false); }
-  }
   async function logout() {
     setAuthBusy(true);
     try { const {getSupabase}=await import("../lib/supabase");const supabase=getSupabase(); const { error } = await supabase.auth.signOut(); setNotice(error ? "Déconnexion impossible." : "Déconnecté."); }
@@ -197,7 +189,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
         <button className={styles.mobileBrand} onClick={() => navigate("home")} aria-label="Accueil FayḍaReads"><span className={styles.mark}>ف</span>FayḍaReads</button>
         <label className={styles.search}><Search size={19}/><input aria-label="Rechercher un texte ou un auteur" value={query} placeholder="Rechercher un texte, un auteur…" onChange={e => {setQuery(e.target.value);setPage("discover");setFilter("Tout");setCollection("Tout");setSubCollection("Tout");setSection("Tout");setAudioOnly(false);setLimit(48);}} /></label>
         <Link className={styles.notificationButton} href="/communaute?onglet=inbox" aria-label="Notifications"><Bell size={20}/></Link>
-        <button className={styles.profileButton} onClick={() => navigate("profile")} aria-label="Mon profil"><UserRound size={21}/></button>
+        <button className={styles.profileButton} onClick={() => navigate("profile")} aria-label={user?"Mon profil":"Se connecter"}><UserRound size={21}/>{!user&&<span>Se connecter</span>}</button>
       </header>
       {!configured && <div className={styles.info}>Aperçu local : configure Supabase pour afficher le catalogue publié et activer la connexion.</div>}
       {error && <div role="alert" className={styles.info}>{error} <button className={styles.secondary} onClick={reloadCatalogue}>Réessayer</button></div>}
@@ -245,7 +237,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
           {preview ? <div className={styles.preview}><h2>{draft.title || "Sans titre"}</h2><p>{draft.category}</p>{draft.chapters.map((c,i) => <article key={i} dir="auto"><h3>{c.title}</h3><div>{c.text}</div></article>)}</div> : <><label>Titre de l’œuvre<input value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})} placeholder="Titre de ton œuvre"/></label><label>Catégorie<select value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}>{categories.map(c=><option key={c}>{c}</option>)}</select></label>{draft.chapters.map((c,i)=><div className={styles.chapter} key={i}><label>Titre du chapitre {i+1}<input value={c.title} onChange={e=>editChapter(i,"title",e.target.value)}/></label><label>Texte<textarea dir="auto" value={c.text} onChange={e=>editChapter(i,"text",e.target.value)} placeholder="Commence à écrire…"/></label>{draft.chapters.length>1&&<button className={styles.secondary} onClick={()=>setDraft({...draft,chapters:draft.chapters.filter((_,j)=>j!==i)})}>Retirer ce chapitre</button>}</div>)}<button className={styles.secondary} onClick={()=>setDraft({...draft,chapters:[...draft.chapters,{title:`Chapitre ${draft.chapters.length+1}`,text:""}]})}><Plus size={17}/> Ajouter un chapitre</button></>}
           <div className={styles.formActions}><button className={styles.secondary} onClick={()=>setPreview(!preview)}>{preview?"Modifier":"Prévisualiser"}</button><button className={styles.primary} onClick={saveDraft}><Check size={18}/> Enregistrer</button></div>
         </div>}</>}
-      {page === "profile" && <><div className={styles.pageHeading}><h1>Mon profil</h1></div><div className={styles.panel}>{user ? <><div className={styles.profileLine}><UserRound size={32}/><div><strong>{user.email}</strong><p className={styles.muted}>Compte connecté</p></div></div><button className={styles.secondary} onClick={logout} disabled={authBusy}><LogOut size={17}/> Déconnexion</button></>:<><h2>Rejoindre FayḍaReads</h2><p className={styles.muted}>Accède à ton compte avec un lien envoyé par e-mail.</p><form onSubmit={login}><label>Adresse e-mail<input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required placeholder="nom@exemple.com"/></label><button className={styles.primary} disabled={!configured||authBusy} type="submit">{authBusy?"Envoi…":"Recevoir le lien de connexion"}</button></form>{!configured&&<p className={styles.muted}>La connexion nécessite la configuration Supabase.</p>}</>}</div><Link href="/admin" className={styles.textLink}>Administration éditoriale <ChevronRight size={16}/></Link><Link href="/communaute?onglet=profile" className={styles.textLink}>Mon profil auteur <ChevronRight size={16}/></Link><MobileSettings/><div className={styles.panel}><h2>Sur cet appareil</h2><p>{favorites.length} favori(s) · {drafts.length} brouillon(s)</p></div></>}
+      {page === "profile" && <><div className={styles.pageHeading}><h1>Mon profil</h1></div><div className={styles.panel}>{user ? <><div className={styles.profileLine}><UserRound size={32}/><div><strong>{user.email}</strong><p className={styles.muted}>Compte connecté</p></div></div><button className={styles.secondary} onClick={logout} disabled={authBusy}><LogOut size={17}/> Déconnexion</button></>:<><h2>Se connecter</h2><p className={styles.muted}>Accède à ton compte avec ton e-mail et ton mot de passe.</p><PasswordAuth/></>}</div><Link href="/admin" className={styles.textLink}>Administration éditoriale <ChevronRight size={16}/></Link><Link href="/communaute?onglet=profile" className={styles.textLink}>Mon profil auteur <ChevronRight size={16}/></Link><MobileSettings/><div className={styles.panel}><h2>Sur cet appareil</h2><p>{favorites.length} favori(s) · {drafts.length} brouillon(s)</p></div></>}
       {notice && <div className={styles.notice} role="status">{notice}</div>}
     </main>
     <nav className={styles.mobileNav} aria-label="Navigation mobile">{nav}</nav>

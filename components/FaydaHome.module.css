@@ -118,3 +118,7 @@
  .homeContent .mobileSettingHead .secondary{grid-column:2;grid-row:2;margin:0;justify-self:start}
  .homeContent .mobileSettingHead .dismissInstall{grid-column:3;grid-row:1;align-self:start}
 }
+
+/* Visible password-login entry, also on compact screens. */
+.top .profileButton:has(span){display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:44px;padding:0 12px;border-radius:12px;font-size:12px;font-weight:650;white-space:nowrap}
+@media(max-width:370px){.top .profileButton:has(span){padding:0 8px;font-size:11px;gap:4px}.top .profileButton:has(span) svg{width:17px}}

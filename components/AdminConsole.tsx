@@ -11,6 +11,7 @@ import {safeHttps} from "../lib/books";
 import {ChallengeAdmin} from "./Challenges";
 import BookManager from "./BookManager";
 import CatalogueAudit from "./CatalogueAudit";
+import PasswordAuth from "./PasswordAuth";
 
 type Role="admin"|"editor"|"reviewer";
 type Tab="overview"|"corpus"|"import"|"team"|"audit"|"books"|"challenges";
@@ -25,7 +26,7 @@ export default function AdminConsole(){
  const [db,setDb]=useState<SupabaseClient|null>(null),[user,setUser]=useState<User|null>(null),[ready,setReady]=useState(!configured),[authError,setAuthError]=useState("");
  useEffect(()=>{if(!configured)return;let stopped=false;let off:(()=>void)|undefined;void import("../lib/supabase").then(({getSupabase})=>{const supabase=getSupabase();if(stopped)return;setDb(supabase);const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,s)=>{if(!stopped){setUser(s?.user||null);setReady(true);}});off=()=>subscription.unsubscribe();}).catch(()=>{if(!stopped){setAuthError("Connexion impossible.");setReady(true);}});return()=>{stopped=true;off?.();};},[]);
  if(!ready)return <main className={styles.root}><h1>Administration</h1><p>Vérification du compte…</p></main>;
- if(!db||!user)return <main className={styles.root}><Link href="/" className={styles.link}><ArrowLeft size={17}/> Bibliothèque</Link><div className={styles.gate}><ShieldCheck size={35}/><h1>Administration FayḍaReads</h1><p>{!configured?"Connecte le projet Supabase de test et installe V2.4.":authError||"Identifie-toi avec ton compte Supabase. Aucun rôle local ou code secret historique n’est accepté."}</p><Link className={styles.primary} href="/#profil">Se connecter</Link></div></main>;
+ if(!db||!user)return <main className={styles.root}><Link href="/" className={styles.link}><ArrowLeft size={17}/> Bibliothèque</Link><div className={styles.gate}><ShieldCheck size={35}/><h1>Administration FayḍaReads</h1><p>{authError||"Connecte-toi avec ton adresse e-mail et ton mot de passe."}</p><PasswordAuth admin/></div></main>;
  return <StaffDashboard key={user.id} db={db} user={user}/>;
 }
 function StaffDashboard({db,user}:{db:SupabaseClient;user:User}){
