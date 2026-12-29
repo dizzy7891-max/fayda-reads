@@ -1,6 +1,7 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Amiri, Inter } from 'next/font/google';
 import './globals.css';
+import MobileProvider from '../components/MobileProvider';
 
 const inter = Inter({ 
   subsets: ['latin'], 
@@ -14,14 +15,18 @@ const amiri = Amiri({
 });
 
 export const metadata: Metadata = {
-  title: 'FayḍaReads — Bibliothèque Spirituelle Trilingue',
-  description: 'Lire, réciter et comprendre les œuvres de Cheikh Ibrahima Niass (RTA)',
+  title: 'FayḍaReads — Lire, écrire et transmettre',
+  description: 'Le patrimoine de Cheikh Ibrahima Niass et les écrits de ses condisciples.',
+  appleWebApp:{capable:true,title:'FayḍaReads',statusBarStyle:'default'},
+  icons:{apple:'/icons/apple-touch-icon.png'},
 };
+
+export const viewport:Viewport={themeColor:"#23563f",viewportFit:"cover"};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" suppressHydrationWarning className={`${inter.variable} ${amiri.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased"><MobileProvider>{children}</MobileProvider></body>
     </html>
   );
 }

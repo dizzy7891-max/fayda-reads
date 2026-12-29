@@ -180,6 +180,13 @@ async function importAllFiles() {
         enrichedVerses = enrichedVerses.concat(processedBatch);
       }
 
+      // Conserver la source arabe sans correction automatique.
+      const expectedNumbers = rawVerses.map(v => v.verse_number);
+      if (enrichedVerses.length !== rawVerses.length || new Set(enrichedVerses.map(v => v.verse_number)).size !== rawVerses.length || expectedNumbers.some(n => !enrichedVerses.some(v => v.verse_number === n))) {
+        throw new Error("La réponse IA ne correspond pas aux vers sources ; import annulé pour cet ouvrage.");
+      }
+      enrichedVerses = rawVerses.map(source => ({ ...enrichedVerses.find(v => v.verse_number === source.verse_number), ...source }));
+
       // 3. Insertion dans Supabase (table works)
       const slug = createSlug(meta.title_phonetic);
       const coverColor = COVER_COLORS[fIndex % COVER_COLORS.length];
@@ -212,7 +219,7 @@ async function importAllFiles() {
         phonetic_ajuz: v.phonetic_ajuz || null,
         translation_fr: v.translation_fr || null,
         translation_en: v.translation_en || null,
-        is_verified: true,
+        is_verified: false,
       }));
 
       const { error: versesError } = await supabase.from('verses').insert(versesToInsert);

@@ -1,0 +1,204 @@
+"use client";
+
+import { useEffect, useState, useCallback, useRef, useMemo } from "react";
+import type { SupabaseClient, User } from "@supabase/supabase-js";
+import Link from "./SmartLink";
+import { ArrowLeft, Bell, Bookmark, ChartNoAxesColumn, TrendingUp, BookOpen, Check, ChevronRight, CircleUserRound, Compass, Ellipsis, Feather, Heart, Plus, Search, ShieldCheck, Users } from "lucide-react";
+import styles from "./CommunityHub.module.css";
+import ReadingStudio from "./ReadingStudio";
+import {communityBook,fetchPublicCommunity} from "../lib/public-reading";
+import {Rankings,Collections,Inbox,AuthorStats,ChapterStats,ReaderTools,ReportQueue} from "./CommunityPlus";
+import {AuthorDirectory,SocialDiscovery,FollowingFeed} from "./SocialDiscovery";
+import Challenges from "./Challenges";
+import ReadingClubs from "./ReadingClubs";
+import ChapterDiscussion from "./ChapterDiscussion";
+import AuthorReleases from "./AuthorReleases";
+import {coverOptions,coverIndex,wordCount,readDraft,saveDraft,clearDraft,type CoverStyle} from "../lib/author-studio";
+import type {Challenge} from "../lib/social";
+
+type Chapter = {title:string;text:string};
+type Profile = {id:string;display_name:string;bio:string};
+type Story = {id:string;cover_style?:CoverStyle;challenge_id?:string|null;author_id:string;title:string;synopsis:string;category:string;language:string;status:"draft"|"pending"|"published"|"rejected";chapters?:Chapter[];published_at:string|null;updated_at:string;author:Pick<Profile,"display_name"|"bio">|null};
+type Editor = {id?:string;updatedAt?:string;coverStyle?:CoverStyle;challengeId?:string|null;challengeTitle?:string;title:string;synopsis:string;category:string;language:string;chapters:Chapter[]};
+type Tab = "discover"|"works"|"profile"|"following"|"moderation"|"reader"|"author"|"rankings"|"collections"|"inbox"|"stats"|"authors"|"challenges"|"clubs";
+const categories=["Poésie spirituelle","Méditation","Témoignage","Enseignement","Récit"];
+const langs=[["fr","Français"],["ar","Arabe"],["wo","Wolof"],["en","Anglais"]];
+import {configured} from "../lib/supabase-config";
+const summary="id,author_id,title,synopsis,category,language,status,published_at,updated_at,cover_style,challenge_id,author:fayda_profiles(display_name,bio)";
+const statusLabel={draft:"Brouillon",pending:"En attente de validation",published:"Publié",rejected:"À réviser"};
+const fresh=():Editor=>({coverStyle:"auto",title:"",synopsis:"",category:categories[0],language:"fr",chapters:[{title:"Chapitre 1",text:""}]});
+const readLocal=():Editor[]=>{try{return (JSON.parse(localStorage.getItem("fayda_v2_drafts")||"[]") as Editor[]).filter(d=>Array.isArray(d.chapters));}catch{return [];}};
+function date(x:string|null){return x?new Intl.DateTimeFormat("fr-FR",{dateStyle:"medium"}).format(new Date(x)):"";}
+const norm=(v:string)=>v.normalize("NFD").replace(/\p{M}/gu,"").replace(/ـ/g,"").toLowerCase();
+function message(error:unknown){return error instanceof Error?error.message:"Cette action n’a pas pu être enregistrée. Réessaie.";}
+
+export default function CommunityHub(){
+  const [db,setDb]=useState<SupabaseClient|null>(null);
+  const [user,setUser]=useState<User|null>(null);
+  const [authReady,setAuthReady]=useState(!configured);
+  const [storedProfile,setProfile]=useState<Profile|null>(null);
+  const [moderatorId,setModerator]=useState<string|null>(null);
+  const [tab,setTab]=useState<Tab>("discover");
+  const [more,setMore]=useState(false);
+  const [feed,setFeed]=useState<Story[]>([]);
+  const [storedStories,setMyStories]=useState<Story[]>([]);
+  const [pending,setPending]=useState<Story[]>([]);
+  const [followed,setFollowed]=useState<string[]>([]);
+  const [query,setQuery]=useState("");
+  const [category,setCategory]=useState("Toutes");
+  const [selected,setSelected]=useState<string|null>(null);
+  const [story,setStory]=useState<Story|null>(null);
+  const [authorId,setAuthorId]=useState<string|null>(null);
+  const [authorProfile,setAuthorProfile]=useState<Profile|null>(null);
+  const [authorStories,setAuthorStories]=useState<Story[]>([]);
+  const [chapter,setChapter]=useState(0);
+  const readingBook=useMemo(()=>story?.status==="published"?communityBook(story):null,[story]);
+  const [likes,setLikes]=useState(0);
+  const [liked,setLiked]=useState(false);
+  const [edit,setEdit]=useState<Editor|null>(null);
+  const [recovery,setRecovery]=useState<{edit:Editor;savedAt:number}|null>(null);
+  const [autoSave,setAutoSave]=useState("");
+  const [workFilter,setWorkFilter]=useState<Story["status"]|"all">("all");
+  const [localDrafts,setLocalDrafts]=useState<Editor[]>([]);
+  const [preview,setPreview]=useState(false);
+  const [name,setName]=useState("");
+  const [bio,setBio]=useState("");
+  const [busy,setBusy]=useState(false);
+  const [loading,setLoading]=useState(configured);
+  const [error,setError]=useState("");
+  const [notice,setNotice]=useState("");
+  const [unread,setUnread]=useState<number|null>(null);
+
+  const identity=useRef<string|null>(null);
+  const storyRequest=useRef(0);
+  const invalidateStory=useCallback(()=>{storyRequest.current+=1;return storyRequest.current;},[]);
+
+  useEffect(()=>{
+    const timer=window.setTimeout(()=>{
+      setLocalDrafts(readLocal());
+      restoreRoute();
+    },0);
+    function restoreRoute(){const params=new URLSearchParams(location.search);const id=params.get("oeuvre"),author=params.get("auteur"),t=params.get("onglet");setSelected(id);if(id)setTab("reader");else if(author){setAuthorId(author);setTab("author");}else if(t&&["works","profile","following","rankings","collections","inbox","stats","authors","challenges","clubs"].includes(t))setTab(t as Tab);else setTab("discover");}
+    const onPop=restoreRoute;
+    window.addEventListener("popstate",onPop);
+    return()=>{clearTimeout(timer);window.removeEventListener("popstate",onPop);};
+  },[]);
+  useEffect(()=>{
+    if(!configured)return;
+    let disposed=false;let clean:(()=>void)|undefined;
+    void import("../lib/supabase").then(({getSupabase})=>{const supabase=getSupabase();
+      if(disposed)return;
+      setDb(supabase);
+      const {data:{subscription}}=supabase.auth.onAuthStateChange((_event, session)=>{
+        if(!disposed){const id=session?.user.id??null;if(identity.current!==id){identity.current=id;setProfile(null);setModerator(null);setMyStories([]);setPending([]);setFollowed([]);setEdit(null);setRecovery(null);setAutoSave("");setWorkFilter("all");setName("");setBio("");setStory(null);invalidateStory();}setUser(session?.user??null);setAuthReady(true);}
+      });
+      clean=()=>subscription.unsubscribe();
+    }).catch(()=>{if(!disposed){setAuthReady(true);setLoading(false);setError("Impossible de connecter Supabase.");}});
+    return()=>{disposed=true;clean?.();};
+  },[invalidateStory]);
+  const userId=user?.id??null;
+  const profile=storedProfile?.id===userId?storedProfile:null;
+  const isModerator=Boolean(userId&&moderatorId===userId);
+  const myStories=storedStories.filter(s=>s.author_id===userId);
+  useEffect(()=>{if(!userId)return;const t=setTimeout(()=>setRecovery(readDraft<Editor>(userId)),0);return()=>clearTimeout(t);},[userId]);
+  useEffect(()=>{if(!userId||!edit)return;const t=setTimeout(()=>{if(saveDraft(userId,edit)){setAutoSave("Brouillon local sauvegardé");setRecovery(readDraft<Editor>(userId));}else setAutoSave("Sauvegarde locale indisponible : enregistre dans ton compte.");},700);return()=>clearTimeout(t);},[userId,edit]);
+  function closeEditor(){if(edit&&userId){if(!saveDraft(userId,edit)&&!confirm("Sauvegarde locale impossible. Fermer sans sauvegarder ?"))return;setRecovery(readDraft<Editor>(userId));}setEdit(null);setPreview(false);}
+
+  const refresh=useCallback(async()=>{
+    if(!db)return;
+    setLoading(true);setError("");
+    try{
+      const publicList=await db.from("fayda_stories").select(summary).eq("status","published").order("published_at",{ascending:false}).limit(100);
+      if(publicList.error)throw new Error("Le module communautaire n’est pas installé ou le catalogue est indisponible.");
+      setFeed((publicList.data||[]) as unknown as Story[]);
+      if(userId){
+        const [p,own,follows,role]=await Promise.all([
+          db.from("fayda_profiles").select("id,display_name,bio").eq("id",userId).maybeSingle(),
+          db.from("fayda_stories").select(summary).eq("author_id",userId).order("updated_at",{ascending:false}),
+          db.from("fayda_follows").select("author_id").eq("follower_id",userId),
+          db.from("fayda_moderators").select("user_id").eq("user_id",userId).maybeSingle()
+        ]);
+        if(p.error||own.error||follows.error||role.error)throw new Error("Impossible de charger ton espace. Vérifie les permissions du module.");
+        if(identity.current!==userId)return;setProfile(p.data);setName(p.data?.display_name??"");setBio(p.data?.bio??"");setMyStories((own.data||[]) as unknown as Story[]);setFollowed((follows.data||[]).map(x=>x.author_id));setModerator(role.data?userId:null);
+        if(role.data){const items=await db.from("fayda_stories").select(summary).eq("status","pending").order("updated_at",{ascending:true});if(items.error)throw items.error;if(identity.current===userId)setPending((items.data||[]) as unknown as Story[]);}else setPending([]);
+      }else if(!identity.current){setProfile(null);setMyStories([]);setFollowed([]);setModerator(null);setPending([]);}
+    }catch(e){setError(message(e));}finally{setLoading(false);}
+  },[db,userId]);
+  useEffect(()=>{if(!db||!authReady)return;const timer=window.setTimeout(()=>void refresh(),0);return()=>clearTimeout(timer);},[db,authReady,refresh]);
+
+  const loadStory=useCallback(async(id:string)=>{
+    if(!db)return;
+    const request=invalidateStory();
+    setStory(null);setChapter(0);setLikes(0);setLiked(false);setError("");
+    const r=await db.from("fayda_stories").select(summary+",chapters").eq("id",id).maybeSingle();
+    if(request!==storyRequest.current)return;
+    if(r.error||!r.data){setError("Cette œuvre n’est pas disponible ou n’est pas encore publiée.");return;}
+    const result=r.data as unknown as Story;
+    setStory(result);
+    if(result.status!=="published")return;
+    const [l,me]=await Promise.all([
+      db.from("fayda_likes").select("story_id",{count:"exact",head:true}).eq("story_id",id),
+      userId?db.from("fayda_likes").select("story_id").eq("story_id",id).eq("user_id",userId).maybeSingle():Promise.resolve({data:null,error:null})
+    ]);
+    if(request!==storyRequest.current)return;
+    if(l.error||me.error){setError("Certaines interactions ne peuvent pas être chargées.");return;}
+    setLikes(l.count||0);setLiked(Boolean(me.data));
+  },[db,userId,invalidateStory]);
+  useEffect(()=>{if(tab!=="reader"||!selected||!db||!authReady)return;const timer=window.setTimeout(()=>void loadStory(selected),0);return()=>clearTimeout(timer);},[tab,selected,db,authReady,loadStory]);
+
+  function go(t:Tab){setMore(false);setTab(t);setNotice("");setError("");if(t!=="reader"){setSelected(null);history.pushState(null,"",t==="discover"?"/communaute":"/communaute?onglet="+encodeURIComponent(t));}if(t==="works")setPreview(false);if(t==="profile"){setName(profile?.display_name??"");setBio(profile?.bio??"");}}
+  function open(id:string){setMore(false);setNotice("");setError("");setStory(null);setSelected(id);setTab("reader");history.pushState(null,"","/communaute?oeuvre="+encodeURIComponent(id));}
+  function authorView(id:string){setNotice("");setError("");setAuthorId(id);setAuthorProfile(null);setAuthorStories([]);setTab("author");setSelected(null);history.pushState(null,"","/communaute?auteur="+encodeURIComponent(id));}
+  useEffect(()=>{if(!db||tab!=="author"||!authorId)return;let active=true;const t=setTimeout(()=>{setAuthorProfile(null);setAuthorStories([]);void Promise.all([db.from("fayda_profiles").select("id,display_name,bio").eq("id",authorId).maybeSingle(),db.from("fayda_stories").select(summary).eq("author_id",authorId).eq("status","published").order("published_at",{ascending:false}).limit(100)]).then(([p,s])=>{if(!active)return;if(p.error||s.error||!p.data)setError("Profil indisponible.");else{setAuthorProfile(p.data);setAuthorStories((s.data||[]) as unknown as Story[]);}});},0);return()=>{active=false;clearTimeout(t);};},[db,tab,authorId]);
+  useEffect(()=>{if(!db||!userId||!profile)return;let active=true;const t=setTimeout(()=>{void Promise.all([db.rpc("fayda_inbox"),db.from("fayda_inbox_seen").select("seen_at").eq("user_id",userId).maybeSingle()]).then(([r,s])=>{if(!active)return;if(r.error||s.error)setUnread(null);else setUnread((r.data||[]).filter((e:{occurred_at:string})=>!s.data?.seen_at||Date.parse(e.occurred_at)>Date.parse(s.data.seen_at)).length);});},0);return()=>{active=false;clearTimeout(t);};},[db,userId,profile,tab]);
+  function participate(c:Challenge){if(!needProfile()||recovery&&!confirm("Commencer cette participation remplacera la copie automatique locale existante. Continuer ?"))return;go("works");setEdit({...fresh(),challengeId:c.id,challengeTitle:c.title});setPreview(false);}
+  async function doAction(fn:()=>Promise<void>){setBusy(true);setNotice("");setError("");try{await fn();}catch(e){setError(message(e));}finally{setBusy(false);}}
+  function needProfile(){if(!userId||!profile||!db){setNotice("Connecte-toi et complète ton profil public pour participer.");return false;}return true;}
+  async function saveProfile(e:React.FormEvent){e.preventDefault();if(!db||!userId)return;await doAction(async()=>{const payload={display_name:name.trim(),bio:bio.trim()};const q=profile?db.from("fayda_profiles").update(payload).eq("id",userId):db.from("fayda_profiles").insert({id:userId,...payload});const r=await q.select("id,display_name,bio").single();if(r.error||!r.data)throw new Error("Le profil n’a pas pu être enregistré.");setProfile(r.data);setNotice("Profil public enregistré.");});}
+  async function saveStory(submit:boolean){if(!needProfile()||!edit||!db||!userId)return;
+    if(!edit.title.trim()||edit.chapters.some(c=>!c.title.trim())||(submit&&edit.chapters.some(c=>!c.text.trim()))){setError("Renseigne le titre, les titres des chapitres et, pour soumettre, tous les textes.");return;}
+    await doAction(async()=>{
+      const payload={title:edit.title.trim(),synopsis:edit.synopsis.trim(),category:edit.category,language:edit.language,cover_style:edit.coverStyle||"auto",chapters:edit.chapters.map(c=>({title:c.title.trim(),text:c.text})),status:submit?"pending":"draft",...(edit.challengeId!==undefined?{challenge_id:edit.challengeId}:{})};
+      const q=edit.id?db.from("fayda_stories").update(payload).eq("id",edit.id).eq("updated_at",edit.updatedAt||"1970-01-01T00:00:00Z"):db.from("fayda_stories").insert({author_id:userId,...payload});
+      const r=await q.select("id,status").single();if(r.error||!r.data)throw new Error("Enregistrement refusé. Vérifie l’état de l’œuvre, la connexion et, pour un défi, sa date de clôture ou une participation existante.");
+      clearDraft(userId);setRecovery(null);setEdit(null);setPreview(false);await refresh();setNotice(submit?"Œuvre soumise à la validation. Elle n’est pas encore publique.":"Brouillon enregistré dans ton compte.");
+    });
+  }
+  async function editStory(id:string){if(!db)return;if(recovery&&!confirm("Ouvrir le brouillon en ligne remplacera la copie automatique locale existante. Continuer ?"))return;await doAction(async()=>{const r=await db.from("fayda_stories").select("id,title,synopsis,category,language,chapters,status,author_id,challenge_id,cover_style,updated_at").eq("id",id).single();if(r.error||!r.data||r.data.author_id!==userId||!["draft","rejected"].includes(r.data.status))throw new Error("Cette œuvre n’est plus modifiable.");setEdit({id:r.data.id,updatedAt:r.data.updated_at,coverStyle:r.data.cover_style,title:r.data.title,synopsis:r.data.synopsis,category:r.data.category,language:r.data.language,chapters:r.data.chapters,challengeId:r.data.challenge_id});setPreview(false);setTab("works");});}
+  async function like(){if(!needProfile()||!db||!story||!userId)return;await doAction(async()=>{const r=liked?await db.from("fayda_likes").delete().eq("story_id",story.id).eq("user_id",userId).select("story_id"):await db.from("fayda_likes").insert({story_id:story.id,user_id:userId}).select("story_id");if(r.error||!r.data?.length)throw new Error("Impossible d’enregistrer l’appréciation.");setLiked(!liked);setLikes(n=>Math.max(0,n+(liked?-1:1)));});}
+  async function follow(id:string){if(!needProfile()||!db||!userId||id===userId)return;const has=followed.includes(id);await doAction(async()=>{const r=has?await db.from("fayda_follows").delete().eq("follower_id",userId).eq("author_id",id).select("author_id"):await db.from("fayda_follows").insert({follower_id:userId,author_id:id}).select("author_id");if(r.error||!r.data?.length)throw new Error("Impossible de modifier l’abonnement.");setFollowed(old=>has?old.filter(x=>x!==id):[...old,id]);});}
+  async function moderate(id:string,status:"published"|"rejected"){if(!db||!isModerator)return;await doAction(async()=>{const r=await db.from("fayda_stories").update({status}).eq("id",id).select("id,status").single();if(r.error||!r.data)throw new Error("Transition de modération refusée.");await refresh();if(status==="rejected")go("moderation");else if(tab==="reader")await loadStory(id);setNotice(status==="published"?"Œuvre publiée.":"Œuvre renvoyée à l’auteur.");});}
+  async function deleteDraft(id:string){if(!db||!confirm("Supprimer définitivement ce brouillon en ligne ?"))return;await doAction(async()=>{const r=await db.from("fayda_stories").delete().eq("id",id).select("id");if(r.error||!r.data?.length)throw new Error("Suppression refusée.");await refresh();setNotice("Brouillon supprimé.");});}
+
+  const filtered=feed.filter(s=>(category==="Toutes"||s.category===category)&&norm(s.title+" "+s.synopsis+" "+(s.author?.display_name||"")).includes(norm(query)));
+  const card=(s:Story,i:number)=><button key={s.id} className={styles.card} onClick={()=>open(s.id)}><div className={`${styles.cover} ${styles["cover"+coverIndex(s.cover_style,i)]}`}><span>{s.category}</span><strong dir="auto">{s.title}</strong><small>{s.author?.display_name||"Auteur"}</small></div><h3 dir="auto">{s.title}</h3><p>{s.author?.display_name||"Auteur"}</p><small>{statusLabel[s.status]}</small></button>;
+  const empty=(text:string)=><div className={styles.empty}>{text}</div>;
+  const login=<div className={styles.panel}><h2>Rejoins la communauté</h2><p>Connecte-toi par e-mail depuis ton profil FayḍaReads.</p><Link className={styles.primary} href="/#profil">Se connecter <ChevronRight size={17}/></Link></div>;
+  const incomplete=<div className={styles.panel}><h2>Crée ton profil auteur</h2><p>Ton nom public et ta biographie seront visibles par les lecteurs.</p><button className={styles.primary} onClick={()=>go("profile")}>Compléter mon profil</button></div>;
+  const navItems=[{id:"discover" as Tab,label:"Découvrir",icon:Compass},{id:"authors" as Tab,label:"Auteurs",icon:CircleUserRound},{id:"challenges" as Tab,label:"Défis",icon:BookOpen},{id:"clubs" as Tab,label:"Clubs",icon:Users},{id:"works" as Tab,label:"Mes œuvres",icon:Feather},{id:"following" as Tab,label:"Abonnements",icon:Users},{id:"rankings" as Tab,label:"Classements",icon:TrendingUp},{id:"collections" as Tab,label:"Collections",icon:Bookmark},{id:"inbox" as Tab,label:"Notifications",icon:Bell},{id:"stats" as Tab,label:"Statistiques",icon:ChartNoAxesColumn},{id:"profile" as Tab,label:"Profil",icon:CircleUserRound},...(isModerator?[{id:"moderation" as Tab,label:"Modération",icon:ShieldCheck}]:[])];
+  const plusProps={db,userId,hasProfile:Boolean(profile),open};
+  const socialProps={...plusProps,followed,openAuthor:authorView,follow:(id:string)=>void follow(id),busy};
+  const primaryIds:Tab[]=["discover","works","following","inbox"];
+  return <main className={styles.root} data-reading={tab==="reader"}>
+    <header className={styles.header}><Link href="/" className={styles.brand}><span>ف</span><div>FayḍaReads<small>Communauté</small></div></Link><Link className={styles.back} href="/"><ArrowLeft size={16}/> Bibliothèque</Link></header>
+    <nav className={styles.nav} aria-label="Espace communautaire">{navItems.map(({id,label,icon:Icon})=><button key={id} onClick={()=>go(id)} aria-current={tab===id?"page":undefined} className={tab===id?styles.active:""}><Icon size={18}/>{label}{id==="inbox"&&userId&&profile&&unread!==null&&unread>0&&<span className={styles.unreadBadge} aria-label={unread+" notifications non lues"}>{unread}</span>}</button>)}</nav>
+    {tab!=="reader"&&<><nav className={styles.communityMobileNav} aria-label="Navigation communautaire mobile">{primaryIds.map(id=>{const item=navItems.find(n=>n.id===id)!;const Icon=item.icon;return <button key={id} aria-current={tab===id?"page":undefined} className={tab===id?styles.active:""} onClick={()=>go(id)}><Icon size={20}/><span>{item.label}</span>{id==="inbox"&&userId&&unread!==null&&unread>0&&<b className={styles.mobileUnread}>{unread}</b>}</button>;})}<button aria-expanded={more} aria-controls="community-more" className={!primaryIds.includes(tab)?styles.active:""} onClick={()=>setMore(!more)}><Ellipsis size={21}/><span>Plus</span></button></nav>{more&&<div id="community-more" className={styles.communityMore}><div className={styles.heading}><strong>Plus de fonctionnalités</strong><button className={styles.secondary} onClick={()=>setMore(false)}>Fermer</button></div>{navItems.filter(n=>!primaryIds.includes(n.id)).map(({id,label,icon:Icon})=><button key={id} className={tab===id?styles.active:""} aria-current={tab===id?"page":undefined} onClick={()=>go(id)}><Icon size={19}/>{label}</button>)}</div>}</>}
+    {!configured&&<div className={styles.info}>Aperçu local : configure le projet Supabase et installe le script SQL V2.1 pour activer les comptes et les publications.</div>}
+    {error&&<div className={styles.error} role="alert">{error}</div>}
+    {notice&&<div className={styles.info} role="status">{notice}</div>}
+    {tab==="discover"&&<><section className={styles.hero}><div><h1>Les voix de la Fayḍa.</h1><p>Découvre les poèmes, récits et méditations des condisciples.</p><button className={styles.primary} onClick={()=>go("works")}>Écrire une œuvre <Feather size={17}/></button></div><BookOpen size={75}/></section><div className={styles.search}><Search size={19}/><input aria-label="Rechercher une œuvre ou un auteur" placeholder="Rechercher une œuvre ou un auteur" value={query} onChange={e=>setQuery(e.target.value)}/></div><div className={styles.filters}>{["Toutes",...categories].map(c=><button key={c} aria-pressed={category===c} className={category===c?styles.selected:""} onClick={()=>setCategory(c)}>{c}</button>)}</div>{!query&&category==="Toutes"&&<SocialDiscovery key={userId||"guest"} {...socialProps} recent={feed} onAuthors={()=>go("authors")}/>}<h2>Nouvelles publications</h2>{loading?empty("Chargement…"):filtered.length?<div className={styles.grid}>{filtered.map(card)}</div>:empty(!configured?"Catalogue communautaire non connecté.":error?"Catalogue indisponible.":"Aucune œuvre publiée ne correspond.")}</>}
+    {tab==="authors"&&<AuthorDirectory key={userId||"guest"} {...socialProps}/>}
+    {tab==="challenges"&&<Challenges key={userId||"guest"} db={db} userId={userId} hasProfile={Boolean(profile)} participate={participate} open={open} editParticipation={id=>{go("works");void editStory(id);}} onProfile={()=>go("profile")}/>}
+    {tab==="clubs"&&<ReadingClubs key={userId||"guest"} {...plusProps} moderator={isModerator} works={feed} onProfile={()=>go("profile")}/>}
+    {tab==="rankings"&&<Rankings key={userId||"guest"} {...plusProps} followed={followed}/>}
+    {tab==="collections"&&<Collections key={userId||"guest"} {...plusProps}/>}
+    {tab==="inbox"&&<Inbox key={userId||"guest"} {...plusProps} onUnread={setUnread}/>}
+    {tab==="stats"&&<><AuthorStats key={userId||"guest"} {...plusProps}/><ChapterStats key={"chapters:"+userId} {...plusProps}/></>}
+    {tab==="profile"&&<><h1>Mon profil auteur</h1>{!authReady?empty("Vérification de la connexion…"):!userId?login:<form className={styles.panel} onSubmit={saveProfile}><h2>Identité publique</h2><p>Ton e-mail de connexion n’est pas affiché aux lecteurs.</p><label>Nom public<input required minLength={2} maxLength={70} value={name} onChange={e=>setName(e.target.value)} placeholder="Ton nom ou pseudonyme"/></label><label>Biographie<textarea maxLength={500} rows={4} value={bio} onChange={e=>setBio(e.target.value)} placeholder="Présente ton parcours et tes écrits…"/></label><button className={styles.primary} disabled={busy}>Enregistrer le profil</button>{profile&&<button type="button" className={styles.secondary} onClick={()=>void authorView(profile.id)}>Voir mon profil public</button>}</form>}</>}
+    {tab==="works"&&<><div className={styles.heading}><h1>Mes œuvres</h1>{userId&&profile&&!edit&&<button className={styles.primary} onClick={()=>{if(!recovery||confirm("Un brouillon local existe. Commencer une nouvelle œuvre remplacera cette copie locale. Continuer ?")){setEdit(fresh());setPreview(false);}}}><Plus size={17}/> Nouvelle œuvre</button>}</div>{!authReady?empty("Vérification de la connexion…"):!userId?login:!profile?incomplete:edit?<div className={styles.panel}><div className={styles.heading}><h2>{preview?"Prévisualisation":"Atelier d’écriture"}</h2><button className={styles.secondary} onClick={closeEditor}>Fermer</button></div><p className={styles.muted} role="status">{autoSave||"Sauvegarde locale automatique"} · Accès sur cet appareil uniquement. Sur un appareil partagé, efface la copie locale après usage.</p>{edit.challengeId&&<div className={styles.info}>Participation au défi {edit.challengeTitle||""}<button className={styles.secondary} onClick={()=>setEdit({...edit,challengeId:null,challengeTitle:undefined})}>Écrire hors défi</button></div>}{preview?<div className={styles.preview}><h2 dir="auto">{edit.title||"Sans titre"}</h2><p dir="auto">{edit.synopsis}</p>{edit.chapters.map((c,i)=><article key={i} lang={edit.language} dir={edit.language==="ar"?"rtl":"auto"}><h3>{c.title}</h3><p>{c.text}</p></article>)}</div>:<><label>Titre<input maxLength={160} value={edit.title} onChange={e=>setEdit({...edit,title:e.target.value})} placeholder="Titre de ton œuvre"/></label><div className={styles.authorCover}><label>Couverture<select aria-label="Couverture" value={edit.coverStyle||"auto"} onChange={e=>setEdit({...edit,coverStyle:e.target.value as CoverStyle})}>{coverOptions.map(([value,label])=><option value={value} key={value}>{label}</option>)}</select></label><div className={`${styles.cover} ${styles["cover"+coverIndex(edit.coverStyle)]}`}><strong dir="auto">{edit.title||"Titre de l’œuvre"}</strong><small>{profile.display_name}</small></div></div><label>Résumé<textarea rows={3} maxLength={1200} value={edit.synopsis} onChange={e=>setEdit({...edit,synopsis:e.target.value})}/></label><div className={styles.formGrid}><label>Catégorie<select value={edit.category} onChange={e=>setEdit({...edit,category:e.target.value})}>{categories.map(c=><option key={c}>{c}</option>)}</select></label><label>Langue<select value={edit.language} onChange={e=>setEdit({...edit,language:e.target.value})}>{langs.map(([id,t])=><option key={id} value={id}>{t}</option>)}</select></label></div>{edit.chapters.map((c,i)=><div key={i} className={styles.chapter}><label>Titre du chapitre {i+1}<input maxLength={160} value={c.title} onChange={e=>setEdit({...edit,chapters:edit.chapters.map((old,k)=>k===i?{...old,title:e.target.value}:old)})}/></label><label>Texte du chapitre {i+1}<textarea rows={7} dir={edit.language==="ar"?"rtl":"auto"} maxLength={30000} value={c.text} onChange={e=>setEdit({...edit,chapters:edit.chapters.map((old,k)=>k===i?{...old,text:e.target.value}:old)})}/></label>{edit.chapters.length>1&&<button className={styles.secondary} onClick={()=>setEdit({...edit,chapters:edit.chapters.filter((_,k)=>k!==i)})}>Retirer le chapitre</button>}</div>)}<p className={styles.muted}>{edit.chapters.length} chapitre(s) · {wordCount(edit.chapters.map(c=>c.text).join(" "))} mots</p><button className={styles.secondary} disabled={edit.chapters.length>=30} onClick={()=>setEdit({...edit,chapters:[...edit.chapters,{title:`Chapitre ${edit.chapters.length+1}`,text:""}]})}><Plus size={17}/> Ajouter un chapitre</button></>}<div className={styles.actions}><button className={styles.secondary} onClick={()=>setPreview(!preview)}>{preview?"Modifier":"Prévisualiser"}</button><button className={styles.secondary} disabled={busy} onClick={()=>void saveStory(false)}>Enregistrer le brouillon</button><button className={styles.primary} disabled={busy} onClick={()=>void saveStory(true)}>Soumettre à validation</button></div></div>:<><p className={styles.muted}>Seules les œuvres validées deviennent publiques. Un texte soumis est verrouillé jusqu’à décision.</p><div className={styles.authorMetrics}>{([["all","Toutes"],["draft","Brouillons"],["pending","En validation"],["published","Publiées"],["rejected","À corriger"]] as const).map(([key,label])=><button key={key} aria-pressed={workFilter===key} onClick={()=>setWorkFilter(key)}><strong>{myStories.filter(s=>key==="all"||s.status===key).length}</strong><small>{label}</small></button>)}</div>{recovery&&<div className={styles.panel}><h2>Brouillon automatique</h2><p dir="auto">{recovery.edit.title||"Sans titre"}</p><small>Enregistré sur cet appareil : {new Date(recovery.savedAt).toLocaleString("fr-FR")}</small><div className={styles.actions}><button className={styles.primary} onClick={()=>{setEdit(recovery.edit);setPreview(false);}}>Reprendre le brouillon automatique</button><button className={styles.secondary} onClick={()=>{if(userId&&confirm("Effacer la copie locale ? Le brouillon en ligne, s’il existe, sera conservé.")){clearDraft(userId);setRecovery(null);}}}>Effacer la copie locale</button></div></div>}<AuthorReleases key={userId||"guest"} db={db} userId={userId} mode="author" works={myStories}/>{localDrafts.length>0&&<div className={styles.panel}><h2>Reprendre un brouillon local</h2>{localDrafts.map((d,i)=><button key={i} className={styles.row} onClick={()=>{setEdit({...fresh(),title:d.title,category:d.category,chapters:d.chapters.map(c=>({title:c.title,text:c.text}))});setPreview(false);}}>{d.title||"Sans titre"} <ChevronRight size={16}/></button>)}</div>}{myStories.filter(s=>workFilter==="all"||s.status===workFilter).length?myStories.filter(s=>workFilter==="all"||s.status===workFilter).map(s=><article className={styles.panel} key={s.id}><div className={styles.heading}><h2 dir="auto">{s.title}</h2><span className={styles.badge}>{statusLabel[s.status]}</span></div><p>{s.category}</p><div className={styles.actions}><button className={styles.secondary} onClick={()=>open(s.id)}>Lire</button>{["draft","rejected"].includes(s.status)&&<><button className={styles.secondary} onClick={()=>void editStory(s.id)}>Modifier</button><button className={styles.secondary} disabled={busy} onClick={()=>void deleteDraft(s.id)}>Supprimer</button></>}</div></article>):empty("Aucune œuvre dans ton espace.")}</>}</>}
+    {tab==="following"&&<FollowingFeed key={userId||"guest"} db={db} userId={userId} followed={followed} open={open} openAuthors={()=>go("authors")}/>}
+    {tab==="author"&&<>{authorProfile?<><div className={styles.panel}><div className={styles.heading}><div><span className={styles.avatarLarge}>{authorProfile.display_name.slice(0,1).toUpperCase()}</span><h1>{authorProfile.display_name}</h1><p>{authorProfile.bio||"Aucune biographie."}</p></div>{userId!==authorId&&authorId&&<button className={styles.primary} disabled={busy} onClick={()=>void follow(authorId)}>{followed.includes(authorId)?"Ne plus suivre":"Suivre"}</button>}</div></div><div className={styles.heading}><h2>Œuvres publiées</h2><button className={styles.secondary} onClick={()=>{if(navigator.clipboard)void navigator.clipboard.writeText(location.origin+"/communaute?auteur="+encodeURIComponent(authorProfile.id)).then(()=>setNotice("Lien du profil copié.")).catch(()=>setNotice("Copie indisponible : utilise l’adresse de cette page."));else setNotice("Copie indisponible : utilise l’adresse de cette page.");}}>Partager le profil</button></div>{authorStories.length?<div className={styles.grid}>{authorStories.map(card)}</div>:empty("Aucune œuvre publiée.")}</>:empty(error?"Profil indisponible.":"Chargement du profil…")}</>}
+    {tab==="moderation"&&isModerator&&<><h1>Validation éditoriale</h1><p className={styles.muted}>Consulte chaque œuvre avant de prendre une décision. Tes propres textes doivent être relus par un autre modérateur.</p>{pending.length?pending.map(s=><div className={styles.panel} key={s.id}><h2>{s.title}</h2><p>{s.author?.display_name||"Auteur"} · {s.category}</p><button className={styles.primary} onClick={()=>open(s.id)}>Lire avant décision</button></div>):empty("Aucune œuvre en attente.")}<AuthorReleases key={userId||"guest"} db={db} userId={userId} mode="moderator" onPublished={()=>void refresh()}/><ReportQueue key={userId||"guest"} {...plusProps}/></>}
+    {tab==="reader"&&<><button className={styles.back} onClick={()=>go("discover")}><ArrowLeft size={16}/> Retour aux œuvres</button>{story&&story.id===selected&&(story.status==="published"||story.author_id===userId||(isModerator&&story.status==="pending"))?<><div className={styles.readerHead}><div className={styles.badge}>{statusLabel[story.status]} · {story.category}</div><h1 dir="auto">{story.title}</h1><button className={styles.authorLink} onClick={()=>void authorView(story.author_id)}>{story.author?.display_name||"Auteur"}</button><p dir="auto">{story.synopsis}</p><small>{date(story.published_at)}</small>{story.status==="published"&&<div className={styles.actions}><button className={`${styles.secondary} ${liked?styles.selected:""}`} disabled={busy} aria-pressed={liked} onClick={()=>void like()}><Heart size={18} fill={liked?"currentColor":"none"}/> {likes} appréciation(s)</button>{story.author_id!==userId&&<button className={styles.secondary} disabled={busy} onClick={()=>void follow(story.author_id)}>{followed.includes(story.author_id)?"Ne plus suivre":"Suivre l’auteur"}</button>}</div>}{story.status==="published"&&<ReaderTools key={story.id+":"+userId} db={db} userId={userId} hasProfile={Boolean(profile)} storyId={story.id}/>}</div>{readingBook?<ReadingStudio key={readingBook.id} book={readingBook} publicBook={()=>fetchPublicCommunity(story.id)} onPassageChange={setChapter}/>:<div className={styles.panel}><label>Chapitre<select value={chapter} onChange={e=>setChapter(+e.target.value)}>{(story.chapters||[]).map((c,i)=><option key={i} value={i}>{i+1}. {c.title}</option>)}</select></label>{story.chapters?.[chapter]&&<article className={styles.readText} lang={story.language} dir={story.language==="ar"?"rtl":"auto"}><h2>{story.chapters[chapter].title}</h2><p>{story.chapters[chapter].text}</p></article>}<div className={styles.heading}><button className={styles.secondary} disabled={chapter===0} onClick={()=>setChapter(c=>c-1)}>Précédent</button><button className={styles.secondary} disabled={chapter>=(story.chapters?.length||1)-1} onClick={()=>setChapter(c=>c+1)}>Suivant</button></div></div>}{isModerator&&story.author_id!==userId&&["pending","published"].includes(story.status)&&<div className={styles.panel}><h2>Décision de modération</h2><div className={styles.actions}>{story.status==="pending"&&<button disabled={busy} className={styles.primary} onClick={()=>void moderate(story.id,"published")}><Check size={17}/> Valider et publier</button>}<button disabled={busy} className={styles.secondary} onClick={()=>void moderate(story.id,"rejected")}>Renvoyer à l’auteur</button></div></div>}{story.status==="published"&&story.published_at&&<ChapterDiscussion key={story.id+":"+userId+":"+chapter+":"+story.published_at} db={db} storyId={story.id} edition={story.published_at} chapter={chapter} chapterTitle={story.chapters?.[chapter]?.title||"Chapitre"} userId={userId} hasProfile={Boolean(profile)} moderator={isModerator}/>}</>:empty(!configured?"Supabase non configuré.":error?"Œuvre indisponible.":"Chargement de l’œuvre…")}</>}
+  </main>;
+}

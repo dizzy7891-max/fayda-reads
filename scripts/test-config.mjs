@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {validateSupabaseConfig} from "../lib/supabase-config.ts";
+assert.equal(validateSupabaseConfig(),null);
+assert.equal(validateSupabaseConfig("https://example.supabase.co"),null);
+assert.equal(validateSupabaseConfig("not-a-url","key"),null);
+assert.equal(validateSupabaseConfig("https://TON-PROJET.supabase.co","key"),null);
+assert.equal(validateSupabaseConfig("https://example.supabase.co","TA_CLE_PUBLIQUE"),null);
+assert.equal(validateSupabaseConfig("https://example.supabase.co","sb_secret_test"),null);
+const fakeJwt="header."+Buffer.from(JSON.stringify({role:"service_role"})).toString("base64url")+".signature";
+assert.equal(validateSupabaseConfig("https://example.supabase.co",fakeJwt),null);
+assert.deepEqual(validateSupabaseConfig(" https://example.supabase.co "," sb_publishable_test "),{url:"https://example.supabase.co",key:"sb_publishable_test"});
+console.log("OK : 8 scénarios de configuration.");

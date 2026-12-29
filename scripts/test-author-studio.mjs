@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {coverIndex,wordCount,dakarInputToIso,dateToInput,saveDraft,readDraft,clearDraft} from "../lib/author-studio.ts";
+const storage=new Map();globalThis.localStorage={setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)??null,removeItem:k=>storage.delete(k)};
+assert.equal(coverIndex("forest"),0);assert.equal(coverIndex("ink"),2);assert.equal(coverIndex("auto",7),3);
+assert.equal(wordCount("  mot   كلمة\n test "),3);assert.equal(wordCount("  "),0);
+assert.equal(dakarInputToIso("2027-01-01T08:30"),"2027-01-01T08:30:00.000Z");
+assert.equal(dateToInput("2027-01-01T08:30:00Z"),"2027-01-01T08:30");
+assert.equal(dakarInputToIso(""),null);assert.throws(()=>dakarInputToIso("invalid"));
+const draft={title:"Test",chapters:[{title:"Chapitre",text:"Texte"}],coverStyle:"ink"};
+assert.equal(saveDraft("a",draft),true);assert.deepEqual(readDraft("a").edit,draft);assert.equal(readDraft("b"),null);
+assert.equal(clearDraft("a"),true);assert.equal(readDraft("a"),null);
+console.log("OK : 14 vérifications couverture, mots, dates de Dakar et brouillons isolés par compte.");
