@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {cleanInterests,moveItem,surroundText,richParts,csvField,dailyStreak} from "../lib/upgrade.ts";
+import {suggest} from "../lib/social.ts";
+assert.deepEqual(cleanInterests({topics:["Récit","Récit","unknown"],done:true}),{topics:["Récit"],done:true});
+assert.deepEqual(cleanInterests(null),{topics:[],done:false});
+assert.deepEqual(moveItem(["a","b","c"],0,2),["b","c","a"]);
+assert.deepEqual(moveItem(["a"],0,-1),["a"]);
+assert.deepEqual(surroundText("abc",1,3,"**","**"),{text:"a**bc**",start:3,end:5});
+assert.deepEqual(richParts("A **B** *C* <script>"),[{kind:"text",text:"A "},{kind:"bold",text:"B"},{kind:"text",text:" "},{kind:"italic",text:"C"},{kind:"text",text:" <script>"}]);
+assert.equal(csvField("=1+1"),"\"'=1+1\"");
+assert.equal(csvField('Mot "cité"'),'"Mot ""cité"""');
+assert.equal(dailyStreak({"2026-12-28":["p","q"],"2026-12-27":["r","s"]},2,new Date(2026,11,29)),2);
+const story=(id,category)=>({id,category,author_id:"a",title:id,synopsis:"",language:"fr",status:"published",published_at:"2026-12-01",updated_at:"2026-12-01",author:null});
+assert.equal(suggest([story("1","Récit"),story("2","Méditation")],[],[],[],null,["Méditation"])[0].story.id,"2");
+console.log("OK : 10 tests de lancement V3.11.");
