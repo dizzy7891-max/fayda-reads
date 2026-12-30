@@ -23,3 +23,6 @@
 .workflow b{display:grid;place-items:center;width:25px;height:25px;flex-shrink:0;border-radius:50%;background:var(--fayda-forest);color:white}
 @media(max-width:700px){.moduleNav{grid-template-columns:1fr 1fr}.stats{gap:8px}.stats>div{padding:10px 12px;gap:4px;min-height:72px}.stats strong{font-size:25px}.stats span{font-size:12px}.workflow{grid-template-columns:1fr 1fr}.header{gap:8px;padding-bottom:10px}.user{gap:8px}.user .secondary{padding:7px 9px;font-size:12px}.heading h1{font-size:25px}}
 @media(max-width:350px){.moduleNav{grid-template-columns:1fr}}
+.danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 15px;border:1px solid #8b3029;border-radius:10px;background:#8b3029;color:#fff;font-weight:650;font-size:14px;cursor:pointer;max-width:100%}
+.root .removalCheck{display:flex;flex-direction:row;align-items:center;gap:10px}
+.root .removalCheck input{width:20px;height:20px;flex-shrink:0;accent-color:var(--fayda-forest)}
