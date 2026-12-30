@@ -92,3 +92,6 @@
  .progressInfo{gap:6px;flex-wrap:wrap}.privacy{font-size:12px}.shell[data-focus=true]{padding-bottom:36px}
  .passageActions{grid-template-columns:repeat(4,minmax(0,1fr))}.passageActions button{min-height:44px}
 }
+
+.titleArabic{font-family:var(--font-amiri),serif;font-size:clamp(24px,5vw,36px);line-height:1.5;margin:4px 0;text-align:start}
+.excerptLabel{font-size:13px;font-weight:600;margin:6px 0;color:inherit}

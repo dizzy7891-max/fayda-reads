@@ -11,7 +11,7 @@ async function prepareShell(){
 // Caller must obtain the book through the anonymous public reader before calling this function.
 export async function saveOfflineCopy(book:ReadingBook){
  if(!book.passages.length||book.passages.length>20000)throw Error("Œuvre vide ou trop volumineuse.");
- const copy:Copy={id:book.id,title:book.title,author:book.author||"",passages:book.passages.map(p=>({id:p.id,label:p.label,arabic:p.arabic,phonetic:p.phonetic,fr:p.fr,en:p.en,text:p.text,language:p.language,verified:p.verified})),savedAt:Date.now()};
+ const copy:Copy={id:book.id,title:book.title+(book.excerpt?` — Extrait · Vers ${book.excerpt.start}–${book.excerpt.end}`:""),author:book.author||"",passages:book.passages.map(p=>({id:p.id,label:p.label,arabic:p.arabic,phonetic:p.phonetic,fr:p.fr,en:p.en,text:p.text,language:p.language,verified:p.verified})),savedAt:Date.now()};
  copy.bytes=new Blob([JSON.stringify(copy)]).size;if(copy.bytes>5*1024*1024)throw Error("Œuvre trop volumineuse pour la bibliothèque locale. Utilise le fichier HTML.");
  await prepareShell();const db=await openDb();
  try{await new Promise<void>((resolve,reject)=>{const t=db.transaction("books","readwrite");const s=t.objectStore("books");const get=s.count();get.onsuccess=()=>{if(get.result>=100){const found=s.getKey(copy.id);found.onsuccess=()=>{if(found.result!==undefined)s.put(copy);else t.abort();};}else s.put(copy);};t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error);t.onabort=()=>reject(Error("Bibliothèque locale pleine ou stockage indisponible."));});}finally{db.close();}

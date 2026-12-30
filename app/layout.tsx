@@ -30,12 +30,12 @@ export const metadata: Metadata = {
   icons:{apple:'/icons/apple-touch-icon.png'},
 };
 
-export const viewport:Viewport={themeColor:"#F7F5EE",viewportFit:"cover"};
+export const viewport:Viewport={themeColor:"#F7F5EE",viewportFit:"contain"};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" suppressHydrationWarning className={`${inter.variable} ${amiri.variable} ${lora.variable}`}>
-      <body className="font-sans antialiased"><MobileProvider><AudioProvider><LanguageProvider>{children}</LanguageProvider></AudioProvider></MobileProvider></body>
+      <body className="font-sans antialiased"><div id="fayda-safe-top" aria-hidden="true"/><MobileProvider><AudioProvider><LanguageProvider>{children}</LanguageProvider></AudioProvider></MobileProvider></body>
     </html>
   );
 }

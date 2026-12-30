@@ -53,9 +53,6 @@ main:has([data-fayda-reader][data-theme=night]) > section:not([data-fayda-reader
 /* Night reading: keep the return link readable when it has a filled surface. */
 main:has([data-fayda-reader][data-theme=night]) > a{background:#20312A!important;color:#F5F0DE!important;border-color:#405348!important}
 @media(max-width:700px){
- body:has([data-fayda-reader]){padding-top:env(safe-area-inset-top,0px)}
- body:has([data-fayda-reader])::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--fayda-ivory);z-index:90;pointer-events:none}
- body:has([data-fayda-reader][data-theme=night])::before{background:#111E19}
  main:has([data-fayda-reader]){padding-bottom:calc(85px + env(safe-area-inset-bottom,0px))}
 }
 
@@ -63,12 +60,15 @@ html[data-audio-playing=true] body{padding-bottom:240px;}
 @media(max-width:600px){html[data-audio-playing=true] body{padding-bottom:280px;}}
 
 /* V6: distinguish prose from verse without changing the source. */
-[data-reader-format="prose"] [lang="ar"],[data-reader-format="tafsir"] [lang="ar"],[data-reader-format="travel"] [lang="ar"] {text-align:start;line-height:1.95}
+[data-reader-format="prose"] article [lang="ar"],[data-reader-format="tafsir"] article [lang="ar"],[data-reader-format="travel"] article [lang="ar"] {text-align:start;line-height:1.95}
 
 /* V9.8: single safe-area owner across all online screens. */
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
 @media(max-width:900px){
  body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
- body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--fayda-ivory);z-index:100;pointer-events:none}
- body:has([data-fayda-reader][data-theme=night])::before{background:#111E19}
 }
+
+/* Keep iOS safe area outside scrollable text; fallback for exposed insets. */
+html{background:var(--fayda-ivory)}
+#fayda-safe-top{position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--fayda-ivory);z-index:2147483647;pointer-events:none}
+body:has([data-fayda-reader][data-theme=night]) #fayda-safe-top{background:#111E19}

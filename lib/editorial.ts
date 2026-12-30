@@ -1,3 +1,4 @@
+import {editorialDisplay} from "./editorial-display";
 import {validCues,type AudioCue} from "./learning";
 import type {Edition} from "./books";
 import type {ReadingBook} from "./reading";
@@ -19,5 +20,6 @@ export function parseCorpus(input:string):CorpusPoem[]{
  return list as CorpusPoem[];
 }
 export function editorialBook(row:{id:string;title:string;author:string;poem:CorpusPoem;edition?:Edition}):ReadingBook{
- return {id:"editorial:"+row.id,title:row.title,author:row.author,audio:row.edition?.audio_url?{url:row.edition.audio_url,cues:validCues(row.edition.audio_cues||[],row.poem.verses.map(v=>v.id))||[]}:undefined,passages:row.poem.verses.map(v=>({id:v.id,label:"Vers "+v.position,arabic:v.arabic,phonetic:v.transliteration||undefined,fr:v.translations.fr||undefined,en:v.translations.en||undefined}))};
+ const d=editorialDisplay(row.title,row.author);
+ return {id:"editorial:"+row.id,title:d.title,titleArabic:d.latin?d.arabic:undefined,excerpt:d.excerpt,author:d.author,audio:row.edition?.audio_url?{url:row.edition.audio_url,cues:validCues(row.edition.audio_cues||[],row.poem.verses.map(v=>v.id))||[]}:undefined,passages:row.poem.verses.map(v=>({id:v.id,label:"Vers "+v.position,arabic:v.arabic,phonetic:v.transliteration||undefined,fr:v.translations.fr||undefined,en:v.translations.en||undefined}))};
 }

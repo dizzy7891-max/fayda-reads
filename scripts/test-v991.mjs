@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {editorialDisplay} from "../lib/editorial-display.ts";
+const title="روح الأدب (1–10)";
+const result=editorialDisplay(title,"Cheikh Ibrahima Niass (RTA");
+assert.deepEqual(result,{title:"Rûḥ al-Adab",arabic:"روح الأدب",latin:"Rûḥ al-Adab",excerpt:{start:1,end:10},author:"Cheikh Ibrahima Niass (RTA)"});
+assert.equal(editorialDisplay("روح الأدب").excerpt,undefined);
+assert.equal(editorialDisplay("Autre ouvrage (2024)").title,"Autre ouvrage (2024)");
+assert.equal(editorialDisplay("Autre ouvrage (10–1)").excerpt,undefined);
+assert.equal(editorialDisplay("Autre ouvrage (0–10)").excerpt,undefined);
+assert.equal(editorialDisplay("Autre ouvrage").excerpt,undefined);
+assert.equal(title,"روح الأدب (1–10)");
+console.log("V9.9.1 : titres bilingues, extraits explicites, auteur et non-mutation OK");
