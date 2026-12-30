@@ -1,4 +1,4 @@
-export const release = "5.0";
+export const release = "5.1";
 export type Level = "ok"|"review"|"block";
 export type Finding = {label:string;level:Level;detail:string};
 type Probe = {data:unknown[]|null;error:{code?:string}|null;status:number};

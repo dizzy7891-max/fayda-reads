@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {sectionPath,orderedSections,publicStructure} from "../lib/library-structure.ts";
+const s=(id,parent_id,position,status="published")=>({id,parent_id,position,status,book_id:"b",title:id,title_ar:"",kind:"chapter",source_reference:"fixture",depth:1});
+const nodes=[s("C","A",2),s("A",null,1),s("B","A",1),s("D","A",3,"draft"),s("E","missing",4),s("F","F",5)];
+assert.deepEqual(sectionPath("B",nodes).map(n=>n.id),["A","B"]);
+assert.deepEqual(sectionPath("F",nodes),[]);assert.deepEqual(sectionPath("E",nodes),[]);
+assert.deepEqual(orderedSections(nodes).map(x=>x.section.id),["A","B","C","D"]);
+const rows=[{id:"t1",edition:{chapter:"ancien"}},{id:"t2",edition:{}},{id:"t3",edition:{chapter:"ancien"}}];
+const groups=publicStructure(rows,nodes,[{corpus_id:"t1",section_id:"C"},{corpus_id:"t2",section_id:"B"},{corpus_id:"t3",section_id:"D"}]);
+assert.deepEqual(groups.map(g=>g.label),["A / B","A / C","ancien"]);
+assert.deepEqual(groups.flatMap(g=>g.rows.map(r=>r.id)).sort(),["t1","t2","t3"]);
+assert.deepEqual(publicStructure(rows,[],[]).map(g=>g.label),["ancien","Textes"]);
+console.log("OK : hiérarchie, ordre, rubriques privées et secours historique.");
