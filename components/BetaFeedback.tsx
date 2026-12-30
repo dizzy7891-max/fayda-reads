@@ -1,0 +1,13 @@
+"use client";
+import {useState} from "react";
+import {ClipboardCheck,Download} from "lucide-react";
+import Link from "./SmartLink";
+import {betaChecks,initialBeta,betaText,type TestStatus,type BetaReport} from "../lib/beta";
+import {downloadBlob} from "../lib/reading";
+import css from "./NextStage.module.css";
+export default function BetaFeedback(){
+ const [report,setReport]=useState<BetaReport>(initialBeta),[msg,setMsg]=useState("");
+ const tested=betaChecks.filter(([id])=>report.checks[id]&&report.checks[id]!=="untested").length,issues=betaChecks.filter(([id])=>report.checks[id]==="issue").length;
+ function save(){downloadBlob(new Blob([betaText(report)],{type:"text/plain;charset=utf-8"}),"faydareads-retour-beta-9.7.txt");setMsg("Rapport préparé. Transmets-le à l’équipe éditoriale.");}
+ return <main className={css.root}><Link className={css.link} href="/aide">← Centre d’aide</Link><header className={css.hero}><ClipboardCheck size={32}/><h1>Participer à la bêta</h1><p>Teste FaydaReads et transmets tes observations à l’équipe.</p></header><section className={css.panel}><h2>Parcours de test</h2><p>{tested} / {betaChecks.length} testés · {issues} problème(s)</p><label>Appareil ou navigateur (facultatif)<input value={report.device} maxLength={100} onChange={e=>setReport({...report,device:e.target.value})} placeholder="Ex. iPhone, Safari"/></label>{betaChecks.map(([id,label])=><label key={id}>{label}<select value={report.checks[id]||"untested"} onChange={e=>setReport({...report,checks:{...report.checks,[id]:e.target.value as TestStatus}})}><option value="untested">Non testé</option><option value="ok">Réussi</option><option value="issue">Problème rencontré</option></select></label>)}</section><section className={css.panel}><h2>Décrire le retour</h2><label>Priorité<select value={report.severity} onChange={e=>setReport({...report,severity:e.target.value as BetaReport["severity"]})}><option value="suggestion">Suggestion</option><option value="minor">Gêne</option><option value="blocking">Bloquant</option></select></label>{([["steps","Étapes pour reproduire"],["expected","Résultat attendu"],["actual","Résultat observé"]] as const).map(([key,label])=><label key={key}>{label}<textarea value={report[key]} maxLength={1500} rows={3} onChange={e=>setReport({...report,[key]:e.target.value})}/></label>)}<p className={css.muted}>N’indique ni mot de passe, ni e-mail, ni contenu privé. Le rapport n’est pas transmis automatiquement.</p><button className={css.primary} disabled={!tested&&!report.actual.trim()} onClick={save}><Download size={18}/> Télécharger mon retour</button>{msg&&<p role="status">{msg}</p>}</section></main>;
+}

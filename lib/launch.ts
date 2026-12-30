@@ -1,4 +1,4 @@
-export const release = "9.2";
+export const release = "9.7";
 export type Level = "ok"|"review"|"block";
 export type Finding = {label:string;level:Level;detail:string};
 type Probe = {data:unknown[]|null;error:{code?:string}|null;status:number};
@@ -25,6 +25,9 @@ export const checklist = [
  ["moderation","Signalements : confidentialité, conflits d’intérêts et décisions testés"],
  ["seo","Sitemap, robots.txt, domaine et aperçu de partage contrôlés"],
  ["documents","Recherche documentaire : sources publiées uniquement, FR/EN/AR, absence de résultat et exercice de mémorisation"],
+ ["study-sync","Révisions : fusion entre deux appareils, conflits et isolation de deux comptes"],
+ ["ai-pilot","Assistant IA (si activé) : autorisation admin, citations, absence de sources, limite et coût"],
+ ["keyboard","Navigation clavier, focus visible, zoom à 200 %, direction arabe et lecteur d’écran"],
  ["beta","Retours de condisciples recueillis et anomalies bloquantes corrigées"]
 ] as const;
 export function feedbackDraft(page:string,description:string){

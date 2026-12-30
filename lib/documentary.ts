@@ -25,3 +25,27 @@ export function findEvidence(rows:Source[],q:string,field:Field="all",limit=12):
  }
  return results.sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title)||a.position-b.position).slice(0,limit);
 }
+
+// Small editorial-neutral thesaurus: alternative search words, never religious equivalences.
+export const themes=[
+ {id:"patience",label:"Patience",words:["patience","patient","endurance","الصبر","صبر","steadfastness"]},
+ {id:"knowledge",label:"Connaissance",words:["connaissance","science","savoir","knowledge","علم","العلم"]},
+ {id:"love",label:"Amour",words:["amour","love","محبة","المحبة","حب"]},
+ {id:"gratitude",label:"Gratitude",words:["gratitude","remerciement","thankfulness","شكر","الشكر"]},
+ {id:"prayer",label:"Invocation",words:["invocation","supplication","دعاء","الدعاء"]},
+ {id:"remembrance",label:"Zikr",words:["zikr","dhikr","ذكر","الذكر","remembrance"]},
+ {id:"mercy",label:"Miséricorde",words:["miséricorde","mercy","رحمة","الرحمة"]},
+ {id:"sincerity",label:"Sincérité",words:["sincérité","sincerity","اخلاص","الإخلاص"]}
+] as const;
+export function thematicWords(q:string,field:Field){
+ const words=terms(q);const relevant=themes.filter(t=>t.words.some(x=>words.includes(normalize(x))));
+ const candidates=relevant.flatMap(t=>[...t.words]).filter(w=>!words.includes(normalize(w))&&(field==="all"||(field==="ar"?/[\u0600-\u06ff]/.test(w):!/[\u0600-\u06ff]/.test(w))));
+ return [...new Set(candidates)].slice(0,5);
+}
+export function thematicEvidence(rows:Source[],q:string,field:Field="all",expanded:string[]=[]){
+ const found=findEvidence(rows,q,field).map(h=>({...h,related:false}));
+ const exact=new Set(found.map(h=>h.workId+":"+h.passageId));
+ const related=expanded.flatMap(word=>findEvidence(rows,word,field).map(h=>({...h,related:true}))).filter(h=>!exact.has(h.workId+":"+h.passageId));
+ const unique=new Map<string,typeof related[number]>();for(const h of related){const k=h.workId+":"+h.passageId;if(!unique.has(k))unique.set(k,h);}
+ return [...found,...unique.values()].slice(0,12);
+}

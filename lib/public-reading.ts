@@ -27,10 +27,11 @@ export async function fetchPublicEditorial(id:string):Promise<ReadingBook>{
 }
 
 // The documentary feature never reads the private corpus or historical archives.
-export async function searchDocuments(q:string,field:import("./documentary").Field){
- const {terms,rankedCandidates,findEvidence}=await import("./documentary");
+export async function searchDocuments(q:string,field:import("./documentary").Field, thematic=false){
+ const {terms,rankedCandidates,thematicEvidence,thematicWords}=await import("./documentary");
  const words=terms(q);if(!words.length)throw Error("Saisis au moins un mot significatif.");
- const searches=[q.trim(),...words.filter(w=>w!==q.trim())].slice(0,6);
+ const expanded=thematic?thematicWords(q,field):[];
+ const searches=[...new Set([q.trim(),...words,...expanded])].slice(0,11);
  const db=publicDb();
  const groups=await Promise.all(searches.map(async query=>{
   const r=await db.rpc("fayda_search_library_v6",{p_query:query,p_field:field,p_collection:"",p_offset:0});
@@ -41,5 +42,5 @@ export async function searchDocuments(q:string,field:import("./documentary").Fie
  const r=await db.from("fayda_heritage").select("id,title,author,collection,poem,edition").in("id",ids);
  if(r.error)throw Error("Passages publiés indisponibles.");
  const rows=(r.data||[]) as import("./documentary").Source[];
- return {hits:findEvidence(rows,q,field),limited:groups.some(g=>g.length>=25)||new Set(groups.flat().map(g=>g.id)).size>ids.length,works:rows.length};
+ return {hits:thematicEvidence(rows,q,field,expanded),limited:groups.some(g=>g.length>=25)||new Set(groups.flat().map(g=>g.id)).size>ids.length,works:rows.length};
 }
