@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {checkMp3,validateTrack,emptyTrack,maxAudioBytes,audioTime,audioPath} from "../lib/audio.ts";
+assert.throws(()=>validateTrack(emptyTrack));
+assert.throws(()=>validateTrack({...emptyTrack,title:"Test",reciter:"R",rights_confirmed:true,cover_url:"http://example.com"}));
+assert.equal(validateTrack({...emptyTrack,title:" Test ",reciter:"R",rights_confirmed:true}).title,"Test");
+assert.equal(audioTime(65),"1:05");assert.equal(audioPath("id"),"id.mp3");
+await checkMp3(new File([new Uint8Array([73,68,51,0,0,0])],"test.mp3"));
+await assert.rejects(checkMp3(new File(["not mp3"],"fake.mp3")));
+await assert.rejects(checkMp3(new File([new Uint8Array(maxAudioBytes+1)],"large.mp3")));
+console.log("OK : validation des fiches, extension, en-tête MP3 et limite de taille.");

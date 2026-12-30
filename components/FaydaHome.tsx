@@ -212,7 +212,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
         <nav className={styles.shortcuts} aria-label="Accès rapides">
           <button onClick={()=>discover("Patrimoine validé")}><span><BookOpen size={22}/></span>Patrimoine</button>
           <button onClick={()=>discover("Communauté")}><span><Feather size={22}/></span>Écrits</button>
-          <button onClick={()=>discover("Patrimoine validé",true)}><span><Headphones size={22}/></span>Récitations</button>
+          <Link href="/audio"><span><Headphones size={22}/></span>Zikr & audio</Link>
           <Link href="/communaute?onglet=clubs"><span><Users size={22}/></span>Clubs</Link>
         </nav>
         {ready && lastPosition && <section className={styles.homeShelf}><h2>Reprendre ma lecture</h2><Link className={styles.resume} href={readerPath(lastPosition.id,lastPosition.position.passageId)||"/"}><span className={styles.resumeIcon}><BookOpen size={24}/></span><div><strong>{lastPosition.position.title}</strong><p>Passage {lastPosition.position.index+1} sur {lastPosition.position.total}</p><progress className={styles.readProgress} aria-label="Position dans le texte" value={Math.max(0,Math.min(lastPosition.position.index+1,lastPosition.position.total))} max={Math.max(1,lastPosition.position.total)}/></div><ChevronRight size={20}/></Link></section>}
