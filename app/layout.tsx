@@ -19,7 +19,10 @@ const amiri = Amiri({
 const lora = Lora({subsets: ['latin'],variable: '--font-lora',display:'swap'});
 
 export const metadata: Metadata = {
-  title: 'FaydaReads — Lire, écrire et transmettre',
+  title: {default:'FaydaReads — Lire, écrire et transmettre',template:'%s | FaydaReads'},
+  applicationName:'FaydaReads',
+  openGraph:{type:'website',siteName:'FaydaReads',title:'FaydaReads — Lire, écrire et transmettre',description:'Bibliothèque spirituelle et littéraire de la Fayḍa.',locale:'fr_FR',alternateLocale:['en','ar']},
+  twitter:{card:'summary',title:'FaydaReads',description:'Lire, écrire et transmettre.'},
   description: 'Le patrimoine de Cheikh Ibrahima Niass et les écrits de ses condisciples.',
   appleWebApp:{capable:true,title:'FaydaReads',statusBarStyle:'default'},
   icons:{apple:'/icons/apple-touch-icon.png'},

@@ -173,3 +173,21 @@
 .cover5{background:linear-gradient(145deg,#54525F,#33313C)}
 .cover6{background:linear-gradient(145deg,#286963,#164944)}
 .cover7{background:linear-gradient(145deg,#625174,#40334F)}
+
+/* V5: header controls share one compact row; search stays below. */
+.top .notificationButton,.top .profileButton{margin-inline-start:0;margin-inline-end:0}
+.shell[dir=rtl] .sidebar{border-left:1px solid var(--line);border-right:0}
+.shell[dir=rtl] .brand,.shell[dir=rtl] .mobileBrand{text-align:start}
+.shell[dir=rtl] .resume>svg:last-child,.shell[dir=rtl] .textLink>svg:last-child,.shell[dir=rtl] .hero button>svg,.shell[dir=rtl] .sectionHead button>svg{transform:scaleX(-1)}
+.shell[dir=rtl] .hero h1,.shell[dir=rtl] .homeShelf h2,.shell[dir=rtl] .pageHeading h1{letter-spacing:0}
+.shell[dir=rtl] .rail{margin-right:0;margin-left:-16px;padding-left:16px;padding-right:0}
+@media(max-width:740px){
+ .top{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,44px);gap:8px}
+ .top .mobileBrand{min-width:0;gap:7px;font-size:17px;white-space:nowrap;letter-spacing:-.6px}
+ .top .mobileBrand .mark{flex-shrink:0;width:32px;height:32px}
+ .top .search{grid-column:1/-1;grid-row:2;order:initial;width:100%}
+ .top .profileButton:has(span){width:44px;height:44px;min-width:44px;padding:0;border-radius:50%}
+ .top .profileButton span{display:none}
+ .top .profileButton:has(span) svg{width:21px}
+}
+@media(max-width:350px){.top{gap:5px}.top .mobileBrand{font-size:15px;gap:5px}.top .mobileBrand .mark{width:28px;height:28px}}
