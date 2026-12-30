@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import {brandCover,palette} from "../lib/brand.ts";
-assert.equal(brandCover("editorial",null,"Recueil"),0);
-assert.equal(brandCover("legacy",null,"Recueil"),1);
-assert.ok([2,3].includes(brandCover("community","auto","Récit")));
+for(const source of ["legacy","editorial","community"]){
+ const ids=Array.from({length:128},(_,i)=>"work-"+i);
+ assert.equal(new Set(ids.map(id=>brandCover(source,null,id))).size,8);
+ const previous=ids.map(id=>[id,brandCover(source,null,id)]);
+ for(const [id,color] of previous.reverse())assert.equal(brandCover(source,"auto",id),color);
+}
 assert.equal(brandCover("community","auto","Récit"),brandCover("community",null,"Re\u0301cit"));
 for (const [i,style] of ["forest","sand","ink","olive"].entries())assert.equal(brandCover("community",style,"Récit"),i);
 function lum(hex){const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}

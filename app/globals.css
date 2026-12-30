@@ -52,3 +52,9 @@ main:has([data-fayda-reader][data-theme=night]) > div:first-child > a{color:#DCE
 main:has([data-fayda-reader][data-theme=night]) > section:not([data-fayda-reader]){background:#20312A;color:#F5F0DE;border-color:#405348}
 /* Night reading: keep the return link readable when it has a filled surface. */
 main:has([data-fayda-reader][data-theme=night]) > a{background:#20312A!important;color:#F5F0DE!important;border-color:#405348!important}
+@media(max-width:700px){
+ body:has([data-fayda-reader]){padding-top:env(safe-area-inset-top,0px)}
+ body:has([data-fayda-reader])::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--fayda-ivory);z-index:90;pointer-events:none}
+ body:has([data-fayda-reader][data-theme=night])::before{background:#111E19}
+ main:has([data-fayda-reader]){padding-bottom:calc(85px + env(safe-area-inset-bottom,0px))}
+}

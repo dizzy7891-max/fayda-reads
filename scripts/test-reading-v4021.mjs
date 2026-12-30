@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {cleanPrefs,translationLanguages,quoteText} from "../lib/reading.ts";
+assert.equal(cleanPrefs({translation:"both"}).translation,"both");
+assert.equal(cleanPrefs({translation:"invalid"}).translation,"fr");
+assert.deepEqual(translationLanguages("both"),["fr","en"]);
+assert.deepEqual(translationLanguages("none"),[]);
+const p={id:"1",label:"1",arabic:"AR",fr:"FR",en:"EN"};
+assert.equal(quoteText(p,"both"),"AR\n\nFR\n\nEN");
+assert.equal(quoteText({...p,en:undefined},"both"),"AR\n\nFR");
+assert.equal(quoteText(p,"none"),"AR");
+console.log("OK : choix FR/EN, traduction double, citation sans texte inventé.");

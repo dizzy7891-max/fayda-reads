@@ -30,3 +30,58 @@
 .shell[data-theme=night] .quotePreview[data-palette=paper]{color:#253c30}
 .shell[data-theme=night] :is(input,select,textarea){background:var(--card);color:var(--ink);border-color:var(--line)}
 @media(max-width:520px){.readerActions button{flex:1 1 140px;overflow-wrap:normal;word-break:normal;font-size:13px!important}.readerActions button svg{flex-shrink:0}}
+
+/* RC2.1 — keep the passage at the centre of the reading experience. */
+.readerActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.readerActions button{min-width:0;white-space:normal;line-height:1.25;text-align:center}
+.readerActions button svg,.controls svg,.passageActions svg{flex-shrink:0}
+.shell[data-focus=true] .readerActions{grid-template-columns:1fr}
+.morePanel{display:grid;gap:12px;border:1px solid var(--line);border-radius:13px;padding:14px;background:var(--card);margin:10px 0}
+.morePanel .learning{margin:0;padding:10px;background:var(--bg)}
+.morePanel .learning .top{gap:8px}
+.morePanel label{margin:0!important}
+.morePanel select{width:100%;min-width:0}
+.goal{padding:10px;border:1px solid var(--line);border-radius:9px}
+.goal summary{font-size:14px;font-weight:650;cursor:pointer}
+.goal>div{padding-top:8px}
+.progress{display:block;padding:10px 14px;margin:12px 0}
+.progress .progressInfo{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.progressInfo span{font-size:12px}
+.shell progress{display:block;appearance:none;-webkit-appearance:none;height:6px;border:0;border-radius:99px;overflow:hidden;background:var(--line);margin-top:8px}
+.shell progress::-webkit-progress-bar{background:var(--line);border-radius:99px}
+.shell progress::-webkit-progress-value{background:var(--brand);border-radius:99px}
+.shell progress::-moz-progress-bar{background:var(--brand);border-radius:99px}
+.languages{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.languages button{min-height:44px;padding:8px 10px}
+.languages label{flex:1;min-width:125px;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:6px;margin:0!important}
+.languages select{min-height:44px;max-width:100%;font-size:16px}
+.translationBlock{border-top:1px solid var(--line);padding-top:13px;margin:15px 0}
+.translationBlock>small{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.02em}
+.translationBlock .translation{padding:0;border:0;margin:7px 0 0}
+.passageActions{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:6px;margin-top:22px}
+.passageActions button{display:flex;flex-direction:column;gap:4px;padding:8px 3px;min-height:56px;font-size:11px;line-height:1.2;text-align:center}
+.memoryActive{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;margin:12px 0;color:var(--brand)}
+.passage{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.shell[data-focus=true] .passageActions{display:none}
+@media(max-width:700px){
+ .shell{max-width:100%;margin:8px auto 0;border:0;border-radius:0;padding:10px 8px 85px}
+ .top h1{font-size:23px;line-height:1.22;margin:7px 0}
+ .readerActions button{font-size:12px!important;flex:initial;padding:6px 4px;min-height:44px;gap:4px;overflow-wrap:normal}
+ .readerActions button svg{width:16px;height:16px}
+ .progress{margin:8px 0;padding:9px 10px;background:transparent;border:0}
+ .languages{gap:5px;margin:8px 0 10px}
+ .languages label{min-width:0;flex:1 1 120px}
+ .languages label>span{display:none}
+ .languages select{width:100%;padding:7px 5px;font-size:16px}
+ .languages button{padding:7px 8px;font-size:12px}
+ .passage{padding:15px 12px;border-radius:12px;min-height:0}
+ .passage h2{font-size:14px;color:var(--muted);margin:0 0 8px}
+ .arabic{margin:8px 0;line-height:2.05}
+ .phonetic,.translation,.body{margin:10px 0}
+ .passageActions button{font-size:11px!important;padding:6px 2px;min-height:50px}
+ .controls{position:fixed;bottom:0;left:0;right:0;z-index:45;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:7px;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));margin:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -3px 14px #00000012}
+ .controls button{padding:8px 4px;min-height:48px}
+ .controls .mainBtn{order:0;width:auto;font-size:13px}
+ .controls button:not(.mainBtn) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .shell[data-focus=true]{padding-bottom:85px}
+}

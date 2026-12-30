@@ -1,11 +1,9 @@
 import type {Source} from "./catalogue";
 const explicitStyles=["forest","sand","ink","olive"] as const;
 export const palette={forest:"#23563F",deep:"#173F32",gold:"#DCC38B",ivory:"#F7F5EE",sage:"#E6EDE4",ink:"#23342B"} as const;
-export function brandCover(source:Source,style:unknown,collection:string){
+export function brandCover(source:Source,style:unknown,stableId:string){
  const explicit=explicitStyles.findIndex(v=>v===style);if(explicit>=0)return explicit;
- if(source==="editorial")return 0;
- if(source==="legacy")return 1;
- // Stable default independent of ordering, preserving explicit author choices.
- let hash=0;for(const c of collection.normalize("NFC"))hash=(hash*31+c.codePointAt(0)!)>>>0;
- return hash%2===0?2:3;
+ let hash=2166136261;
+ for(const c of (source+":"+stableId).normalize("NFC"))hash=Math.imul(hash^c.codePointAt(0)!,16777619);
+ return ((hash^(hash>>>16))>>>0)%8;
 }

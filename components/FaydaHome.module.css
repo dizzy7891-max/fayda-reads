@@ -167,3 +167,9 @@
  .cover[data-source=community] .coverTitle{font-size:17px}
  .cover[data-source=editorial]:before,.cover[data-source=legacy]:before{inset:5px}
 }
+
+/* RC2.1 — four extra automatic cover colors */
+.cover4{background:linear-gradient(145deg,#704150,#482333)}
+.cover5{background:linear-gradient(145deg,#54525F,#33313C)}
+.cover6{background:linear-gradient(145deg,#286963,#164944)}
+.cover7{background:linear-gradient(145deg,#625174,#40334F)}

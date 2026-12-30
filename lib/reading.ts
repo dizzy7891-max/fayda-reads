@@ -1,7 +1,7 @@
 import type {AudioCue} from "./learning";
 export type Passage={id:string;label:string;arabic?:string;phonetic?:string;fr?:string;en?:string;text?:string;language?:string;verified?:boolean};
 export type ReadingBook={id:string;title:string;author?:string;passages:Passage[];audio?:{url:string;cues:AudioCue[]}};
-export type ReadingPrefs={theme:"paper"|"sepia"|"night";size:number;arabicSize:number;spacing:"compact"|"normal"|"relaxed";typeface:"sans"|"serif";arabic:boolean;phonetic:boolean;translation:"fr"|"en"|"none";goal:number};
+export type ReadingPrefs={theme:"paper"|"sepia"|"night";size:number;arabicSize:number;spacing:"compact"|"normal"|"relaxed";typeface:"sans"|"serif";arabic:boolean;phonetic:boolean;translation:"fr"|"en"|"both"|"none";goal:number};
 export const defaults:ReadingPrefs={theme:"sepia",size:2,arabicSize:2,spacing:"normal",typeface:"sans",arabic:true,phonetic:true,translation:"fr",goal:5};
 export const storageKeys={prefs:"fayda_v23_prefs",progress:"fayda_v23_progress",notes:"fayda_v23_notes",daily:"fayda_v23_daily",completed:"fayda_v35_completed",passageFavorites:"fayda_v35_passage_favorites"};
 export type ReadingNote={highlight:boolean;note:string;label?:string};
@@ -13,7 +13,7 @@ export function readLocal<T>(key:string,fallback:T):T{try{return JSON.parse(loca
 export function writeLocal(key:string,value:unknown){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
 export function localDay(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
 export function cleanPrefs(value:Partial<ReadingPrefs>|null):ReadingPrefs{
- return {theme:["paper","sepia","night"].includes(value?.theme||"")?value!.theme!:defaults.theme,size:Number.isInteger(value?.size)&&value!.size!>=0&&value!.size!<=4?value!.size!:defaults.size,arabicSize:Number.isInteger(value?.arabicSize)&&value!.arabicSize!>=0&&value!.arabicSize!<=4?value!.arabicSize!:Number.isInteger(value?.size)&&value!.size!>=0&&value!.size!<=4?value!.size!:defaults.arabicSize,spacing:["compact","normal","relaxed"].includes(value?.spacing||"")?value!.spacing!:defaults.spacing,typeface:value?.typeface==="serif"?"serif":"sans",arabic:typeof value?.arabic==="boolean"?value.arabic:true,phonetic:typeof value?.phonetic==="boolean"?value.phonetic:true,translation:["fr","en","none"].includes(value?.translation||"")?value!.translation!:"fr",goal:Number.isInteger(value?.goal)&&value!.goal!>=1&&value!.goal!<=100?value!.goal!:5};
+ return {theme:["paper","sepia","night"].includes(value?.theme||"")?value!.theme!:defaults.theme,size:Number.isInteger(value?.size)&&value!.size!>=0&&value!.size!<=4?value!.size!:defaults.size,arabicSize:Number.isInteger(value?.arabicSize)&&value!.arabicSize!>=0&&value!.arabicSize!<=4?value!.arabicSize!:Number.isInteger(value?.size)&&value!.size!>=0&&value!.size!<=4?value!.size!:defaults.arabicSize,spacing:["compact","normal","relaxed"].includes(value?.spacing||"")?value!.spacing!:defaults.spacing,typeface:value?.typeface==="serif"?"serif":"sans",arabic:typeof value?.arabic==="boolean"?value.arabic:true,phonetic:typeof value?.phonetic==="boolean"?value.phonetic:true,translation:["fr","en","both","none"].includes(value?.translation||"")?value!.translation!:"fr",goal:Number.isInteger(value?.goal)&&value!.goal!>=1&&value!.goal!<=100?value!.goal!:5};
 }
 export function resolvePosition(passages:Passage[],saved?:Position){const i=passages.findIndex(p=>p.id===saved?.passageId);return i>=0?i:0;}
 export function htmlEscape(s:string){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));}
@@ -24,7 +24,8 @@ export function offlineHtml(book:ReadingBook){
 }
 export function downloadBlob(blob:Blob,name:string){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 export function filename(s:string){return s.replace(/[\\/:*?"<>|\u0000-\u001f]/g,"-").trim().slice(0,90)||"fayda-lecture";}
-export function quoteText(p:Passage,language:ReadingPrefs["translation"]){const primary=p.arabic||p.text||p.phonetic||p.fr||p.en||"";const secondary=language==="en"?p.en:language==="fr"?p.fr:undefined;return [primary,secondary&&secondary!==primary?secondary:""].filter(Boolean).join("\n\n");}
+export function translationLanguages(mode:ReadingPrefs["translation"]):("fr"|"en")[]{return mode==="both"?["fr","en"]:mode==="none"?[]:[mode];}
+export function quoteText(p:Passage,language:ReadingPrefs["translation"]){const primary=p.arabic||p.text||p.phonetic||p.fr||p.en||"";return [...new Set([primary,...translationLanguages(language).map(lang=>p[lang])].filter(Boolean))].join("\n\n");}
 
 // Keep completed passage IDs separate from last position. Existing daily marks are recovered, not guessed.
 export function completedPassages(book:ReadingBook,completed:CompletedMap,history:Record<string,string[]>):string[]{

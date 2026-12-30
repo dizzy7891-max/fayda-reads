@@ -67,3 +67,9 @@
 .root:has([data-fayda-reader][data-theme=night]) :is(.readerHead,.panel,.empty){background:#20312A;color:#F5F0DE;border-color:#405348}
 .root:has([data-fayda-reader][data-theme=night]) :is(.readerHead small,.muted,.back,.authorLink,.comment small){color:#C0D0C4}
 .root:has([data-fayda-reader][data-theme=night]) .comment{border-color:#405348}
+
+/* RC2.1 — four extra automatic cover colors */
+.cover4{background:linear-gradient(145deg,#704150,#482333)}
+.cover5{background:linear-gradient(145deg,#54525F,#33313C)}
+.cover6{background:linear-gradient(145deg,#286963,#164944)}
+.cover7{background:linear-gradient(145deg,#625174,#40334F)}
