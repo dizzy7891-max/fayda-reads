@@ -11,4 +11,4 @@ assert.equal(new Set(checklist.map(([id])=>id)).size,checklist.length);
 assert.ok(feedbackDraft("  lecture ","  erreur  ").includes("Page : lecture\nDescription :\nerreur"));
 assert.ok(feedbackDraft("","x").includes("Non précisée"));
 assert.ok(feedbackDraft("","x").includes(release));
-console.log("OK : 11 tests de lancement V4.0-RC1.");
+console.log("OK : 11 tests de lancement V4.0.");

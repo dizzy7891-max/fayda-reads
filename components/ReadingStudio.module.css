@@ -5,7 +5,7 @@
 .readerActions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
 .sharePanel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0}
 .sharePanel input{width:100%;min-width:0;box-sizing:border-box;font-size:16px}
-.sharePanel .group{margin-top:10px}.shareWhatsApp{display:inline-flex;min-height:44px;align-items:center;background:#23563f;color:white;padding:10px 15px;border-radius:9px;font-size:13px;font-weight:650}
+.sharePanel .group{margin-top:10px}.shareWhatsApp{display:inline-flex;min-height:44px;align-items:center;background:var(--fayda-forest);color:white;padding:10px 15px;border-radius:9px;font-size:13px;font-weight:650}
 .shell[data-focus=true] .learning,.shell[data-focus=true] .bottom,.shell[data-focus=true] .note,.shell[data-focus=true] .passage .group{display:none}
 .shell[data-focus=true] .passage{min-height:0}
 .arabic{text-align:right;word-break:normal;hyphens:none;line-height:2.2;unicode-bidi:plaintext}
@@ -15,8 +15,18 @@
 /* V3.5 — distinct Arabic scale, reading density and personal markers */
 .shell[data-arabic-size="0"]{--ar:1.5rem}.shell[data-arabic-size="1"]{--ar:1.75rem}.shell[data-arabic-size="2"]{--ar:2rem}.shell[data-arabic-size="3"]{--ar:2.4rem}.shell[data-arabic-size="4"]{--ar:2.8rem}
 .shell[data-spacing=compact] :is(.phonetic,.translation,.body){line-height:1.5}.shell[data-spacing=relaxed] :is(.phonetic,.translation,.body){line-height:2.15}.shell[data-spacing=compact] .arabic{line-height:1.9}.shell[data-spacing=relaxed] .arabic{line-height:2.6}
-.shell[data-typeface=serif] :is(.phonetic,.translation,.body){font-family:Georgia,"Times New Roman",serif}
+.shell[data-typeface=serif] :is(.phonetic,.translation,.body){font-family:var(--fayda-serif)}
 .workProgress{flex:1;min-width:120px}.workProgress progress{width:100%;flex:none}
 .searchPanel,.quoteEditor{border:1px solid var(--line);background:var(--card);padding:15px;border-radius:13px;margin:12px 0}.searchPanel input{width:100%;box-sizing:border-box}.searchPanel small{color:var(--muted);font-size:12px}.searchResults{display:grid;gap:5px;margin:10px 0;max-height:250px;overflow-y:auto}.searchResults button{justify-content:space-between;text-align:left}
-.quoteEditor h3{font-size:16px;margin-bottom:10px}.quotePreview{display:grid;gap:16px;text-align:center;white-space:pre-wrap;padding:22px 15px;border:1px solid #c9b47d;outline:1px solid #c9b47d;outline-offset:-7px;margin:12px 0;background:#173e32;color:#fbf6e6;max-height:380px;overflow:auto}.quotePreview[data-palette=paper]{background:#f6efdf;color:#253c30;border-color:#997d45;outline-color:#997d45}.quotePreview[data-palette=night]{background:#19231f;color:#f6f1e7;border-color:#9fb0a0;outline-color:#9fb0a0}.quotePreview p{font-family:var(--font-amiri),Georgia,serif;font-size:1.25rem;line-height:1.75;margin:0}.quotePreview small{font-size:11px}.shell[data-focus=true] :is(.searchPanel,.quoteEditor){display:none}
+.quoteEditor h3{font-size:16px;margin-bottom:10px}.quotePreview{display:grid;gap:16px;text-align:center;white-space:pre-wrap;padding:22px 15px;border:1px solid #c9b47d;outline:1px solid #c9b47d;outline-offset:-7px;margin:12px 0;background:var(--fayda-deep);color:#fbf6e6;max-height:380px;overflow:auto}.quotePreview[data-palette=paper]{background:#f6efdf;color:#253c30;border-color:#997d45;outline-color:#997d45}.quotePreview[data-palette=night]{background:#19231f;color:#f6f1e7;border-color:#9fb0a0;outline-color:#9fb0a0}.quotePreview p{font-family:var(--font-amiri),Georgia,serif;font-size:1.25rem;line-height:1.75;margin:0}.quotePreview small{font-size:11px}.shell[data-focus=true] :is(.searchPanel,.quoteEditor){display:none}
 @media(max-width:520px){.progress>div{flex:1}.settings{gap:13px}.settings>label{flex:1 1 135px;min-width:0}.settings .group{flex-wrap:wrap}.settings input[type=range]{width:100%}}
+
+/* RC2 — reading comfort, including night mode beyond the passage. */
+.shell{--bg:#f7f0df;--card:#fffdf7;--ink:var(--fayda-ink);--brand:var(--fayda-forest);--line:#e2d9c5}
+.shell[data-theme=paper]{--bg:var(--fayda-ivory);--card:var(--fayda-surface);--line:var(--fayda-line)}
+.shell[data-theme=night]{--bg:#17261F;--card:#20312A;--ink:#F5F0DE;--muted:#C0D0C4;--line:#405348;--brand:#B4D7BB;--on:#17261F;--accent:#4F452E;color-scheme:dark}
+.top h1{font-family:var(--fayda-serif);font-weight:600}
+.shell[data-typeface=serif] :is(.phonetic,.translation,.body){font-family:var(--fayda-serif)}
+.shell[data-theme=night] .quotePreview[data-palette=paper]{color:#253c30}
+.shell[data-theme=night] :is(input,select,textarea){background:var(--card);color:var(--ink);border-color:var(--line)}
+@media(max-width:520px){.readerActions button{flex:1 1 140px;overflow-wrap:normal;word-break:normal;font-size:13px!important}.readerActions button svg{flex-shrink:0}}

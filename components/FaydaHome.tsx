@@ -6,7 +6,7 @@ import HomeRail from "./HomeRail";
 import CoverArt from "./CoverArt";
 import {safeHttps} from "../lib/books";
 import {useMobile} from "./MobileProvider";
-import {coverIndex} from "../lib/author-studio";
+import {brandCover} from "../lib/brand";
 
 import { useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
@@ -167,10 +167,10 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
   const archives=works.filter(w=>w.source==="legacy"&&!w.community&&!isHeading(w));
   const favoriteWorks=works.filter(w=>favorites.includes(favoriteKey(w)));
   const empty = (message: string) => <div className={styles.empty}>{message}</div>;
-  const tile = (w: Work, i: number) => (
+  const tile = (w: Work) => (
     <article className={styles.book} key={w.source+":"+w.id}>
       <Link href={w.href} className={styles.bookLink}>
-        <div className={`${styles.cover} ${styles["cover" + coverIndex(w.cover_style,i)]}`} >
+        <div className={`${styles.cover} ${styles["cover" + brandCover(w.source,w.cover_style,w.collection)]}`} data-source={w.source}>
           <CoverArt key={w.cover_url} url={w.cover_url} enabled={mobile.ready&&!mobile.dataSaver}/>
           <span className={styles.coverKind}>{sourceLabels[w.source]}</span>
           {w.title_ar && <span lang="ar" dir="rtl" className={styles.arabic}>{w.title_ar}</span>}
@@ -189,14 +189,14 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
 
   return <div className={styles.shell}>
     <aside className={styles.sidebar}>
-      <button className={styles.brand} onClick={() => navigate("home")}><span className={styles.mark}>ف</span><span>FayḍaReads<small>Lire, écrire et transmettre</small></span></button>
+      <button className={styles.brand} onClick={() => navigate("home")}><span className={styles.mark+" fayda-mark"} aria-hidden="true"/><span>FaydaReads<small>Lire, écrire et transmettre</small></span></button>
       <nav aria-label="Navigation principale">{nav}</nav>
       <Link href="/communaute" className={styles.catalogueLink}>Communauté <ChevronRight size={16}/></Link><Link href="/securite" className={styles.secondary}><ShieldCheck size={19}/> Sécurité du compte <ChevronRight size={16}/></Link>{editorialRole&&<Link href="/admin" className={styles.staffNav}><ShieldCheck size={18}/>{editorialRole==="admin"?"Administration":"Espace éditorial"}<ChevronRight size={16}/></Link>}
       <div className={styles.sidebarFoot}>Bibliothèque spirituelle<br/>et littéraire</div>
     </aside>
     <main className={styles.main}>
       <header className={styles.top}>
-        <button className={styles.mobileBrand} onClick={() => navigate("home")} aria-label="Accueil FayḍaReads"><span className={styles.mark}>ف</span>FayḍaReads</button>
+        <button className={styles.mobileBrand} onClick={() => navigate("home")} aria-label="Accueil FaydaReads"><span className={styles.mark+" fayda-mark"} aria-hidden="true"/>FaydaReads</button>
         <label className={styles.search}><Search size={19}/><input aria-label="Rechercher un texte ou un auteur" value={query} placeholder="Rechercher un texte, un auteur…" onChange={e => {setQuery(e.target.value);setPage("discover");setFilter("Tout");setCollection("Tout");setSubCollection("Tout");setSection("Tout");setAudioOnly(false);setLimit(48);}} /></label>
         <Link className={styles.notificationButton} href="/communaute?onglet=inbox" aria-label="Notifications"><Bell size={20}/></Link>
         <button className={styles.profileButton} onClick={() => navigate("profile")} aria-label={user?"Mon profil":"Se connecter"}><UserRound size={21}/>{!user&&<span>Se connecter</span>}</button>
@@ -221,10 +221,10 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
         {!!heritage.length&&rail("Le patrimoine validé",heritage,"Patrimoine validé")}
         {!heritage.length&&!!archives.length&&rail("Les archives historiques",archives,"Archives")}
         {!!community.length?rail("Les écrits des condisciples",community,"Communauté"):!loading&&configured&&!error&&<section className={styles.invitation}><div className={styles.inviteIcon}><Feather size={23}/></div><div><h2>Partage ta plume</h2><p>Publie tes poèmes, méditations et réflexions spirituelles.</p><Link className={styles.primary} href="/communaute?onglet=works">Écrire une œuvre <ChevronRight size={16}/></Link></div></section>}
-        {!!publishedBooks.length&&<section className={styles.homeShelf}><div className={styles.sectionHead}><h2>Ouvrages publiés</h2><button onClick={()=>discover("Patrimoine validé")}>Tout voir <ChevronRight size={16}/></button></div><HomeRail label="Ouvrages publiés">{publishedBooks.slice(0,6).map((w,i)=><article className={styles.book} key={w.edition!.book_id}><Link className={styles.bookLink} href={"/ouvrage/"+encodeURIComponent(w.edition!.book_id!)}><div className={`${styles.cover} ${styles["cover"+coverIndex(w.cover_style,i)]}`}><CoverArt key={w.cover_url} url={w.cover_url} enabled={mobile.ready&&!mobile.dataSaver}/><span className={styles.arabic} dir="rtl">{w.edition?.book_title_ar}</span><span className={styles.coverTitle} dir="auto">{w.edition?.book_title}</span></div><h3>{w.edition?.book_title}</h3><p>{author(w)}</p></Link></article>)}</HomeRail></section>}
+        {!!publishedBooks.length&&<section className={styles.homeShelf}><div className={styles.sectionHead}><h2>Ouvrages publiés</h2><button onClick={()=>discover("Patrimoine validé")}>Tout voir <ChevronRight size={16}/></button></div><HomeRail label="Ouvrages publiés">{publishedBooks.slice(0,6).map(w=><article className={styles.book} key={w.edition!.book_id}><Link className={styles.bookLink} href={"/ouvrage/"+encodeURIComponent(w.edition!.book_id!)}><div className={`${styles.cover} ${styles["cover"+brandCover(w.source,w.cover_style,w.collection)]}`} data-source={w.source}><CoverArt key={w.cover_url} url={w.cover_url} enabled={mobile.ready&&!mobile.dataSaver}/><span className={styles.arabic} dir="rtl">{w.edition?.book_title_ar}</span><span className={styles.coverTitle} dir="auto">{w.edition?.book_title}</span></div><h3>{w.edition?.book_title}</h3><p>{author(w)}</p></Link></article>)}</HomeRail></section>}
         {!!heritage.length&&!!archives.length&&rail("Les archives historiques",archives,"Archives")}
         {!loading&&!heritage.length&&!archives.length&&!community.length&&configured&&!error&&<div className={styles.empty}>Aucune œuvre disponible dans la sélection actuelle. <button className={styles.secondary} onClick={()=>discover()}>Parcourir le catalogue</button></div>}
-        <div className={styles.homeLinks}><Link href="/communaute" className={styles.textLink}><Users size={18}/> La communauté FayḍaReads <ChevronRight size={16}/></Link><Link href="/catalogue" className={styles.textLink}>Tous les recueils <ChevronRight size={16}/></Link></div>
+        <div className={styles.homeLinks}><Link href="/communaute" className={styles.textLink}><Users size={18}/> La communauté FaydaReads <ChevronRight size={16}/></Link><Link href="/catalogue" className={styles.textLink}>Tous les recueils <ChevronRight size={16}/></Link></div>
         <MobileSettings compact/>
         <Link href="/aide" className={styles.secondary}>Centre d’aide <ChevronRight size={16}/></Link>
       </div>}

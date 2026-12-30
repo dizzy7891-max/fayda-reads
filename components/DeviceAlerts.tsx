@@ -10,7 +10,7 @@ export async function showDeviceAlert(id:string,latest:string){
   const seen=readLocal(seenKey(id),"");if(seen&&Date.parse(latest)<=Date.parse(seen))return;
   const registration=await navigator.serviceWorker.getRegistration();if(!registration?.active||!readLocal(key(id),false))return;
   if(!writeLocal(seenKey(id),latest))return;
-  await registration.showNotification("FayḍaReads",{body:"Tu as une nouvelle activité à consulter.",icon:"/icons/icon-192.png",tag:"fayda-activity",data:{target:"/communaute?onglet=inbox"}});
+  await registration.showNotification("FaydaReads",{body:"Tu as une nouvelle activité à consulter.",icon:"/icons/icon-192.png",tag:"fayda-activity",data:{target:"/communaute?onglet=inbox"}});
  }catch{/* permission or platform unavailable: in-app inbox still functions */}
 }
 export default function DeviceAlerts({userId}:{userId:string}){

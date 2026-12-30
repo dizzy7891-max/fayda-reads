@@ -1,7 +1,7 @@
 /* FayḍaReads PWA: immutable public shell only. Never cache Next pages, API calls, account data, media or Supabase. */
 "use strict";
-const CACHE="fayda-pwa-shell-v311-1";
-const PATHS=["/offline.html","/hors-connexion/index.html","/hors-connexion/reader.js","/hors-connexion/reader.css","/icons/icon-192.png","/icons/icon-512.png","/icons/icon-maskable-512.png","/icons/apple-touch-icon.png"];
+const CACHE="fayda-pwa-shell-v40rc2-1";
+const PATHS=["/brand/mark.svg","/offline.html","/hors-connexion/index.html","/hors-connexion/reader.js","/hors-connexion/reader.css","/icons/icon-192.png","/icons/icon-512.png","/icons/icon-maskable-512.png","/icons/apple-touch-icon.png"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PATHS.map(p=>new Request(p,{credentials:"omit",cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("fayda-pwa-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
