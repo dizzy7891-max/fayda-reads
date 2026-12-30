@@ -59,7 +59,7 @@
 .preview{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .preview audio{width:min(100%,400px)}
 @media(max-width:600px){
- .root{padding:calc(12px + env(safe-area-inset-top,0px)) 12px 50px}
+ .root{padding:12px 12px 50px}
  .hero{padding:23px 19px;gap:10px}.heroIcon{width:65px;height:65px}.heroIcon svg{width:34px;height:34px}
  .hero h1{font-size:29px}.hero p{font-size:13px}
  .header{margin-bottom:14px}.toolbar{margin:15px 0 9px;gap:3px}.toolbar .textLink{min-height:36px}

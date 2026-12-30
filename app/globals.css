@@ -64,3 +64,11 @@ html[data-audio-playing=true] body{padding-bottom:240px;}
 
 /* V6: distinguish prose from verse without changing the source. */
 [data-reader-format="prose"] [lang="ar"],[data-reader-format="tafsir"] [lang="ar"],[data-reader-format="travel"] [lang="ar"] {text-align:start;line-height:1.95}
+
+/* V9.8: single safe-area owner across all online screens. */
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media(max-width:900px){
+ body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--fayda-ivory);z-index:100;pointer-events:none}
+ body:has([data-fayda-reader][data-theme=night])::before{background:#111E19}
+}

@@ -191,3 +191,18 @@
  .top .profileButton:has(span) svg{width:21px}
 }
 @media(max-width:350px){.top{gap:5px}.top .mobileBrand{font-size:15px;gap:5px}.top .mobileBrand .mark{width:28px;height:28px}}
+
+.profileMenu{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 15px;margin:12px 0}
+.profileMenu h2{font-size:14px;color:var(--sub);margin:4px 0 8px}
+.profileMenu>a,.profileMenu>button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;text-align:start;color:var(--green);font-size:14px;border-top:1px solid var(--line);padding:9px 0}
+.profileMenu svg:last-child{margin-inline-start:auto;flex-shrink:0}
+.adminEntry,.logout{width:100%;margin:10px 0}.logout{color:#9b352b}
+.profileLine>div{min-width:0;overflow-wrap:anywhere}.profileLine strong{font-size:18px}.profileLine p{font-size:13px}
+@media(max-width:740px){
+ .top{margin-bottom:12px}.homeContent .hero{min-height:142px;padding:14px 16px}.homeContent .hero h1{font-size:clamp(24px,6.7vw,30px)}
+ .homeContent{gap:18px}.homeLinks{gap:4px 12px}
+ .bookmark{width:44px;height:44px;background:transparent!important;isolation:isolate}
+ .bookmark:before{content:"";position:absolute;inset:6px;background:var(--surface);border-radius:9px;z-index:-1}
+ .mobileSettingHead{align-items:start;flex-wrap:wrap}.mobileSettingHead>div{flex:1 1 155px}
+ .profileMenu h2{font-size:13px}
+}

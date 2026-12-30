@@ -85,3 +85,10 @@
  .controls button:not(.mainBtn) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .shell[data-focus=true]{padding-bottom:85px}
 }
+
+@media(max-width:700px){
+ .shell{padding:8px 4px 36px}.top h1{font-size:clamp(19px,5.5vw,24px);overflow-wrap:anywhere}
+ .passage{padding:15px 12px}.languages{display:grid;grid-template-columns:auto auto minmax(0,1fr)}.languages label{min-width:0}.languages select{font-size:16px;min-height:44px}.languages button{min-height:44px}
+ .progressInfo{gap:6px;flex-wrap:wrap}.privacy{font-size:12px}.shell[data-focus=true]{padding-bottom:36px}
+ .passageActions{grid-template-columns:repeat(4,minmax(0,1fr))}.passageActions button{min-height:44px}
+}
