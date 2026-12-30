@@ -1,0 +1,11 @@
+"use client";
+import {useState} from "react";
+import type {SupabaseClient} from "@supabase/supabase-js";
+import {parseManifest,type Manifest} from "../lib/hierarchy-import";
+import css from "./AdminConsole.module.css";
+export default function HierarchyImport({db,bookId,onDone}:{db:SupabaseClient;bookId:string;onDone:()=>Promise<void>}){
+ const [manifest,setManifest]=useState<Manifest|null>(null),[error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false);
+ async function read(file?:File){setManifest(null);setError("");setNotice("");if(!file)return;try{if(file.size>1900000)throw Error("Fichier trop volumineux.");setManifest(parseManifest(await file.text()));}catch(e){setError(e instanceof Error?e.message:"JSON invalide.");}}
+ async function run(){if(!manifest||busy||!confirm("Importer ces rubriques et textes en brouillons privés ?"))return;setBusy(true);setError("");try{const r=await db.rpc("fayda_import_library_v6",{p_book_id:bookId,p_manifest:manifest});if(r.error)throw Error("Import annulé : "+r.error.message);setManifest(null);setNotice("Import réussi. Rien n’est publié. Actualise les rubriques et soumets les textes à relecture.");try{await onDone();}catch{setNotice("Import réussi. Actualise la page pour voir les brouillons.");}}catch(e){setError(e instanceof Error?e.message:"Import refusé.");}finally{setBusy(false);}}
+ return <section className={css.panel}><h2>Import hiérarchique JSON</h2><p>Ajout atomique dans cet ouvrage : sources obligatoires, aucune publication automatique.</p><label>Fichier au format fayda-library-v6<input disabled={busy} type="file" accept=".json,application/json" onChange={e=>void read(e.target.files?.[0])}/></label>{error&&<p role="alert" className={css.error}>{error}</p>}{notice&&<p role="status">{notice}</p>}{manifest&&<><p>{manifest.sections.length} rubriques · {manifest.texts.length} textes à importer</p><details><summary>Vérifier les rubriques et les sources</summary>{manifest.sections.map(n=><p key={n.key} dir="auto">{n.parent_key? n.parent_key+" / ":""}{n.title} — {n.source_reference}</p>)}{manifest.texts.map(t=><p key={t.poem.id} dir="auto">{t.position}. {t.poem.title_ar} — {t.source_reference}</p>)}</details><button disabled={busy} className={css.primary} onClick={()=>void run()}>{busy?"Import en cours…":"Importer en brouillon"}</button></>}</section>;
+}

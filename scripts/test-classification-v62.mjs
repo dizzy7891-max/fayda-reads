@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {compatible,validateClassification} from "../lib/classification.ts";
+const book={id:"book",author:"Auteur",collection:"Recueil"},row={id:"one",source_id:"source-1",title:"Titre",author:"Auteur",collection:"Non classé",status:"draft",book_id:null,updated_at:"2026-12-30T00:00:00Z"};
+const good={row,position:"10",reference:" Édition 1, p. 3 "};
+assert.equal(compatible(row,book),true);
+for(const patch of [{author:"Autre"},{collection:"Autre"},{status:"pending"},{book_id:"other"}])assert.equal(compatible({...row,...patch},book),false);
+assert.deepEqual(validateClassification([good],book,new Set()),[{corpus_id:"one",position:10,reference:"Édition 1, p. 3",expected_updated_at:row.updated_at}]);
+for(const position of ["","0","-1","10.5","1e2","1000001"])assert.throws(()=>validateClassification([{...good,position}],book,new Set()));
+assert.throws(()=>validateClassification([good],book,new Set([10])));
+assert.throws(()=>validateClassification([good,{...good,row:{...row,id:"two"}}],book,new Set()));
+assert.throws(()=>validateClassification([good,{...good,position:"11"}],book,new Set()));
+assert.throws(()=>validateClassification([{...good,reference:" "}],book,new Set()));
+console.log("OK : compatibilité, positions, référence, doublons et protection de l'identifiant.");

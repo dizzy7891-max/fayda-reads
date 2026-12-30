@@ -61,3 +61,6 @@ main:has([data-fayda-reader][data-theme=night]) > a{background:#20312A!important
 
 html[data-audio-playing=true] body{padding-bottom:240px;}
 @media(max-width:600px){html[data-audio-playing=true] body{padding-bottom:280px;}}
+
+/* V6: distinguish prose from verse without changing the source. */
+[data-reader-format="prose"] [lang="ar"],[data-reader-format="tafsir"] [lang="ar"],[data-reader-format="travel"] [lang="ar"] {text-align:start;line-height:1.95}
