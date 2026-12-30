@@ -1,4 +1,4 @@
-export const release = "8.0";
+export const release = "9.2";
 export type Level = "ok"|"review"|"block";
 export type Finding = {label:string;level:Level;detail:string};
 type Probe = {data:unknown[]|null;error:{code?:string}|null;status:number};
@@ -24,6 +24,7 @@ export const checklist = [
  ["sync","Synchronisation : deux comptes distincts et deux appareils, conflit et restauration testés"],
  ["moderation","Signalements : confidentialité, conflits d’intérêts et décisions testés"],
  ["seo","Sitemap, robots.txt, domaine et aperçu de partage contrôlés"],
+ ["documents","Recherche documentaire : sources publiées uniquement, FR/EN/AR, absence de résultat et exercice de mémorisation"],
  ["beta","Retours de condisciples recueillis et anomalies bloquantes corrigées"]
 ] as const;
 export function feedbackDraft(page:string,description:string){

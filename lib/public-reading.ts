@@ -25,3 +25,21 @@ export async function fetchPublicCommunity(id:string):Promise<ReadingBook>{
 export async function fetchPublicEditorial(id:string):Promise<ReadingBook>{
  let r=await publicDb().from("fayda_heritage").select("id,title,author,poem,edition").eq("id",id).single();if(r.error?.code==="42703")r=await publicDb().from("fayda_heritage").select("id,title,author,poem").eq("id",id).single() as typeof r;if(r.error||!r.data)throw Error("Œuvre non publiée.");const {editorialBook}=await import("./editorial");return editorialBook(r.data);
 }
+
+// The documentary feature never reads the private corpus or historical archives.
+export async function searchDocuments(q:string,field:import("./documentary").Field){
+ const {terms,rankedCandidates,findEvidence}=await import("./documentary");
+ const words=terms(q);if(!words.length)throw Error("Saisis au moins un mot significatif.");
+ const searches=[q.trim(),...words.filter(w=>w!==q.trim())].slice(0,6);
+ const db=publicDb();
+ const groups=await Promise.all(searches.map(async query=>{
+  const r=await db.rpc("fayda_search_library_v6",{p_query:query,p_field:field,p_collection:"",p_offset:0});
+  if(r.error)throw Error("Recherche documentaire indisponible. Vérifie la migration V6.0 et la connexion.");
+  return (r.data||[]) as {id:string}[];
+ }));
+ const ids=rankedCandidates(groups);if(!ids.length)return {hits:[],limited:false,works:0};
+ const r=await db.from("fayda_heritage").select("id,title,author,collection,poem,edition").in("id",ids);
+ if(r.error)throw Error("Passages publiés indisponibles.");
+ const rows=(r.data||[]) as import("./documentary").Source[];
+ return {hits:findEvidence(rows,q,field),limited:groups.some(g=>g.length>=25)||new Set(groups.flat().map(g=>g.id)).size>ids.length,works:rows.length};
+}

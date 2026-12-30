@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {normalize,terms,rankedCandidates,findEvidence} from "../lib/documentary.ts";
+const fixture={id:"test",title:"Œuvre fictive",author:"Auteur de test",collection:"Recueil",edition:{source_reference:"Édition de test p. 5"},poem:{title_ar:"اختبار",verses:[{id:"v1",position:1,arabic:"الصَّبْرُ جَمِيلٌ",transliteration:"as-sabru",translations:{fr:"La patience et la sérénité.",en:"Patience and serenity."}},{id:"v2",position:2,arabic:"عِلْمٌ",translations:{fr:"La connaissance.",en:"Knowledge."}}]}};
+assert.equal(normalize("الصَّبْرُ"),"الصبر");
+assert.equal(normalize("SÉRÉNITÉ"),"serenite");
+assert.deepEqual(terms("Que dit le texte sur la patience ?"),["patience"]);
+assert.equal(findEvidence([fixture],"الصبر","ar")[0].passageId,"v1");
+assert.equal(findEvidence([fixture],"sérénité","fr")[0].fr,fixture.poem.verses[0].translations.fr);
+assert.equal(findEvidence([fixture],"knowledge","en")[0].passageId,"v2");
+assert.equal(findEvidence([fixture],"knowledge","fr").length,0);
+assert.equal(findEvidence([fixture],"astronomie","all").length,0);
+assert.equal(findEvidence([fixture],"de la","all").length,0);
+assert.equal(findEvidence([fixture],"patience","all")[0].reference,"Édition de test p. 5");
+assert.equal(findEvidence([fixture],"patience","all",1).length,1);
+assert.deepEqual(rankedCandidates([[{id:"a"}],[{id:"b"},{id:"a"}]]),["a","b"]);
+assert.equal(rankedCandidates([Array.from({length:30},(_,i)=>({id:String(i)}))]).length,12);
+console.log("12 assertions documentaires réussies.");

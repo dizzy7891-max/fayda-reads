@@ -1,6 +1,7 @@
 export type AudioCue={verse_id:string;start:number;end:number};
 export type MemoryRecord={stage:number;due:number;reviewedAt:number};
 export type MemoryMap=Record<string,MemoryRecord>;
+export const memoryTitlesKey="fayda_v92_memory_titles";
 export const memoryKey="fayda_v28_memory";
 export const validCues=(cues:unknown,ids:string[]):AudioCue[]|null=>{
  if(!Array.isArray(cues)||cues.length>ids.length)return null;

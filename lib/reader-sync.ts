@@ -27,4 +27,4 @@ export function applySnapshot(s:unknown){if(!validateSnapshot(s))throw Error("Sa
  try{for(const k of keys)localStorage.setItem(localKeys[k],JSON.stringify(k==="prefs"?cleanPrefs(s[k] as typeof defaults):s[k]));}
  catch{for(const [k,v] of original)try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch{}throw Error("Stockage local indisponible. Restauration interrompue ; utilise ton export de sécurité si nécessaire.");}
 }
-export function exportSnapshot(s:Snapshot){downloadBlob(new Blob([JSON.stringify({format:"fayda-reader-v8",data:s},null,2)],{type:"application/json"}),"fayda-lecture-sauvegarde.json");}
+export function exportSnapshot(s:Snapshot){downloadBlob(new Blob([JSON.stringify({format:"fayda-reader-v8",data:s})],{type:"application/json"}),"fayda-lecture-sauvegarde.json");}
