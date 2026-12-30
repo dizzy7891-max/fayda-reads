@@ -1,4 +1,5 @@
 "use client";
+import {LanguageSelector,useInterfaceLanguage} from "./InterfaceLanguage";
 import MobileSettings from "./MobileSettings";
 import PersonalReadingLibrary from "./PersonalReadingLibrary";
 import PasswordAuth from "./PasswordAuth";
@@ -35,6 +36,7 @@ function safeWrite(key: string, data: unknown) { try { localStorage.setItem(key,
 function makeDraft(): Draft { return { id: globalThis.crypto?.randomUUID?.() || String(Date.now()), title: "", category: categories[0], chapters: [{ title: "Chapitre 1", text: "" }], updated: Date.now() }; }
 
 export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
+  const {language,t}=useInterfaceLanguage();
   const mobile=useMobile();const [fullCatalogue,setFullCatalogue]=useState(false);const sample=mobile.dataSaver&&!fullCatalogue;
   const [page, setPage] = useState<Page>(initialPage);
   const [audioOnly,setAudioOnly]=useState(false);
@@ -185,7 +187,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
   const shelf = (name: string, list: Work[], showAll = false) => <section className={styles.shelf}><div className={styles.sectionHead}><h2>{name}</h2>{showAll && <button onClick={() => { navigate("discover"); setFilter(name.includes("condisciples") ? "Communauté" : name.includes("archives")?"Archives":"Patrimoine validé"); }}>Tout voir <ChevronRight size={16} /></button>}</div>{list.length ? <div className={styles.books}>{list.map(tile)}</div> : empty(loading ? "Chargement des textes…" : !configured ? "Catalogue non connecté dans cet aperçu." : error ? "Impossible de charger les textes." : "Aucun texte publié dans cette section.")}</section>;
   const rail=(name:string,list:Work[],scope:string)=> <section className={styles.homeShelf}><div className={styles.sectionHead}><h2>{name}</h2><button onClick={()=>discover(scope)}>Tout voir <ChevronRight size={16}/></button></div><HomeRail label={name}>{list.slice(0,6).map(tile)}</HomeRail></section>;
   const skeleton=<section className={styles.homeShelf} aria-label="Chargement des œuvres" aria-busy="true"><div className={styles.sectionHead}><h2>Découvrir les œuvres</h2></div><div className={styles.skeletonRail} aria-hidden="true">{[0,1,2,3,4].map(i=><div key={i}><span/><i/></div>)}</div><span className="sr-only">Chargement des textes…</span></section>;
-  const nav = <>{navigation.map(({ id, label, icon: Icon }) => <button key={id} aria-current={page === id ? "page" : undefined} className={page === id ? styles.active : ""} onClick={() => navigate(id)}><Icon size={21} /><span>{label}</span></button>)}</>;
+  const nav = <>{navigation.map(({ id, label, icon: Icon }) => <button key={id} aria-current={page === id ? "page" : undefined} className={page === id ? styles.active : ""} onClick={() => navigate(id)}><Icon size={21} /><span lang={language} dir={language==="ar"?"rtl":"ltr"}>{t[id]||label}</span></button>)}</>;
 
   return <div className={styles.shell}>
     <aside className={styles.sidebar}>
@@ -208,13 +210,14 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
       {mobile.dataSaver&&fullCatalogue&&configured&&["home","discover","library"].includes(page)&&<div className={styles.info}>Catalogue complet demandé. <button className={styles.secondary} disabled={loading} onClick={()=>setFullCatalogue(false)}>Revenir à la sélection légère</button></div>}
       {sample&&configured&&["discover","library"].includes(page)&&<div className={styles.info}>Mode économie : jusqu’à 60 textes par source. La recherche et les favoris affichés sont limités à cette sélection. <button className={styles.secondary} disabled={loading} onClick={()=>setFullCatalogue(true)}>Charger le catalogue complet</button></div>}
       {page === "home" && <div className={styles.homeContent}>
-        <section className={styles.hero}><div><h1>Lire, écrire et transmettre.</h1><p>Le patrimoine de la Fayḍa et les voix de ses condisciples.</p><button className={styles.primary} onClick={() => discover()}>Découvrir les œuvres <ChevronRight size={17}/></button></div><div className={styles.heroBook} aria-hidden="true"><span lang="ar" dir="rtl">الفَيْضَة</span><small>FAYḌAREADS</small></div></section>
+        <section className={styles.hero}><div lang={language} dir={language==="ar"?"rtl":"ltr"}><h1>{t.title}</h1><p>{t.subtitle}</p><button className={styles.primary} onClick={() => discover()}>{t.explore} <ChevronRight size={17}/></button></div><div className={styles.heroBook} aria-hidden="true"><span lang="ar" dir="rtl">الفَيْضَة</span><small>FAYḌAREADS</small></div></section>
         <nav className={styles.shortcuts} aria-label="Accès rapides">
-          <button onClick={()=>discover("Patrimoine validé")}><span><BookOpen size={22}/></span>Patrimoine</button>
-          <button onClick={()=>discover("Communauté")}><span><Feather size={22}/></span>Écrits</button>
-          <Link href="/audio"><span><Headphones size={22}/></span>Zikr & audio</Link>
-          <Link href="/communaute?onglet=clubs"><span><Users size={22}/></span>Clubs</Link>
+          <button onClick={()=>discover("Patrimoine validé")}><span><BookOpen size={22}/></span>{t.heritage}</button>
+          <button onClick={()=>discover("Communauté")}><span><Feather size={22}/></span>{t.writings}</button>
+          <Link href="/audio"><span><Headphones size={22}/></span>{t.audio}</Link>
+          <Link href="/communaute?onglet=clubs"><span><Users size={22}/></span>{t.clubs}</Link>
         </nav>
+        <div className={styles.homeLinks}><Link href="/apprendre" className={styles.textLink}>{t.study} <ChevronRight size={16}/></Link><Link href="/espace" className={styles.textLink}>{t.space} <ChevronRight size={16}/></Link><LanguageSelector/></div>
         {ready && lastPosition && <section className={styles.homeShelf}><h2>Reprendre ma lecture</h2><Link className={styles.resume} href={readerPath(lastPosition.id,lastPosition.position.passageId)||"/"}><span className={styles.resumeIcon}><BookOpen size={24}/></span><div><strong>{lastPosition.position.title}</strong><p>Passage {lastPosition.position.index+1} sur {lastPosition.position.total}</p><progress className={styles.readProgress} aria-label="Position dans le texte" value={Math.max(0,Math.min(lastPosition.position.index+1,lastPosition.position.total))} max={Math.max(1,lastPosition.position.total)}/></div><ChevronRight size={20}/></Link></section>}
         {ready && !lastPosition && last && <section className={styles.homeShelf}><h2>Reprendre ma lecture</h2><Link className={styles.resume} href={`/read/${encodeURIComponent(last.slug)}`}><span className={styles.resumeIcon}><BookOpen size={25}/></span><div><strong>{last.title_phonetic || last.title_ar}</strong><p>{last.title_fr} · {last.total_verses} vers</p></div><ChevronRight size={21}/></Link></section>}
         {loading&&!works.length&&skeleton}

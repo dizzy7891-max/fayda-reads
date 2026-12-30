@@ -15,11 +15,13 @@ import PasswordAuth from "./PasswordAuth";
 import AdminMfaGate from "./AdminMfaGate";
 import LaunchAdmin from "./LaunchAdmin";
 import LaunchReadiness from "./LaunchReadiness";
+import {TranslationPanel} from "./Translations";
+import AudioAudit from "./AudioAudit";
 import AudioAdmin from "./AudioAdmin";
 import MemberManager from "./MemberManager";
 
 type Role="admin"|"editor"|"reviewer";
-type Tab="overview"|"corpus"|"import"|"team"|"audit"|"books"|"challenges"|"members"|"launch"|"readiness"|"audio";
+type Tab="overview"|"corpus"|"import"|"team"|"audit"|"books"|"challenges"|"members"|"launch"|"readiness"|"audio"|"translations"|"audioAudit";
 type Profile={id:string;display_name:string};
 type Summary={id:string;source_id:string;title:string;collection:string;author:string;status:CorpusRow["status"];updated_at:string};
 type Audit={actor_id:string;from_status:string;to_status:string;created_at:string};
@@ -67,11 +69,13 @@ function StaffDashboard({db,user}:{db:SupabaseClient;user:User}){
  const canEdit=Boolean(item&&["draft","rejected"].includes(item.status)&&["admin","editor"].includes(role));
  const canReview=Boolean(item&&item.status==="pending"&&item.imported_by!==user.id&&item.submitted_by!==user.id&&["admin","reviewer"].includes(role));
  const current=item?.reviewed.verses[verse];
- const nav=[{id:"overview",label:"Vue globale",icon:LayoutDashboard},{id:"corpus",label:"Corpus",icon:BookOpen},{id:"books",label:"Ouvrages",icon:BookOpen},{id:"audit",label:"Contrôle du catalogue",icon:Search},...(["admin","editor"].includes(role)?[{id:"import",label:"Importer JSON",icon:FileUp}]:[]),...(role==="admin"?[{id:"audio",label:"Audio & Zikr",icon:Headphones},{id:"launch",label:"Pilotage",icon:LayoutDashboard},{id:"readiness",label:"Lancement",icon:ShieldCheck},{id:"members",label:"Membres",icon:Users},{id:"team",label:"Équipe",icon:Users},{id:"challenges",label:"Défis",icon:BookOpen}]:[])] as const;
+ const nav=[{id:"overview",label:"Vue globale",icon:LayoutDashboard},{id:"corpus",label:"Corpus",icon:BookOpen},{id:"books",label:"Ouvrages",icon:BookOpen},{id:"audit",label:"Contrôle du catalogue",icon:Search},...(["admin","editor"].includes(role)?[{id:"import",label:"Importer JSON",icon:FileUp}]:[]),...(role==="admin"?[{id:"audio",label:"Audio & Zikr",icon:Headphones},{id:"translations",label:"Traductions",icon:BookOpen},{id:"audioAudit",label:"Journal audio",icon:ShieldCheck},{id:"launch",label:"Pilotage",icon:LayoutDashboard},{id:"readiness",label:"Lancement",icon:ShieldCheck},{id:"members",label:"Membres",icon:Users},{id:"team",label:"Équipe",icon:Users},{id:"challenges",label:"Défis",icon:BookOpen}]:[])] as const;
  return <main className={styles.root}><header className={styles.header}><Link href="/" className={styles.brand}><span className="fayda-mark" aria-hidden="true"/><div>FaydaReads<small>Administration</small></div></Link><div className={styles.user}><strong>{roleLabels[role]}</strong><Link href="/securite" className={styles.secondary}><ShieldCheck size={16}/> Sécurité</Link><button className={styles.secondary} onClick={()=>void db.auth.signOut()}><LogOut size={16}/> Déconnexion</button></div></header>
  <nav className={styles.nav}>{nav.map(n=><button key={n.id} aria-current={tab===n.id?"page":undefined} className={tab===n.id?styles.active:""} onClick={()=>go(n.id as Tab)}><n.icon size={18}/>{n.label}</button>)}<Link href="/communaute" className={styles.link}>Communauté</Link><Link href="/patrimoine" className={styles.link}>Patrimoine public</Link></nav>
  {error&&<p className={styles.error} role="alert">{error}</p>}{notice&&<p className={styles.notice} role="status">{notice}</p>}
  {tab==="audio"&&role==="admin"&&<AudioAdmin db={db}/>}
+ {tab==="translations"&&role==="admin"&&<TranslationPanel key={user.id} db={db} userId={user.id} admin/>}
+ {tab==="audioAudit"&&role==="admin"&&<AudioAudit db={db}/>}
  {tab==="launch"&&role==="admin"&&<LaunchAdmin db={db}/>}
  {tab==="readiness"&&role==="admin"&&<LaunchReadiness db={db} userId={user.id}/>}
  {tab==="members"&&role==="admin"&&<MemberManager db={db} userId={user.id}/>}

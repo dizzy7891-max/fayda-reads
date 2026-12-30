@@ -1,4 +1,4 @@
-export const release = "4.1";
+export const release = "4.7";
 export type Level = "ok"|"review"|"block";
 export type Finding = {label:string;level:Level;detail:string};
 type Probe = {data:unknown[]|null;error:{code?:string}|null;status:number};
@@ -17,6 +17,8 @@ export const checklist = [
  ["community","Publication, lecture publique, commentaires et signalements avec des comptes de test"],
  ["mobile","iPhone et Android : navigation, lecture arabe, récitations et mode hors connexion"],
  ["deployment","Variables Vercel, domaine de production, migrations et redéploiement vérifiés"],
+ ["audio","Import MP3, droits de publication, journal, lecteur persistant et écoute hors connexion"],
+ ["translations","Permissions des propositions et validation indépendante"],
  ["backup","Sauvegarde de la base vérifiée et restauration testée dans un environnement séparé"],
  ["beta","Retours de condisciples recueillis et anomalies bloquantes corrigées"]
 ] as const;

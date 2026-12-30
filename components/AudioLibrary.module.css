@@ -70,3 +70,7 @@
  .formGrid{grid-template-columns:1fr;gap:0}
 }
 @media(prefers-reduced-motion:reduce){.root *{scroll-behavior:auto}}
+@media(max-width:740px){
+ :global(html:has(nav[aria-label="Navigation mobile"])) .player,:global(html:has(nav[aria-label="Navigation communautaire mobile"])) .player{bottom:calc(72px + env(safe-area-inset-bottom,0px));padding-bottom:12px;}
+ .playerHeading strong{overflow-wrap:anywhere}
+}

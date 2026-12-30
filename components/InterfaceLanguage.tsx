@@ -1,0 +1,7 @@
+"use client";
+import {createContext,useContext,useEffect,useState,type ReactNode} from "react";
+import {cleanLanguage,copy,languages,languageKey,type InterfaceLanguage} from "../lib/interface-language";
+const C=createContext<{language:InterfaceLanguage;setLanguage:(l:InterfaceLanguage)=>void;t:typeof copy[InterfaceLanguage]}>({language:"fr",setLanguage:()=>{},t:copy.fr});
+export const useInterfaceLanguage=()=>useContext(C);
+export function LanguageProvider({children}:{children:ReactNode}){const [lang,setLang]=useState<InterfaceLanguage>("fr");useEffect(()=>{const t=setTimeout(()=>{try{setLang(cleanLanguage(localStorage.getItem(languageKey)));}catch{}},0);return()=>clearTimeout(t);},[]);function setLanguage(l:InterfaceLanguage){setLang(l);try{localStorage.setItem(languageKey,l);}catch{}}return <C.Provider value={{language:lang,setLanguage,t:copy[lang]}}>{children}</C.Provider>;}
+export function LanguageSelector(){const {language,setLanguage,t}=useInterfaceLanguage();return <label style={{display:"inline-flex",alignItems:"center",gap:8,flexWrap:"wrap",fontSize:13}} lang={language} dir={language==="ar"?"rtl":"ltr"}>{t.settings}<select aria-label={t.settings} value={language} onChange={e=>setLanguage(cleanLanguage(e.target.value))} style={{border:"1px solid var(--fayda-line)",padding:"8px 10px",borderRadius:8,background:"var(--fayda-surface)",minHeight:44}}>{languages.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>;}

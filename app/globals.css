@@ -58,3 +58,6 @@ main:has([data-fayda-reader][data-theme=night]) > a{background:#20312A!important
  body:has([data-fayda-reader][data-theme=night])::before{background:#111E19}
  main:has([data-fayda-reader]){padding-bottom:calc(85px + env(safe-area-inset-bottom,0px))}
 }
+
+html[data-audio-playing=true] body{padding-bottom:240px;}
+@media(max-width:600px){html[data-audio-playing=true] body{padding-bottom:280px;}}
