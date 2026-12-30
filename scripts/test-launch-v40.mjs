@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {assess,checklist,feedbackDraft,release} from "../lib/launch.ts";
+assert.equal(assess("public",{data:[{}],error:null,status:200}).level,"ok");
+assert.equal(assess("public",{data:[],error:null,status:200}).level,"review");
+assert.equal(assess("private",{data:[],error:null,status:200},true).level,"review");
+assert.equal(assess("private",{data:[{}],error:null,status:200},true).level,"block");
+assert.equal(assess("private",{data:null,error:{code:"42501"},status:403},true).level,"review");
+assert.equal(assess("private",{data:null,error:{code:"PGRST205"},status:404},true).level,"block");
+assert.equal(assess("public",{data:null,error:{code:"42501"},status:403}).level,"block");
+assert.equal(new Set(checklist.map(([id])=>id)).size,checklist.length);
+assert.ok(feedbackDraft("  lecture ","  erreur  ").includes("Page : lecture\nDescription :\nerreur"));
+assert.ok(feedbackDraft("","x").includes("Non précisée"));
+assert.ok(feedbackDraft("","x").includes(release));
+console.log("OK : 11 tests de lancement V4.0-RC1.");

@@ -1,0 +1,25 @@
+export const release = "4.0-RC1";
+export type Level = "ok"|"review"|"block";
+export type Finding = {label:string;level:Level;detail:string};
+type Probe = {data:unknown[]|null;error:{code?:string}|null;status:number};
+export function assess(label:string,r:Probe,restricted=false):Finding{
+ if(r.error){
+  if(restricted&&(r.error.code==="42501"||[401,403].includes(r.status)))return {label,level:"review",detail:"Accès invité refusé. Confirmer que la ressource existe et que les comptes autorisés y accèdent."};
+  return {label,level:"block",detail:"Requête non aboutie. Vérifier la configuration, les migrations et le réseau."};
+ }
+ if(restricted)return r.data?.length?{label,level:"block",detail:"Une ligne privée est visible sans connexion. Interrompre le lancement."}:{label,level:"review",detail:"Aucune ligne visible. Tester aussi avec un brouillon existant et un autre compte."};
+ return {label,level:r.data?.length?"ok":"review",detail:r.data?.length?"Lecture accessible.":"Requête réussie, aucune ligne visible."};
+}
+export const checklist = [
+ ["accounts","Inscription, confirmation e-mail, connexion, récupération du mot de passe"],
+ ["roles","Deux comptes membres distincts : isolation des brouillons, rôles, modération et MFA administrateur"],
+ ["heritage","Attribution, sources, autorisations de publication et relecture des textes"],
+ ["community","Publication, lecture publique, commentaires et signalements avec des comptes de test"],
+ ["mobile","iPhone et Android : navigation, lecture arabe, récitations et mode hors connexion"],
+ ["deployment","Variables Vercel, domaine de production, migrations et redéploiement vérifiés"],
+ ["backup","Sauvegarde de la base vérifiée et restauration testée dans un environnement séparé"],
+ ["beta","Retours de condisciples recueillis et anomalies bloquantes corrigées"]
+] as const;
+export function feedbackDraft(page:string,description:string){
+ return ["Retour FayḍaReads "+release,"Page : "+(page.trim().slice(0,150)||"Non précisée"),"Description :",description.trim().slice(0,2000)].join("\n");
+}
