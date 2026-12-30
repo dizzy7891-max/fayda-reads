@@ -1,4 +1,4 @@
-export const release = "5.1";
+export const release = "8.0";
 export type Level = "ok"|"review"|"block";
 export type Finding = {label:string;level:Level;detail:string};
 type Probe = {data:unknown[]|null;error:{code?:string}|null;status:number};
@@ -21,6 +21,9 @@ export const checklist = [
  ["audio","Import MP3, droits de publication, journal, lecteur persistant et écoute hors connexion"],
  ["translations","Permissions des propositions et validation indépendante"],
  ["backup","Sauvegarde de la base vérifiée et restauration testée dans un environnement séparé"],
+ ["sync","Synchronisation : deux comptes distincts et deux appareils, conflit et restauration testés"],
+ ["moderation","Signalements : confidentialité, conflits d’intérêts et décisions testés"],
+ ["seo","Sitemap, robots.txt, domaine et aperçu de partage contrôlés"],
  ["beta","Retours de condisciples recueillis et anomalies bloquantes corrigées"]
 ] as const;
 export function feedbackDraft(page:string,description:string){

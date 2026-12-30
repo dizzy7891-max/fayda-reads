@@ -67,3 +67,17 @@ export function auditCatalogue(items:CatalogueItem[]){
  const duplicates=[...groups.values()].filter(g=>g.size>1).map(g=>[...g.values()]).filter(g=>{const key=g.map(w=>w.source+":"+w.id).sort().join("|");if(seen.has(key))return false;seen.add(key);return true;});
  return {duplicates,headings:items.filter(isHeading),missingAuthors:items.filter(w=>!w.author_name?.trim()),unclassified:items.filter(w=>!w.community&&w.collection==="Non classé")};
 }
+
+// Suggestions from the current device only; no user analytics or external profile.
+export function recommendCatalogue(items:CatalogueItem[],favoriteIds:string[],readingIds:string[],preferredCollections:string[]=[],limit=6){
+ const readKeys=new Set(readingIds.map(x=>x.startsWith("heritage:")?x.slice(9):x));
+ const favoriteSet=new Set(favoriteIds);
+ const seen=(w:CatalogueItem)=>favoriteSet.has(favoriteKey(w))||readKeys.has(favoriteKey(w));
+ const seed=items.filter(w=>seen(w)&&!isHeading(w));
+ const collections=new Set([...preferredCollections,...seed.map(w=>w.collection)].filter(x=>x&&x!=="Non classé"));
+ const authors=new Set(seed.map(author).filter(x=>x!=="Auteur non renseigné"));
+ return items.filter(w=>!seen(w)&&!isHeading(w)).map(w=>{
+  const sameCollection=collections.has(w.collection),sameAuthor=authors.has(author(w)),approved=w.source==="editorial";
+  return {work:w,score:(sameCollection?5:0)+(sameAuthor?3:0)+(approved?1:0),reason:sameCollection?"Dans tes recueils ou thèmes":sameAuthor?"Auteur déjà lu":approved?"Patrimoine validé":"À découvrir"};
+ }).sort((a,b)=>b.score-a.score||title(a.work).localeCompare(title(b.work),"fr")||favoriteKey(a.work).localeCompare(favoriteKey(b.work))).slice(0,limit);
+}

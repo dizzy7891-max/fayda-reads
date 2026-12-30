@@ -15,7 +15,7 @@ export default function LaunchReadiness({db,userId}:{db:SupabaseClient;userId:st
   try{
    // Explicit read-only checks; this guest client never inherits staff credentials.
    const guest=createClient(supabaseConfig.url,supabaseConfig.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"fayda-launch-probe"}});
-   const [role,aal,archive,heritage,stories,profiles,corpus,drafts,staff]=await Promise.all([
+   const [role,aal,archive,heritage,stories,profiles,corpus,drafts,staff,sync,reports,sources,proposals,syncOwn,reportsOwn]=await Promise.all([
     db.rpc("fayda_editorial_role"),db.auth.mfa.getAuthenticatorAssuranceLevel(),
     guest.from("works").select("id").limit(1),
     guest.from("fayda_heritage").select("id").limit(1),
@@ -23,12 +23,12 @@ export default function LaunchReadiness({db,userId}:{db:SupabaseClient;userId:st
     guest.from("fayda_profiles").select("id").limit(1),
     guest.from("fayda_corpus").select("id").limit(1),
     guest.from("fayda_stories").select("id").neq("status","published").limit(1),
-    db.from("fayda_staff").select("user_id").limit(1)
+    db.from("fayda_staff").select("user_id").limit(1),guest.from("fayda_reader_sync").select("user_id").limit(1),guest.from("fayda_story_reports").select("id").limit(1),guest.from("fayda_bibliographic_sources").select("id").limit(1),guest.from("fayda_translation_proposals").select("id").limit(1),db.from("fayda_reader_sync").select("revision").eq("user_id",userId).limit(1),db.from("fayda_story_reports").select("id").limit(1)
    ]);
    setFindings([
     {label:"Rôle de la session",level:!role.error&&role.data==="admin"?"ok":"block",detail:!role.error&&role.data==="admin"?"Rôle administrateur confirmé.":"Rôle administrateur non confirmé."},
     {label:"Double authentification",level:!aal.error&&aal.data?.currentLevel==="aal2"?"ok":"block",detail:!aal.error&&aal.data?.currentLevel==="aal2"?"Session au niveau aal2. Vérifier également les règles en base.":"Session aal2 non confirmée."},
-    assess("Archives publiques",archive),assess("Patrimoine publié",heritage),assess("Publications communautaires",stories),assess("Profils publics",profiles),assess("Corpus privé : invité",corpus,true),assess("Brouillons : invité",drafts,true),assess("Équipe : session administrateur",staff)
+    assess("Archives publiques",archive),assess("Patrimoine publié",heritage),assess("Publications communautaires",stories),assess("Profils publics",profiles),assess("Corpus privé : invité",corpus,true),assess("Brouillons : invité",drafts,true),assess("Équipe : session administrateur",staff),assess("Sauvegardes privées : invité",sync,true),assess("Signalements privés : invité",reports,true),assess("Sources privées : invité",sources,true),assess("Propositions privées : invité",proposals,true),assess("Sauvegarde du compte : schéma",syncOwn),assess("Signalements : schéma",reportsOwn)
    ]);
   }catch{setFindings([{label:"Contrôle technique",level:"block",detail:"Contrôle interrompu. Réessayer sur une connexion stable."}]);}
   finally{setDate(new Date().toISOString());setRunning(false);}
