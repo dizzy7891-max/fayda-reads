@@ -1,0 +1,1661 @@
+[
+  {
+    "id": "ruh-al-adab-2018-integral",
+    "title_ar": "روح الأدب",
+    "title_fr": "Rūḥ al-Adab",
+    "title_latin": "Rūḥ al-Adab",
+    "verses": [
+      {
+        "id": "v-1",
+        "position": 1,
+        "arabic": "يَقُولُ إِبْرَاهِيمُ نَجْلُ الْحَاجِ\nعَبْدِ الْإِلَهِ بَدْرِنَا الْوَهَّاجِ",
+        "transliteration": "Yaqūlu Ibrāhīmu najlu al-ḥāji\nʿAbdi al-ilāhi badrinā al-wahhāji",
+        "translations": {
+          "fr": "Ibrāhīm, fils d’al-Ḥājj ʿAbd Allāh, notre pleine lune rayonnante, dit :",
+          "en": "Says Ibrahim the son of Al-Hajj\nAbdullahi, our glowing moon."
+        },
+        "source_page": 2,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 1 : arabe p. 2 ; traduction p. 3.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-2",
+        "position": 2,
+        "arabic": "مِنْ بَعْدِ بِاسْمِ اللَّهِ ثُمَّ الْحَمْدِ\nلِلَّهِ ذِي الطَّوْلِ الْعَظِيمِ الْمَجْدِ",
+        "transliteration": "Min baʿdi bismi Allāhi thumma al-ḥamdi\nLillāhi dhī aṭ-ṭawli al-ʿaẓīmi al-majdi",
+        "translations": {
+          "fr": "Après avoir commencé au nom d’Allah, puis par la louange à Allah, détenteur de l’immense bienfait et de la gloire.",
+          "en": "Having started with the Name of Allah and Praise\nAll of it to Allah the Possessor of great Blessings and Glory."
+        },
+        "source_page": 3,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 2 : arabe p. 3.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-3",
+        "position": 3,
+        "arabic": "نَصِيحَةٌ مِنِّي إِلَى إِخْوَانِي\nفَلْتُمْسِكُوا طَرِيقَةَ التِّجَانِي",
+        "transliteration": "Naṣīḥatun minnī ilā ikhwānī\nFaltumsikū ṭarīqata at-Tijānī",
+        "translations": {
+          "fr": "Voici un conseil de ma part à mes frères : attachez-vous à la voie d’at-Tijānī.",
+          "en": "An advice from me to my brothers,\nAdhere to the path of Tijaniyya!"
+        },
+        "source_page": 3,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 3 : arabe p. 3.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-4",
+        "position": 4,
+        "arabic": "طَرِيقَ مَحْضِ الْفَضْلِ وَالرِّضْوَانِ\nأُسِّسَ بِالسُّنَّةِ وَالْفُرْقَانِ",
+        "transliteration": "Ṭarīqa maḥḍi al-faḍli wa-r-riḍwāni\nUssisa bi-s-sunnati wa-l-furqāni",
+        "translations": {
+          "fr": "Une voie de pure grâce et d’agrément, fondée sur la Sunna et le Coran.",
+          "en": "A path of pure grace and satisfaction,\nFounded and established upon the path of the Prophet (SAWS) and the Qur’an."
+        },
+        "source_page": 3,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 4 : arabe p. 3.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-5",
+        "position": 5,
+        "arabic": "وَلَازِمُوا لَازِمَ ذِي الطَّرِيقِ\nبِذَا يُنَالُ الرِّبْحُ بِالتَّحْقِيقِ",
+        "transliteration": "Wa lāzimū lāzima dhī aṭ-ṭarīqi\nBi-dhā yunālu ar-ribḥu bi-t-taḥqīqi",
+        "translations": {
+          "fr": "Observez assidûment les obligations de cette voie : c’est ainsi que l’on obtient véritablement le bénéfice.",
+          "en": "Continuously say the Wird (Litanies) obligatory to this tariqa\nBy this, benefits are achieved without doubt."
+        },
+        "source_page": 3,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 5 : arabe p. 3.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-6",
+        "position": 6,
+        "arabic": "فَلَسْتَ فِي أَخْذِ الطَّرِيقِ تَرْبَحُ\nإِلَّا إِذَا كُنْتَ دَوَامًا تَصْلُحُ",
+        "transliteration": "Falasta fī akhdhi aṭ-ṭarīqi tarbaḥu\nIllā idhā kunta dawāman taṣluḥu",
+        "translations": {
+          "fr": "Tu ne tireras profit de l’engagement dans cette voie que si tu t’appliques continuellement à devenir meilleur.",
+          "en": "You will not profit by taking this tariqa,\nExcept you continuously seek righteousness."
+        },
+        "source_page": 3,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 6 : arabe p. 3 ; traduction p. 4.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-7",
+        "position": 7,
+        "arabic": "مُكَمِّلًا شُرُوطَهُ الْمُقَرَّرَةْ\nمُكَابِدًا آدَابَهُ الْمُعْتَبَرَةْ",
+        "transliteration": "Mukammilan shurūṭahu al-muqarrarah\nMukābidan ādābahu al-muʿtabarah",
+        "translations": {
+          "fr": "En remplissant ses conditions prescrites et en t’efforçant de respecter ses règles de conduite reconnues.",
+          "en": "Fulfilling all prescribed conditions,\nExemplifying its ethical code."
+        },
+        "source_page": 4,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 7 : arabe p. 4.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-8",
+        "position": 8,
+        "arabic": "مُعَظِّمًا لِأَهْلِهِ جَمِيعًا\nلَا سِيَّمَا الْخَاصَّةُ كُنْ مُطِيعًا",
+        "transliteration": "Muʿaẓẓiman li-ahlihi jamīʿan\nLā siyyamā al-khāṣṣatu kun muṭīʿan",
+        "translations": {
+          "fr": "En honorant tous ceux qui suivent cette voie, particulièrement ses membres éminents ; sois obéissant.",
+          "en": "Exalting all its people\nparticularly the special ones: to them, be obedient."
+        },
+        "source_page": 4,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 8 : arabe p. 4.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-9",
+        "position": 9,
+        "arabic": "إِذَا شَرَعْتَ فِي اذْكَارِ الْوِرْدِ\nفَلَازِمِ الْأَدَبَ قَدْرَ الْحَدِّ",
+        "transliteration": "Idhā sharaʿta fī adhkāri al-wirdi\nFalāzimi al-adaba qadra al-ḥaddi",
+        "translations": {
+          "fr": "Lorsque tu entreprends les invocations du wird, observe les convenances autant que possible.",
+          "en": "When you start to perform this wird,\nAlways discipline yourself as much as possible."
+        },
+        "source_page": 4,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 9 : arabe p. 4.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-10",
+        "position": 10,
+        "arabic": "تَأَدَّبْ فِي ظَاهِرٍ وَبَاطِنٍ\nبِهِ يُرَقَّى الْمَرْءُ لِلْمَوَاطِنِ",
+        "transliteration": "Taʾaddab fī ẓāhirin wa-bāṭinin\nBihi yuraqqā al-marʾu lil-mawāṭini",
+        "translations": {
+          "fr": "Observe les bonnes convenances extérieurement et intérieurement : c’est par elles que l’être humain s’élève vers les hautes stations.",
+          "en": "Be of good manners openly and secretly,\nWith it does one climb unto high positions."
+        },
+        "source_page": 4,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 10 : arabe p. 4.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-11",
+        "position": 11,
+        "arabic": "وَاسْتَحْضِرَنَّ شَيْخَكَ الْمُرَبِّي\nكَذَاكَ شَيْخَهُ بِدُونِ رَيْبِ",
+        "transliteration": "Wa-staḥḍiranna shaykhaka al-murabbī\nKadhāka shaykhahu bi-dūni raybi",
+        "translations": {
+          "fr": "Évoque continuellement en ton esprit ton cheikh éducateur, ainsi que son propre cheikh, sans aucun doute.",
+          "en": "And picture in your mind, the Shaykh that brought you\nup, Likewise his Shaykh without doubt."
+        },
+        "source_page": 4,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 11 : arabe p. 4 ; traduction p. 5.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-12",
+        "position": 12,
+        "arabic": "وَلَازِمُوا الْحُضُورَ وَالسُّكُونَا\nكَذَاكَ خَلْوَةً تُعِينُ حِينَا",
+        "transliteration": "Wa lāzimū al-ḥuḍūra wa-s-sukūnā\nKadhāka khalwatan tuʿīnu ḥīnā",
+        "translations": {
+          "fr": "Maintenez constamment la présence d’esprit et la sérénité, de même qu’une retraite spirituelle qui aide par moments.",
+          "en": "Always maintain concentration and calmness,\nLikewise seclusion helps in drawing near (to Allah)."
+        },
+        "source_page": 5,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 12 : arabe p. 5.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-13",
+        "position": 13,
+        "arabic": "وَاطْلُبْ مُرَبِّيًا خَبِيرًا نَاصِحَا\nكَامِلَ عِرْفَانٍ إِمَامًا صَالِحَا",
+        "transliteration": "Wa-ṭlub murabbiyan khabīran nāṣiḥā\nKāmila ʿirfānin imāman ṣāliḥā",
+        "translations": {
+          "fr": "Recherche un éducateur expérimenté et de bon conseil, accompli dans la connaissance divine et un guide vertueux.",
+          "en": "Seek for a knowledgeable and experienced teacher with\nsound advice, Complete in Gnosis/knowledge of Divine\nLord (and of course) a righteous leader."
+        },
+        "source_page": 5,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 13 : arabe p. 5.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-14",
+        "position": 14,
+        "arabic": "مَلِّكْهُ نَفْسَكَ فَلَا تُدَبِّرْ\nوَكُنْ كَمَيِّتٍ دَوَامًا تُخْبَرْ",
+        "transliteration": "Mallik-hu nafsaka falā tudabbir\nWa kun ka-mayyitin dawāman tukhbar",
+        "translations": {
+          "fr": "Remets-lui entièrement ton âme sans chercher à diriger toi-même, et sois toujours tel un mort (entre les mains du laveur) ; tu seras alors instruit.",
+          "en": "Submit yourself completely to him and don't experiment\n(on your efforts), Be like a dead person before its washer\nand you shall be informed."
+        },
+        "source_page": 5,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 14 : arabe p. 5.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-15",
+        "position": 15,
+        "arabic": "وَلَا تُخَالِفْهُ وَلَوْ بَانَ فَسَا\nدُ رَأْيِهِ فَكُنْ دَوَامًا ذَا ائْتِسَا",
+        "transliteration": "Wa lā tukhālifhu wa law bāna fasā-\ndu raʾyihi fa-kun dawāman dhā iʾtisā",
+        "translations": {
+          "fr": "Ne le contredis pas, même si l’erreur de son avis semble apparente, mais prends-le constamment pour modèle.",
+          "en": "Don't oppose him even if the mistake of his opinion\nbecomes glaring, be always a follower."
+        },
+        "source_page": 5,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 15 : arabe p. 5.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-16",
+        "position": 16,
+        "arabic": "فَخَطَأٌ لِلشَّيْخِ أَقْوَمُ وَأَلْـ\nيَقُ مِنَ الْمُرِيدِ عِنْدَ مَنْ عَقَلْ",
+        "transliteration": "Fa-khaṭaʾun li-sh-shaykhi aqwamu wa-al-\nyaqu mina al-murīdi ʿinda man ʿaqal",
+        "translations": {
+          "fr": "Car une erreur du cheikh est plus droite et plus convenable que l’opinion du disciple, aux yeux de celui qui est doué de raison.",
+          "en": "For the teacher's mistake could be more upright and\nproper than the student's opinion, according to people of\nintellect."
+        },
+        "source_page": 5,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 16 : arabe p. 5 ; traduction p. 6.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-17",
+        "position": 17,
+        "arabic": "لَا تَلْتَفِتْ لِغَيْرِهِ فِي الْعَالَمِ\nوَكُنْ كَمَا لَوْ كَانَ دُونَ عَالَمِ",
+        "transliteration": "Lā taltafit li-ghayrihi fī al-ʿālami\nWa kun kamā law kāna dūna ʿālami",
+        "translations": {
+          "fr": "Ne te tourne vers nul autre que lui dans l’univers, et comporte-toi avec lui comme s’il n’existait aucun autre monde.",
+          "en": "Do not turn to other than him in the universe,\nAnd be with him as if there is no universe."
+        },
+        "source_page": 6,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 17 : arabe p. 6.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-18",
+        "position": 18,
+        "arabic": "فَلَيْسَ لِلْمُرِيدِ غَيْرُ ذَا الْوَلِي\nمَعَ الرَّسُولِ ثُمَّ مَوْلَاهُ الْعَلِي",
+        "transliteration": "Fa-laysa lil-murīdi ghayru dhā al-walī\nMaʿa ar-rasūli thumma mawlāhu al-ʿalī",
+        "translations": {
+          "fr": "Car le disciple n’a nul autre que ce saint (Cheikh Aḥmad at-Tijānī), avec le Messager, puis son Seigneur le Très-Haut.",
+          "en": "For there is nothing for the student other than this Saint\n(Shaykh Ahmad Tijani), Alongside with the Prophet\n(SAWS) and surely his Lord, the Most High."
+        },
+        "source_page": 6,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 18 : arabe p. 6.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-19",
+        "position": 19,
+        "arabic": "مَا دَامَ غَيْرُهُمْ بِقَلْبٍ لَا يُنَالْ\nمَعْرِفَةُ الْمَوْلَى أَقُولُ بِارْتِجَالْ",
+        "transliteration": "Mā dāma ghayruhum bi-qalbin lā yunāl\nMaʿrifatu al-mawlā aqūlu bi-rtijāl",
+        "translations": {
+          "fr": "Tant qu’un autre qu’eux demeure dans le cœur, la connaissance intime du Seigneur ne s’obtient pas, je l’affirme avec assurance.",
+          "en": "As long as there is other than him in a heart it will not\nattain, gnosis/the knowledge of the Master (Allah), this I\nsay with all certainty."
+        },
+        "source_page": 6,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 19 : arabe p. 6.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-20",
+        "position": 20,
+        "arabic": "وَكُنْ مَعَ الشَّيْخِ دَوَامًا تَرْبَحُ\nوَكُنْ مُحِبًّا وَامِقًا فَتُفْلِحُ",
+        "transliteration": "Wa kun maʿa ash-shaykhi dawāman tarbaḥu\nWa kun muḥibban wāmiqan fa-tufliḥu",
+        "translations": {
+          "fr": "Sois constamment auprès du cheikh afin de gagner, et sois empli d’un amour tendre et sincère afin de réussir.",
+          "en": "Be at all times with the Shaykh to profit,\nBe at all times tenderly in love to prosper."
+        },
+        "source_page": 6,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 20 : arabe p. 6 ; traduction pp. 6–7.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-21",
+        "position": 21,
+        "arabic": "بِقَدْرِ مَا تُحِبُّهُ تَنَالُ\nإِمْدَادَهُ فَالْقَوْمُ هَذَا قَالُوا",
+        "transliteration": "Bi-qadri mā tuḥibbuhu tanālu\nImdādahu fa-l-qawmu hādhā qālū",
+        "translations": {
+          "fr": "C’est à la mesure de ton amour pour lui que tu reçois son influx spirituel ; tel est l’enseignement unanime des gens de la voie.",
+          "en": "In proportion to your love for him you receive\nhis spiritual providence, the people (Sufis) have said this\nrepeatedly."
+        },
+        "source_page": 7,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 21 : arabe p. 7.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-22",
+        "position": 22,
+        "arabic": "أَنْفِقْ طَرِيفًا تَالِدًا فِي طَلَبِ\nرِضَاهُ بَادِرْ إِنْ أَشَارَ تُصِبِ",
+        "transliteration": "Anfiq ṭarīfan tālidan fī ṭalabi\nRiḍāhu bādir in ashāra tuṣibi",
+        "translations": {
+          "fr": "Dépense tes biens récents et anciens en quête de son agrément, et empresse-toi dès qu’il fait signe, tu atteindras le but.",
+          "en": "Spend out of your new and old possessions in seeking\nhis satisfaction, and be prompt to his signals, then you will\nget it right."
+        },
+        "source_page": 7,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 22 : arabe p. 7.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-23",
+        "position": 23,
+        "arabic": "وَأَرْضِ شَيْخَكَ وَلَوْ أَبْكَاكَا\nلَكِنَّهُ لِلْخَيْرِ قَدْ هَدَاكَا",
+        "transliteration": "Wa-arḍi shaykhaka wa law abkākā\nLakinnahu lil-khayri qad hadākā",
+        "translations": {
+          "fr": "Satisfais ton cheikh même s’il te fait pleurer, car c’est assurément vers le bien qu’il te guide.",
+          "en": "And satisfy your Shaykh even if he makes you weep,\nbecause it is to goodness, he guides you."
+        },
+        "source_page": 7,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 23 : arabe p. 7.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-24",
+        "position": 24,
+        "arabic": "وَاحْرِصْ عَلَى الْأَوْقَاتِ أَيَّ حِرْصِ\nوَاحْذَرْ مِنَ انْ تُبْلَى بَلَاءَ نَقْصِ",
+        "transliteration": "Wa-ḥriṣ ʿalā al-awqāti ayya ḥirṣi\nWa-ḥdhar mina an tublā balāʾa naqṣi",
+        "translations": {
+          "fr": "Veille jalousement sur ton temps avec le plus grand soin, et prends garde d’être éprouvé par le fléau de la régression.",
+          "en": "Be covetous of your time with such greed,\nBe warned you shall be afflicted with test of decline."
+        },
+        "source_page": 7,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 24 : arabe p. 7.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-25",
+        "position": 25,
+        "arabic": "إِذَا رَأَيْتَ مَظْهَرَ الْجَمَالِ\nلَا تَطْغَ وَارْضَ مَظْهَرَ الْجَلَالِ",
+        "transliteration": "Idhā raʾayta maẓhara al-jamāli\nLā taṭgha wa-arḍa maẓhara al-jalāli",
+        "translations": {
+          "fr": "Lorsque tu vois se manifester la Beauté (l’aisance), ne dépasse pas les limites ; et agrée de même la manifestation de la Majesté (l’épreuve).",
+          "en": "When you see manifestation of opulence,\nDo not exceed limits, be content with the manifestation of\ndispossession."
+        },
+        "source_page": 7,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 25 : arabe p. 7 ; traduction p. 8.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-26",
+        "position": 26,
+        "arabic": "فَكُلُّ ذَا أَمْرُ الْإِلَهِ يُسْدَى\nقَدْ جَلَّ أَنْ يُعْتَبَ فِيمَا أَسْدَى",
+        "transliteration": "Fa-kullu dhā amru al-ilāhi yusdā\nQad jalla an yuʿtaba fīmā asdā",
+        "translations": {
+          "fr": "Car tout cela relève du décret divin accordé ; Il est bien trop sublime pour être blâmé dans ce qu’Il dispense.",
+          "en": "For all of these (manifestations) are affairs of Allah's\nunfolding, Glorious is He to be blamed for what He\nDestines."
+        },
+        "source_page": 8,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 26 : arabe p. 8.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-27",
+        "position": 27,
+        "arabic": "لَا تَتَأَلَّمَنْ إِذَا رَأَيْتَا\nإِذَايَةَ الْخَلْقِ لِذَا خُلِقْتَا",
+        "transliteration": "Lā tataʾallaman idhā raʾaytā\nIdhāyata al-khalqi li-dhā khuliqtā",
+        "translations": {
+          "fr": "Ne t’afflige pas lorsque tu subis la nuisance des créatures, car c’est pour y faire face que tu as été créé.",
+          "en": "Do not be anguished when you are afflicted\nwith mischiefs of His creations, for that you were created. (i.e. to\nmeet such realities of life)."
+        },
+        "source_page": 8,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 27 : arabe p. 8.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-28",
+        "position": 28,
+        "arabic": "أَجْرَى الْأَذَى مِنْهُمْ لِئَلَّا تَرْكَنَا\nإِلَيْهِمُ بَلْ لِلْإِلَهِ فَارْكَنَا",
+        "transliteration": "Ajrā al-adhā minhum li-allā tarkanā\nIlayhimu bal lil-ilāhi fa-rkanā",
+        "translations": {
+          "fr": "Il a fait provenir le tort d’eux afin que tu ne t’appuies pas sur eux, mais que tu t’appuies uniquement sur Dieu.",
+          "en": "Mischief is made to flow from them so that you don't\nrely on them - but on Allah should you solely rely."
+        },
+        "source_page": 8,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 28 : arabe p. 8.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-29",
+        "position": 29,
+        "arabic": "وَإِنْ بُلِيتَ بِاشْتِدَادٍ وَشُرُورْ\nفَاصْبِرْ سَيَاتِيكَ انْفِرَاجٌ وَسُرُورْ",
+        "transliteration": "Wa in bulīta bi-shtidādin wa shurūr\nFa-ṣbir sayātīka infirājun wa surūr",
+        "translations": {
+          "fr": "Et si tu es éprouvé par la rigueur et les maux, patiente : viendront à toi la délivrance et la joie.",
+          "en": "When tested with difficulties and afflictions,\nPersevere patiently, for thereafter shall come relief and happiness."
+        },
+        "source_page": 8,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 29 : arabe p. 8.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-30",
+        "position": 30,
+        "arabic": "فَكُلُّ لَيْلٍ بَعْدَهُ نَهَارُ\nوَكُلُّ عُسْرٍ بَعْدَهُ يَسَارُ",
+        "transliteration": "Fa-kullu laylin baʿdahu nahāru\nWa kullu ʿusrin baʿdahu yasāru",
+        "translations": {
+          "fr": "Car après chaque nuit vient le jour, et après chaque difficulté vient l’aisance.",
+          "en": "For after every night comes the day,\nAnd after every hardship comes the ease."
+        },
+        "source_page": 8,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41). Vers 30 : arabe p. 8 ; traduction p. 9.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-31",
+        "position": 31,
+        "arabic": "بَلْ كُلُّ عُسْرٍ بَعْدَهُ يُسْرَانِ\nكَمَا أَتَى عَنْ أَحْمَدَ الْعَدْنَانِي",
+        "transliteration": "Bal kullu ʿusrin baʿdahu yusrāni\nKamā atā ʿan Aḥmada al-ʿAdnānī",
+        "translations": {
+          "fr": "Bien plus, après chaque difficulté viennent deux aisances, comme cela a été rapporté d’Aḥmad l’Adnanite (le Prophète).",
+          "en": "Rather, after every hardship comes double ease,\nAs related from Ahmad (SAWS) the Legendary Adnan."
+        },
+        "source_page": 9,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 31 : arabe p. 9.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-32",
+        "position": 32,
+        "arabic": "إِذَا عَلِمْتَ ذَا تَكُونُ رَاضِيَا\nحُكْمَ الْإِلَهِ كُلَّ وَقْتٍ بَاقِيَا",
+        "transliteration": "Idhā ʿalimta dhā takūnu rāḍiyā\nḤukma al-ilāhi kulla waqtin bāqiyā",
+        "translations": {
+          "fr": "Lorsque tu sais cela, tu demeures en tout temps satisfait du jugement de Dieu.",
+          "en": "If you know that, then you shall always be satisfied,\n(With) Allah's decision which at all times must prevail."
+        },
+        "source_page": 9,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 32 : arabe p. 9.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-33",
+        "position": 33,
+        "arabic": "إِذَا طَلَبْتَ مَطْلَبًا عَدِمْتَهُ\nفَضَيْرَهُ يَدْرِي وَمَا دَرَيْتَهُ",
+        "transliteration": "Idhā ṭalabta maṭlaban ʿadimtahu\nFa-ḍayrahu yadrī wa mā daraytahu",
+        "translations": {
+          "fr": "Si tu demandes une chose dont tu demeures privé, c’est qu’Il en connaît la nuisance alors que tu l’ignores.",
+          "en": "Whenever you seek a request that is lacking,\nThe dangers of it He knows, and you don't."
+        },
+        "source_page": 9,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 33 : arabe p. 9.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-34",
+        "position": 34,
+        "arabic": "يَدْفَعُ مَا يَضُرُّ لُطْفًا مِنْهُ لَا\nتَتَّهِمَنْ إِلَهَنَا فَتُخْذَلَا",
+        "transliteration": "Yadfaʿu mā yaḍurru luṭfan minhu lā\nTattahiman ilāhanā fa-tukhdhalā",
+        "translations": {
+          "fr": "Il repousse ce qui nuit par pure bienveillance de Sa part ; ne soupçonne donc jamais notre Dieu, sans quoi tu serais abandonné.",
+          "en": "He deters what is dangerous (from you) out of His\ntenderness, therefore don't accuse our Lord otherwise you\nshall be abandoned."
+        },
+        "source_page": 9,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 34 : arabe p. 9.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-35",
+        "position": 35,
+        "arabic": "لَوْ يَعْلَمُ الْإِنْسَانُ مَا الرَّحْمَنُ\nيَلْقَى الشُّرُورَ ضَاحِكًا إِنْسَانُ",
+        "transliteration": "Law yaʿlamu al-insānu mā ar-Raḥmānu\nYalqā ash-shurūra ḍāḥikan insānu",
+        "translations": {
+          "fr": "Si l’être humain savait qui est le Tout-Miséricordieux, il accueillerait les épreuves en souriant.",
+          "en": "Were man to know Who the Merciful (Allah) is,\nHe would have been facing afflictions, a smiling man."
+        },
+        "source_page": 9,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 35 : arabe p. 9 ; traduction p. 10.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-36",
+        "position": 36,
+        "arabic": "لَا تَطْلُبِ الْعِزَّ لَدَى الْخَلْقِ بِلَا\nتَعَزُّزٍ عِنْدَ الْمَلِيكِ لَا وَلَا",
+        "transliteration": "Lā taṭlubi al-ʿizza ladā al-khalqi bilā\nTaʿazzuzin ʿinda al-Malīki lā wa-lā",
+        "translations": {
+          "fr": "Ne recherche pas la gloire auprès des créatures sans être honoré auprès du Souverain ; non, jamais !",
+          "en": "Don't seek exaltation from the creation without\nBeing exalted by the Creator, no! never!"
+        },
+        "source_page": 10,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 36 : arabe p. 10.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-37",
+        "position": 37,
+        "arabic": "لَا تَفْرَحَنْ بِأَنْعُمٍ أُنْعِمْتَا\nوَافْرَحْ بِمَنْ أَنْعَمَ إِنْ عَقَلْتَا",
+        "transliteration": "Lā tafraḥan bi-anʿumin unʿimtā\nWa-fraḥ bi-man anʿama in ʿaqaltā",
+        "translations": {
+          "fr": "Ne te réjouis pas des bienfaits qui te sont accordés, mais réjouis-toi plutôt de Celui qui les accorde, si tu es doué de raison.",
+          "en": "Don't be glad with favors you are bestowed with,\nInstead, be glad with the Bestower (Allah) if you reason."
+        },
+        "source_page": 10,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 37 : arabe p. 10.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-38",
+        "position": 38,
+        "arabic": "فَكُلُّ نِعْمَةٍ تَزُولُ دُونَ مَنْ\nأَسْدَى فَذَاكَ الْبَاقِ فِي كُلِّ زَمَنْ",
+        "transliteration": "Fa-kullu niʿmatin tazūlu dūna man\nAsdā fa-dhāka al-bāqī fī kulli zaman",
+        "translations": {
+          "fr": "Car tout bienfait disparaît hormis Celui qui l’octroie ; Lui seul demeure éternellement en tout temps.",
+          "en": "For every favor will vanish except the Bestower,\nFor that (subsistence of the Bestower) is the Everlasting, at all\ntimes."
+        },
+        "source_page": 10,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 38 : arabe p. 10.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-39",
+        "position": 39,
+        "arabic": "لَا تَحْقِرَنَّ مُسْلِمًا لَا تَذْكُرَا\nعَيْبَ امْرِئٍ وَالْعَيْبُ مِنْكَ قَدْ يُرَى",
+        "transliteration": "Lā taḥqiranna musliman lā tadhkurā\nʿAyba imriʾin wa-l-ʿaybu minka qad yurā",
+        "translations": {
+          "fr": "Ne méprise aucun musulman et ne mentionne pas les défauts d’autrui, alors que tes propres défauts peuvent être vus.",
+          "en": "Don't despise any Muslim and don't mention,\npeople's faults, for the faults from you are likely to be seen."
+        },
+        "source_page": 10,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 39 : arabe p. 10.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-40",
+        "position": 40,
+        "arabic": "فَرُبَّ ذِي طِمْرَيْنِ أَغْبَرَ وَلَوْ\nأَقْسَمَ بِالْمَوْلَى أَبَرَّ قَدْ رَوَوْا",
+        "transliteration": "Fa-rubba dhī ṭimrayni aghbara wa-law\nAqsama bi-l-Mawlā abarra qad rawaw",
+        "translations": {
+          "fr": "Car tel homme vêtu de deux haillons poussiéreux, s’il jurait par le Seigneur, Il exaucerait son serment, ainsi qu’on l’a rapporté.",
+          "en": "Perhaps if the one in dusty tattered garments\nis to invoke the Master (Allah), he will be honored as has been\nreported (Hadith)."
+        },
+        "source_page": 11,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 40 : arabe p. 11.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-41",
+        "position": 41,
+        "arabic": "لَا تَضُرَّنَّ مُسْلِمًا وَلَوْ ظَهَرْ\nضُرٌّ عَلَى يَدَيْهِ دَأْبًا فَاغْتَفِرْ",
+        "transliteration": "Lā taḍurranna musliman wa-law ẓahar\nḌurrun ʿalā yadayhi daʾban fa-ghtafir",
+        "translations": {
+          "fr": "Ne nuis jamais à un musulman, même si un tort émane constamment de ses mains ; pardonne-lui plutôt.",
+          "en": "Don't harm a Muslim even if it appears that,\nhe persistently harms, be forgiving."
+        },
+        "source_page": 11,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 41 : arabe p. 11.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-42",
+        "position": 42,
+        "arabic": "فَإِنَّ ذَا الْخَلْقَ عِبَادُ اللَّهِ\nفَلَا تَضُرْ أَخِي عِبَادَ اللَّهِ",
+        "transliteration": "Fa-inna dhā al-khalqa ʿibādu Allāhi\nFa-lā taḍur akhī ʿibāda Allāhi",
+        "translations": {
+          "fr": "Car toutes ces créatures sont les serviteurs d’Allah ; ne nuis donc pas, ô mon frère, aux serviteurs d’Allah.",
+          "en": "For indeed, all these creations are Allah's servants,\nDo not harm, oh my brothers the servants of Allah."
+        },
+        "source_page": 11,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 42 : arabe p. 11.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-43",
+        "position": 43,
+        "arabic": "وَلَسْتَ تَرْضَى مَنْ يَضُرُّ عَبْدَكَا\nوَإِنْ أَسَا فَاتَّقِيَنَّ رَبَّكَا",
+        "transliteration": "Wa-lasta tarḍā man yaḍurru ʿabdakā\nWa-in asā fa-ttaqiyanna rabbakā",
+        "translations": {
+          "fr": "Tu n’agrées pas celui qui fait du tort à ton propre serviteur, même s’il a mal agi ; crains donc ton Seigneur.",
+          "en": "For you will not be pleased with him who ill-treats your\nservant, Even if he does wrong, fear therefore your Lord."
+        },
+        "source_page": 11,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 43 : arabe p. 11.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-44",
+        "position": 44,
+        "arabic": "وَلَازِمِ الْحُزْنَ وَذِكْرَ الْمَوْتِ\nلَا تَنْسَهُ كَذَا سُؤَالَ الْمَيْتِ",
+        "transliteration": "Wa-lāzimi al-ḥuzna wa-dhikra al-mawti\nLā tansahu kadhā suʾāla al-mayti",
+        "translations": {
+          "fr": "Attache-toi à la componction et au souvenir de la mort ; ne l’oublie pas, non plus que l’interrogatoire du défunt.",
+          "en": "Persist in sadness and the thoughts of death,\nDon't forget also the questioning of the dead (in the grave)."
+        },
+        "source_page": 11,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 44 : arabe p. 11.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-45",
+        "position": 45,
+        "arabic": "لَا بُدَّ أَنْ تُقَدِّمَ التَّعَلُّمَا\nفَكُنْ لِشِرْعَةِ الْإِلَهِ مُحْكِمَا",
+        "transliteration": "Lā budda an tuqaddima at-taʿallumā\nFa-kun li-shirʿati al-ilāhi muḥkimā",
+        "translations": {
+          "fr": "Il est indispensable de donner la priorité à l’apprentissage ; maîtrise donc parfaitement la loi de Dieu.",
+          "en": "It is inevitable to first and foremost seek knowledge\nAnd you must study the laws of Allah (Shari'at) properly."
+        },
+        "source_page": 12,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 45 : arabe p. 12.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-46",
+        "position": 46,
+        "arabic": "فَالْعِلْمُ عُمْرِي هُوَ إِمَامُ الْعَمَلِ\nكَمَا أَتَى عَنْ طَهَ خَيْرِ الرُّسُلِ",
+        "transliteration": "Fa-l-ʿilmu ʿumrī huwa imāmu al-ʿamali\nKamā atā ʿan Ṭāhā khayri ar-rusuli",
+        "translations": {
+          "fr": "Car la science, par ma vie, est le guide de l’action, comme cela a été rapporté de Ṭāhā (le Prophète), le meilleur des messagers.",
+          "en": "I swear by my life that knowledge is the leader of\nactions, As was transmitted from Ta-Ha (SAWS), the best\nof all messengers."
+        },
+        "source_page": 12,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 46 : arabe p. 12.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-47",
+        "position": 47,
+        "arabic": "حَصِّلْ عُلُومًا أَرْبَعًا ذَا السَّالِكُ\nأَوَّلُهَا عِرْفَانُ رَبٍّ مَالِكُ",
+        "transliteration": "Ḥaṣṣil ʿulūman arbaʿan dhā as-sāliku\nAwwaluhā ʿirfānu rabbin māliku",
+        "translations": {
+          "fr": "Acquiers quatre sciences, ô cheminant : la première est la connaissance du Seigneur Souverain.",
+          "en": "Obtain four types of knowledge, oh you traveller (on the\ndivine path), The first of it is the knowledge of the Lord,\nthe Possessor (divine gnosis)."
+        },
+        "source_page": 12,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 47 : arabe p. 12.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-48",
+        "position": 48,
+        "arabic": "وَالثَّانِ أَنْ تَعْرِفَ مَا يُعَلَّقُ\nعَلَى الْعِبَادَاتِ فَذَا تَحَقَّقُ",
+        "transliteration": "Wa-th-thāni an taʿrifa mā yuʿallaqu\nʿAlā al-ʿibādāti fa-dhā taḥaqqaqu",
+        "translations": {
+          "fr": "La deuxième est de connaître tout ce qui se rapporte aux actes d’adoration ; voilà ce qui est avéré.",
+          "en": "And secondly is to know all that is involved,\nIn the worship of Allah, for that, you will be certain."
+        },
+        "source_page": 12,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 48 : arabe p. 12.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-49",
+        "position": 49,
+        "arabic": "ثَالِثُهَا عِرْفَانُ حَالِ النَّفْسِ\nمِنْ غَدْرِهَا وَكَيْدِهَا وَالدَّسِّ",
+        "transliteration": "Thālithuhā ʿirfānu ḥāli an-nafsi\nMin ghadrihā wa-kaydihā wa-d-dassi",
+        "translations": {
+          "fr": "La troisième est la connaissance des états de l’âme (ego), de sa traîtrise, de ses ruses et de ses machinations.",
+          "en": "And thirdly is to learn the different states of soul,\nits treachery, deceptions and plots."
+        },
+        "source_page": 12,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 49 : arabe p. 12 ; traduction pp. 12–13.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-50",
+        "position": 50,
+        "arabic": "لِلنَّفْسِ عَيْبٌ لِلْفُؤَادِ عَيْبُ\nلِلرُّوحِ عَيْبٌ لَيْسَ فِيهِ رَيْبُ",
+        "transliteration": "Li-n-nafsi ʿaybun li-l-fuʾādi ʿaybu\nLi-r-rūḥi ʿaybun laysa fīhi raybu",
+        "translations": {
+          "fr": "L’âme a ses défauts, le cœur a ses défauts et l’esprit a ses défauts ; il n’y a en cela aucun doute.",
+          "en": "For the soul has defects, and the heart has defects,\nAnd the spirit has defects. In this, there is no doubt."
+        },
+        "source_page": 13,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 50 : arabe p. 13.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-51",
+        "position": 51,
+        "arabic": "فَالْأَدَبَ الْأَدَبَ يَا ذَا السَّالِكْ\nفَإِنَّهُ الْبَابُ لِكُلِّ سَالِكْ",
+        "transliteration": "Fa-l-adaba al-adaba yā dhā as-sālik\nFa-innahu al-bābu li-kulli sālik",
+        "translations": {
+          "fr": "Attache-toi donc aux bonnes convenances (la quatrième science), ô cheminant, car elles sont la porte d’accès pour tout cheminant.",
+          "en": "And the seeking of knowledge of good conduct on you\ndisciple (is the fourth) For indeed, it is the door for every\ndisciple."
+        },
+        "source_page": 13,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 51 : arabe p. 13.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-52",
+        "position": 52,
+        "arabic": "وَلْتَكُ خَاشِعًا أَخَا تَوَاضُعِ\nفَلَسْتَ بِالْوَضِيعِ فِي التَّخَاضُعِ",
+        "transliteration": "Wa-ltaku khāshiʿan akhā tawāḍuʿi\nFa-lasta bi-l-waḍīʿi fī at-takhāḍuʿi",
+        "translations": {
+          "fr": "Sois recueilli et empreint d’humilité, car tu ne seras nullement abaissé en faisant preuve de modestie.",
+          "en": "Be God fearing, a man of humility,\nYou will not by humbility, be abased."
+        },
+        "source_page": 13,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 52 : arabe p. 13.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-53",
+        "position": 53,
+        "arabic": "فَالْعِلْمُ وَالْغِنَى وَخِصْبٌ قَدْ أَتَتْ\nوَحَرَكَاتُ الْخَفْضِ فِيهِنَّ رَسَتْ",
+        "transliteration": "Fa-l-ʿilmu wa-l-ghinā wa-khiṣbun qad atat\nWa-ḥarakātu al-khafḍi fīhinna rasat",
+        "translations": {
+          "fr": "Car les mots « science » (ʿilm), « richesse » (ghinā) et « fertilité » (khiṣb) sont venus avec des voyelles basses (kasra) établies en eux.",
+          "en": "Because Ilm (knowledge), Gina (wealth) and Khisb\n(fertility) are words that came (in pronunciation), with\nlow pitched vowels established in them."
+        },
+        "source_page": 13,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 53 : arabe p. 13.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-54",
+        "position": 54,
+        "arabic": "وَالْجَهْلُ وَالْفَقْرُ وَجَدْبٌ قَدْ أَتَتْ\nوَحَرَكَاتُ الرَّفْعِ فِيهِنَّ رَسَتْ",
+        "transliteration": "Wa-l-jahlu wa-l-faqru wa-jadbun qad atat\nWa-ḥarakātu ar-rafʿi fīhinna rasat",
+        "translations": {
+          "fr": "Tandis que « ignorance » (jahl), « pauvreté » (faqr) et « sécheresse » (jadb) sont venus avec des voyelles hautes (fatḥa) établies en eux.",
+          "en": "While Jahl (ignorance), Faqr (poverty), Jadbu (infertility)\nare words that came (in pronunciation) With high pitched\nvowels established in them."
+        },
+        "source_page": 13,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 54 : arabe p. 13 ; traduction p. 14.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-55",
+        "position": 55,
+        "arabic": "فَذِي إِشَارَةٌ إِذَا عَقَلْتَا\nرَائِقَةٌ فَلْتَدْرِ مَا أُلْهِمْتَا",
+        "transliteration": "Fa-dhī ishāratun idhā ʿaqaltā\nRāʾiqatun fa-ltadri mā ulhimtā",
+        "translations": {
+          "fr": "C’est là un signe subtil et limpide, si tu réfléchis ; saisis donc ce qui t’est ainsi inspiré.",
+          "en": "These are signs if you reason\nclearly, so recognize what you have been inspired with."
+        },
+        "source_page": 14,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 55 : arabe p. 14.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-56",
+        "position": 56,
+        "arabic": "لَا يَسْكُنُ السَّيْلُ عَلَى الْأَجْبَالِ\nوَلَا عَلَى الْأَشْجَارِ فِي تَهْمَالِ",
+        "transliteration": "Lā yaskunu as-saylu ʿalā al-ajbāli\nWa-lā ʿalā al-ashjāri fī tahmāli",
+        "translations": {
+          "fr": "L’eau du torrent ne demeure pas au sommet des montagnes ni sur la cime des arbres lors des fortes pluies (elle s’accumule dans les vallées).",
+          "en": "It's not on mountains that the floods settle,\nNor on trees tops, regardless of their heights."
+        },
+        "source_page": 14,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 56 : arabe p. 14.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-57",
+        "position": 57,
+        "arabic": "لَا تَرْضَ عَنْ نَفْسِكَ لَا تَرْجُ وَلَا\nتَخْشَ سِوَى الْمَوْلَى سِوَاهُ أَهْمِلَا",
+        "transliteration": "Lā tarḍa ʿan nafsika lā tarju wa-lā\nTakhsha siwā al-Mawlā siwāhu ahmilā",
+        "translations": {
+          "fr": "Ne sois jamais satisfait de ton ego, n’espère et ne crains nul autre que le Seigneur ; délaisse tout ce qui est autre que Lui.",
+          "en": "Never be satisfied about yourself, nor hope or\nfear other than Allah; besides Him, neglect."
+        },
+        "source_page": 14,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 57 : arabe p. 14.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-58",
+        "position": 58,
+        "arabic": "لَا تَتَكَبَّرْ يَا أَخِي لَا تَحْسُدَا\nوَلَا تُرَاءِ بَلْ إِلَهَكَ اقْصِدَا",
+        "transliteration": "Lā tatakabbar yā akhī lā taḥsudā\nWa-lā turāʾi bal ilāhaka iqṣidā",
+        "translations": {
+          "fr": "Ne sois jamais orgueilleux, ô mon frère, n’envie personne et n’agis pas par ostentation, mais vise uniquement ton Dieu.",
+          "en": "Never be arrogant, oh my brother! and do not be jealous,\nnor show-off, but seek only your God."
+        },
+        "source_page": 14,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 58 : arabe p. 14.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-59",
+        "position": 59,
+        "arabic": "وَالْكِبْرُ إِمَّا بِعُلُومٍ أَوْ نَسَبْ\nأَوْ زُمَرٍ أَوْ فِعْلِ طَاعَةٍ نَشَبْ",
+        "transliteration": "Wa-l-kibru immā bi-ʿulūmin aw nasab\nAw zumarin aw fiʿli ṭāʿatin nashab",
+        "translations": {
+          "fr": "L’orgueil provient soit du savoir, soit de la lignée, soit du nombre de partisans, soit de l’accomplissement d’actes d’obéissance ou de la richesse.",
+          "en": "And arrogance arises either because of knowledge, or\nlineage, Or companionship, or getting involved in acts of\ndevotions, and wealth."
+        },
+        "source_page": 14,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 59 : arabe p. 14 ; traduction p. 15.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-60",
+        "position": 60,
+        "arabic": "مَعْصِيَةٌ تُورِثُ ذُلًّا خَيْرُ\nوَطَاعَةٌ تُورِثُ كِبْرًا شَرُّ",
+        "transliteration": "Maʿṣiyatun tūrithu dhullan khayru\nWa-ṭāʿatun tūrithu kibran sharru",
+        "translations": {
+          "fr": "Une désobéissance qui engendre l’humilité vaut mieux qu’une obéissance qui engendre l’orgueil.",
+          "en": "A sin that leads about humility is good,\nWhile obedience or an act of devotion that Results in arrogance is\nevil."
+        },
+        "source_page": 15,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41). Vers 60 : arabe p. 15.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-61",
+        "position": 61,
+        "arabic": "فَلَسْتَ تَخْلُصُ مِنَ الْآفَاتِ\nإِلَّا بِشَيْخٍ عَارِفٍ تُوَاتِي",
+        "transliteration": "Fa-lasta takhluṣu mina al-āfāti\nIllā bi-shaykhin ʿārifin tuwātī",
+        "translations": {
+          "fr": "Tu ne seras jamais délivré des fléaux de l’âme qu’en accompagnant assidûment un cheikh connaissant de Dieu.",
+          "en": "You will never be free from blemish,\nExcept by keeping company with a Shaykh of divine knowledge/gnosis."
+        },
+        "source_page": 15,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 61 : arabe p. 15.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-62",
+        "position": 62,
+        "arabic": "فَلْتُمْسِكَنْ بِعِصَمِ الْمَشَايِخِ\nإِذَا أَرَدْتَ نَيْلَ عِزٍّ شَامِخِ",
+        "transliteration": "Fa-ltumsikan bi-ʿiṣami al-mashāyikhi\nIdhā aradta nayla ʿizzin shāmikhi",
+        "translations": {
+          "fr": "Attache-toi fermement au lien des maîtres spirituels si tu désires atteindre une élévation sublime.",
+          "en": "Adhere strongly to the protection of Shaykhs (of divine\nknowledge), If you want to attain a lofty and exalted\nheight."
+        },
+        "source_page": 15,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 62 : arabe p. 15.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-63",
+        "position": 63,
+        "arabic": "خَيْرُ شُيُوخِ الدَّهْرِ بِالْإِطْلَاقِ\nإِمَامُنَا التِّجَانِي ذُو الْأَخْلَاقِ",
+        "transliteration": "Khayru shuyūkhi ad-dahri bi-l-iṭlāqi\nImāmunā at-Tijānī dhū al-akhlāqi",
+        "translations": {
+          "fr": "Le meilleur des maîtres de tous les temps, de manière absolue, est notre imam at-Tijānī, le détenteur des nobles vertus.",
+          "en": "The most excellent Shaykh of all time in all\nramifications, Is our leader (Shaikh Ahmad) al-Tijani, the\npossessor of great virtues."
+        },
+        "source_page": 15,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 63 : arabe p. 15 ; traduction pp. 15–16.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-64",
+        "position": 64,
+        "arabic": "بَرْزَخُ كُلِّ عَارِفٍ وَأُسُّ\nلَهُمْ وَيَنْبُوعٌ وَهُوَ شَمْسُ",
+        "transliteration": "Barzakhu kulli ʿārifin wa-ussu\nLahum wa-yanbūʿun wa-huwa shamsu",
+        "translations": {
+          "fr": "Il est l’isthme et le fondement de tout connaissant de Dieu, leur source jaillissante et leur soleil.",
+          "en": "The intermediary and foundation of every scholar of\ndivine knowledge, he is to them the flowing fountain and\nthe sun."
+        },
+        "source_page": 16,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 64 : arabe p. 16.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-65",
+        "position": 65,
+        "arabic": "وَخَيْرُ كُلِّ الطُّرْقِ بِالْإِجْمَاعِ\nطَرِيقُهُ أَيْضًا بِلَا نِزَاعِ",
+        "transliteration": "Wa-khayru kulli aṭ-ṭurqi bi-l-ijmāʿi\nṬarīquhu ayḍan bilā nizāʿi",
+        "translations": {
+          "fr": "Et la meilleure de toutes les voies spirituelles, par consensus et sans contestation, est également sa voie.",
+          "en": "And the best path (of Sufi order) by consensus,\nis also his path without any dispute."
+        },
+        "source_page": 16,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 65 : arabe p. 16.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-66",
+        "position": 66,
+        "arabic": "وَيَسْتَحِيلُ جَمْعُهَا بِأُخْرَى\nأَخْسِرْ بِقَائِلٍ بِهِ فِي الْأُخْرَى",
+        "transliteration": "Wa-yastaḥīlu jamʿuhā bi-ukhrā\nAkhsir bi-qāʾilin bihi fī al-ukhrā",
+        "translations": {
+          "fr": "Il est impossible de la cumuler avec une autre voie ; quelle perte dans l’au-delà pour quiconque prétend le contraire !",
+          "en": "And, it is impossible to combine its practice with any\nother (path of Sufi order), he is ruined (the one who\ncombined it) alongside with the speaker of such\n(combination) in the hereafter."
+        },
+        "source_page": 16,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 66 : arabe p. 16.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-67",
+        "position": 67,
+        "arabic": "كَذَبَ وَافْتَرَى عَلَى الْإِلَهِ جَلْ\nإِنِّي أَقُولُ إِنَّ ذَا الْوِرْدَ بَجَلْ",
+        "transliteration": "Kadhaba wa-ftarā ʿalā al-ilāhi jal\nInnī aqūlu inna dhā al-wirda bajal",
+        "translations": {
+          "fr": "Il a menti et forgé un mensonge contre Dieu le Majestueux ; j’affirme pour ma part que ce wird suffit pleinement.",
+          "en": "He has lied and fabricated against the Majestic God,\nI say (with emphasis), that this Wird/Litany (of Tijaniyya) is\nthe greatest."
+        },
+        "source_page": 16,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 67 : arabe p. 16.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-68",
+        "position": 68,
+        "arabic": "وَلَازِمَنْ أَذْكَارَ هَذَا الْوِرْدِ\nإِذًا لَعَمْرِي لِلْوُصُولِ تَهْدِي",
+        "transliteration": "Wa-lāziman adhkāra hādhā al-wirdi\nIdhan la-ʿamrī lil-wuṣūli tahdī",
+        "translations": {
+          "fr": "Assidûment, récite les invocations de ce wird : par ma vie, elles te guideront alors vers l’arrivée à Dieu.",
+          "en": "Adhere to the remembrances of this (Tijaniyya) litanies,\nThen, I swear by my life, onto Reality have you been\nguided."
+        },
+        "source_page": 17,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 68 : arabe p. 17.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-69",
+        "position": 69,
+        "arabic": "حِزْبَ التَّضَرُّعِ صَلَاةَ الْفَاتِحِ\nكَذَاكَ اللَّهُمَّ عَلَيْكَ فَاتِحِ",
+        "transliteration": "Ḥizba at-taḍarruʿi ṣalāta al-Fātiḥi\nKadhāka Allāhumma ʿalayka fātiḥi",
+        "translations": {
+          "fr": "Telles que l’oraison de l’imploration (Ḥizb at-Taḍarruʿ), la Ṣalāt al-Fātiḥ, ainsi que l’invocation « Allāhumma ʿalayka muʿawwalī ».",
+          "en": "(Among these Tijaniyya litanies are) Hizbul Tadarru'i\n(Supplication of Humble Imploration), Salatul Fatih, also\nAllahumma Alaika Fatih (Allahumma 'alayka mu'awwali..)."
+        },
+        "source_page": 17,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 69 : arabe p. 17.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-70",
+        "position": 70,
+        "arabic": "وَغَيْرَ ذِي مِمَّا حَوَى الرِّجَالُ\nرِجَالُ ذِي الطَّرِيقِ إِنْ أَنَالُوا",
+        "transliteration": "Wa-ghayra dhī mimmā ḥawā ar-rijālu\nRijālu dhī aṭ-ṭarīqi in anālū",
+        "translations": {
+          "fr": "Et d’autres litanies encore que détiennent les grands hommes de cette voie, s’ils t’en accordent l’autorisation.",
+          "en": "And such other (litanies) possessed by the great men,\nThe People of this Tariqa, with their (special) permission."
+        },
+        "source_page": 17,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 70 : arabe p. 17.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-71",
+        "position": 71,
+        "arabic": "لَكِنَّ سِرَّهُمْ بِجِدٍّ قَدْ يُنَالْ\nلَا بِالْهُوَيْنَا وَمُدَارَاةِ الرِّجَالْ",
+        "transliteration": "Lākinna sirrahum bi-jiddin qad yunāl\nLā bi-l-huwaynā wa-mudārāti ar-rijāl",
+        "translations": {
+          "fr": "Cependant, leur secret ne s’obtient que par un effort soutenu, non par la nonchalance ni en flattant les hommes.",
+          "en": "However, it is with great efforts that their secrets are\nobtained, Not by laxity or by playing on the intelligence\nof men."
+        },
+        "source_page": 17,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 71 : arabe p. 17.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-72",
+        "position": 72,
+        "arabic": "بَلْ بِالْتِزَامِ مَا أَتَوْا لُزُومَا\nوَبِاتِّبَاعِ قَوْلِهِمْ مَلْزُومَا",
+        "transliteration": "Bal bi-ltizāmi mā ataw luzūmā\nWa-bi-ttibāʿi qawlihim malzūmā",
+        "translations": {
+          "fr": "Mais plutôt en observant constamment ce qu’ils ont transmis et en suivant fidèlement leurs paroles.",
+          "en": "But rather by adhering to what they give firmly,\nAnd by following their instructions always."
+        },
+        "source_page": 17,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 72 : arabe p. 17 ; traduction p. 18.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-73",
+        "position": 73,
+        "arabic": "لَا تَخْتَرَنْ تَحَادُثَ الْأَقْرَانِ\nعَنِ الْجُلُوسِ عِنْدَهُ يَا فَانِ",
+        "transliteration": "Lā takhtaran taḥādutha al-aqrāni\nʿAni al-julūsi ʿindahu yā fāni",
+        "translations": {
+          "fr": "Ne préfère jamais les conversations avec tes semblables à l’assise auprès de lui (ton cheikh), ô toi qui es voué à l’extinction !",
+          "en": "Do not prefer (vain talks) of your colleagues,\nTo sitting with him (your Shaykh), oh annihilated one!"
+        },
+        "source_page": 18,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 73 : arabe p. 18.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-74",
+        "position": 74,
+        "arabic": "إِذًا فَلَا تَطْمَعْ بِنَيْلِ الْأَسْرَارْ\nفَالسِّرُّ لَا يُنَالُ عِنْدَ الْإِجْهَارْ",
+        "transliteration": "Idhan fa-lā taṭmaʿ bi-nayli al-asrār\nFa-s-sirru lā yunālu ʿinda al-ijhār",
+        "translations": {
+          "fr": "Car alors n’espère pas obtenir les secrets, puisque le secret ne s’acquiert pas dans la divulgation publique.",
+          "en": "If so, you will not be able to obtain secrets,\nFor secrets are not obtainable in public."
+        },
+        "source_page": 18,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 74 : arabe p. 18.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-75",
+        "position": 75,
+        "arabic": "لَكِنْ إِذَا لَازَمْتَهُ فِي الْغَالِبِ\nفَقَدْ تَفُوزُ مِنْهُ بِالْمَطَالِبِ",
+        "transliteration": "Lākin idhā lāzamtahu fī al-ghālibi\nFa-qad tafūzu minhu bi-l-maṭālibi",
+        "translations": {
+          "fr": "Mais si tu demeures le plus souvent à ses côtés, tu obtiendras de lui l’accomplissement de tes aspirations.",
+          "en": "But if you rather stick to him (your Shaykh) always,\nYou could succeed from him in obtaining your requirement."
+        },
+        "source_page": 18,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 75 : arabe p. 18.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-76",
+        "position": 76,
+        "arabic": "وَقَدْ تَفُوزُ مِنْهُ بِالْعَدْوَى وَهِي\nثَابِتَةٌ عِنْدَ الرِّجَالِ انْتَبِهِ",
+        "transliteration": "Wa-qad tafūzu minhu bi-l-ʿadwā wa-hī\nThābitatun ʿinda ar-rijāli intabihi",
+        "translations": {
+          "fr": "Et il se peut que tu gagnes de lui par imprégnation spirituelle, chose établie chez les maîtres : sois-y attentif !",
+          "en": "You could also gain from him by infection, and this,\nhas been confirmed by the men (of knowledge), so watch\nout."
+        },
+        "source_page": 18,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 76 : arabe p. 18.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-77",
+        "position": 77,
+        "arabic": "مَنْ لَمْ يَنَلْ مَعْرِفَةَ الرَّحْمَانِ\nأَعْمَارُهُ ضَاعَتْ مَدَى الْأَزْمَانِ",
+        "transliteration": "Man lam yanal maʿrifata ar-Raḥmāni\nAʿmāruhu ḍāʿat madā al-azmāni",
+        "translations": {
+          "fr": "Quiconque n’obtient pas la connaissance du Tout-Miséricordieux aura gaspillé sa vie tout au long du temps.",
+          "en": "Whosoever does not attain gnosis/the knowledge of the\nMerciful (Allah), his life has been in ruin, for all time\nspent."
+        },
+        "source_page": 18,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 77 : arabe p. 18 ; traduction p. 19.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-78",
+        "position": 78,
+        "arabic": "خَلَقْتُ ذَا الْخَلْقَ لِيَعْبُدُونِي\nيَعْنِي بِيَعْبُدُونِ يَعْرِفُونِي",
+        "transliteration": "Khalaqtu dhā al-khalqa li-yaʿbudūnī\nYaʿnī bi-yaʿbudūni yaʿrifūnī",
+        "translations": {
+          "fr": "« J’ai créé ces créatures afin qu’elles M’adorent » : par « qu’elles M’adorent », Il entend « qu’elles Me connaissent ».",
+          "en": "(Allah said) I created these creations to worship Me,\n\"To worship Me\" meaning \"To know Me\"."
+        },
+        "source_page": 19,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 78 : arabe p. 19.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-79",
+        "position": 79,
+        "arabic": "لَا تَأْلُ جُهْدَكَ بِنَيْلِ الْعِرْفَانْ\nإِذًا تَرَى عَجِيبَ قُرْبِ الرَّحْمَانْ",
+        "transliteration": "Lā taʾlu juhdaka bi-nayli al-ʿirfān\nIdhan tarā ʿajība qurbi ar-Raḥmān",
+        "translations": {
+          "fr": "N’épargne aucun effort pour acquérir cette connaissance divine ; tu verras alors la merveilleuse proximité du Tout-Miséricordieux.",
+          "en": "Do not relent your effort in acquiring the knowledge (of\nAllah), Then you shall be astonished by the closeness of\nThe Most Merciful."
+        },
+        "source_page": 19,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 79 : arabe p. 19.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-80",
+        "position": 80,
+        "arabic": "يَظْهَرُ مِنْ شَيْءٍ عَلَى شَيْءٍ لَدَى\nشَيْءٍ وَقَبْلَهُ وَبَعْدُ سَرْمَدَا",
+        "transliteration": "Yaẓharu min shayʾin ʿalā shayʾin ladā\nShayʾin wa-qablahu wa-baʿdu sarmadā",
+        "translations": {
+          "fr": "Il se manifeste à partir de toute chose, sur toute chose, auprès de toute chose, avant elle et après elle, éternellement.",
+          "en": "He is manifest in everything, upon everything, and by\neverything, before it and yet after it, forever."
+        },
+        "source_page": 19,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 80 : arabe p. 19.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-81",
+        "position": 81,
+        "arabic": "وَإِنْ رَغِبْتَ فِي ازْدِيَادِ الْإِيمَانْ\nفَتُبْ نَصُوحًا أَرْدِفَنْهَا إِحْسَانْ",
+        "transliteration": "Wa-in raghibta fī izdiyādi al-īmān\nFa-tub naṣūḥan ardifanhā iḥsān",
+        "translations": {
+          "fr": "Si tu désires l’accroissement de la foi, repens-toi d’un repentir sincère et fais-le suivre de l’excellence spirituelle (iḥsān).",
+          "en": "If you crave for the increase of faith,\nImmediately repent sincerely, and follow it with the way of excellency."
+        },
+        "source_page": 19,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 81 : arabe p. 19.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-82",
+        "position": 82,
+        "arabic": "لَا تُبْغِضَنَّ مُسْلِمًا لَا تَغْضَبِ\nإِلَّا لِهَتْكِ شِرْعَةِ الْمُهَذَّبِ",
+        "transliteration": "Lā tubghiḍanna musliman lā taghḍabi\nIllā li-hatki shirʿati al-muhadhdhabi",
+        "translations": {
+          "fr": "Ne déteste aucun musulman et ne te mets pas en colère, sauf lorsqu’on transgresse la loi sacrée du Prophète purifié.",
+          "en": "Don't hate a Muslim nor get angry,\nExcept towards the breaker of the refined law (Shari'at)."
+        },
+        "source_page": 19,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 82 : arabe p. 19 ; traduction p. 20.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-83",
+        "position": 83,
+        "arabic": "لَازِمْ قِيَامَ اللَّيْلِ جُوعَ مِعْدَهْ\nأَكْلُ الْحَلَالِ الصَّرْفِ أَيْضًا عُدَّهْ",
+        "transliteration": "Lāzim qiyāma al-layli jūʿa miʿdah\nAklu al-ḥalāli aṣ-ṣarfi ayḍan ʿuddah",
+        "translations": {
+          "fr": "Attache-toi à la prière nocturne et au jeûne (la faim du ventre) ; compte également parmi ces moyens la consommation de ce qui est purement licite.",
+          "en": "Adhere to night vigil and hungry stomach,\nEating of what is purely lawful has equally been enumerated (as a way\nof increasing faith)."
+        },
+        "source_page": 20,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 83 : arabe p. 20.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-84",
+        "position": 84,
+        "arabic": "وَنَاصِحِ الْإِخْوَانَ وَاصْمُتْ صَاحِبِ\nأَهْلَ الْمُرُوءَةِ مِنَ الْأَقَارِبِ",
+        "transliteration": "Wa-nāṣiḥi al-ikhwāna wa-ṣmut ṣāḥibi\nAhla al-murūʾati mina al-aqāribi",
+        "translations": {
+          "fr": "Conseille sincèrement tes frères, garde le silence et fréquente les gens doués de noblesse morale parmi tes proches.",
+          "en": "And give sincere advise to fellow brothers and maintain\nsilence, keeping company of, People of excellent morals\namong close relatives."
+        },
+        "source_page": 20,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 84 : arabe p. 20.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-85",
+        "position": 85,
+        "arabic": "وَالْمَرْءُ فِي دِينِ قَرِينِهِ الْحَمِيمْ\nإِنْ صَالِحًا فَصَالِحٌ وَإِنْ بَهِيمْ",
+        "transliteration": "Wa-l-marʾu fī dīni qarīnihi al-ḥamīm\nIn ṣāliḥan fa-ṣāliḥun wa-in bahīm",
+        "translations": {
+          "fr": "L’homme partage la religion de son ami intime : s’il est vertueux, il le sera aussi, et s’il est vil, il le deviendra également.",
+          "en": "And a man is in the religion of his close friend,\nIf righteous, he too will be righteous, even if unintelligent."
+        },
+        "source_page": 20,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 85 : arabe p. 20.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-86",
+        "position": 86,
+        "arabic": "تَذَكَّرِ الْمِيزَانَ نَشْرَ الصُّحُفِ\nمَا فِي الْجَحِيمِ مِنْ دَوَامِ الْأَسَفِ",
+        "transliteration": "Tadhakkari al-mīzāna nashra aṣ-ṣuḥufi\nMā fī al-jaḥīmi min dawāmi al-asafi",
+        "translations": {
+          "fr": "Souviens-toi de la Balance des œuvres, du déploiement des registres et du regret perpétuel qui règne dans la Fournaise.",
+          "en": "Remember the scales (of weighing actions) and the\ndistribution of the book (of works), And what is in hell\nfire of perpetual grief."
+        },
+        "source_page": 20,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 86 : arabe p. 20 ; traduction pp. 20–21.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-87",
+        "position": 87,
+        "arabic": "وَفِي الْجِنَانِ مِنْ حِسَانِ الْحُورِ\nمَعَ الْجَوَارِي مَعْ حِسَانِ الدُّورِ",
+        "transliteration": "Wa-fī al-jināni min ḥisāni al-ḥūri\nMaʿa al-jawārī maʿ ḥisāni ad-dūri",
+        "translations": {
+          "fr": "Et souviens-toi de ce qui se trouve dans les Jardins du Paradis : les belles houris, les servantes et les demeures splendides.",
+          "en": "And what is in the paradise of beautiful maidens,\nAlong with nice neighbours and beautiful dwellings."
+        },
+        "source_page": 21,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 87 : arabe p. 21.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-88",
+        "position": 88,
+        "arabic": "وَدُمْ عَلَى مُكَفِّرَاتِ الذَّنْبِ\nآكَدُهَا صَلَاةُ هَذَا الْقُطْبِ",
+        "transliteration": "Wa-dum ʿalā mukaffirāti adh-dhanbi\nĀkaduhā ṣalātu hādhā al-quṭbi",
+        "translations": {
+          "fr": "Persévère dans les œuvres qui expient les péchés, dont la plus éminente est la prière (Ṣalāt al-Fātiḥ) de ce Pôle.",
+          "en": "And persist (on worships) wipes away sins,\nThe strongest (of such worship) is the salat of this pivot leader\n(i.e. Salatul faith)."
+        },
+        "source_page": 21,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 88 : arabe p. 21.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-89",
+        "position": 89,
+        "arabic": "مِنْهَا الْمُسَبَّعَاتُ صُبْحًا وَمَسَا\nحِكَايَةُ الْأَذَانِ أَيْضًا ذَا ائْتِسَا",
+        "transliteration": "Minhā al-musabbaʿātu ṣubḥan wa-masā\nḤikāyatu al-adhāni ayḍan dhā iʾtisā",
+        "translations": {
+          "fr": "Parmi elles figurent les Musabbaʿāt matin et soir, ainsi que la répétition de l’appel à la prière (adhān) par imitation.",
+          "en": "Among them is the (recitation of) Musaba`at (al-ashri),\nmorning and evening, imitation of the Adhan (call to\nprayer) also, These will be of assistance."
+        },
+        "source_page": 21,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 89 : arabe p. 21.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-90",
+        "position": 90,
+        "arabic": "أَنْوَاعُ أَذْكَارٍ أَتَتْ فِي الْمَذْهَبِ\nصَلَاتُنَا عَلَى الرَّفِيعِ الْمَنْصِبِ",
+        "transliteration": "Anwāʿu adhkārin atat fī al-madhhabi\nṢalātunā ʿalā ar-rafīʿi al-manṣibi",
+        "translations": {
+          "fr": "Ainsi que les diverses invocations rapportées dans notre voie, et notre prière sur le Prophète au rang sublime.",
+          "en": "Various kinds of Azkar (worships) have been related in\nthis school of thought (of Tijani), Our salat (sending\nbenedictions) on the exalted, dignified one (Prophet,\nSAWS)."
+        },
+        "source_page": 21,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41). Vers 90 : arabe p. 21.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-91",
+        "position": 91,
+        "arabic": "صَلَاةُ تَسْبِيحٍ وَتَسْبِيحٌ كَذَا\nتَدَبُّرُ الْقُرْآنِ رَاعِ الْمَأْخَذَا",
+        "transliteration": "Ṣalātu tasbīḥin wa-tasbīḥun kadhā\nTadabburu al-Qurʾāni rāʿi al-maʾkhadhā",
+        "translations": {
+          "fr": "La prière de glorification (Ṣalāt at-Tasbīḥ), la glorification (tasbīḥ) elle-même, ainsi que la méditation du Coran : veille bien sur cette source.",
+          "en": "The glorification prayers and glorification itself,\nLikewise Qur`an contemplation."
+        },
+        "source_page": 21,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 91 : arabe p. 21 ; traduction p. 22.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-92",
+        "position": 92,
+        "arabic": "وَرَكْعَتَانِ خُفْيَةً نَقْلُ الْخُطَى\nإِلَى الْمَسَاجِدِ يُكَفِّرُ الْخَطَا",
+        "transliteration": "Wa-rakʿatāni khufyatan naqlu al-khuṭā\nIlā al-masājidi yukaffiru al-khaṭā",
+        "translations": {
+          "fr": "Deux unités de prière accomplies en secret et les pas effectués vers les mosquées expient les fautes.",
+          "en": "And two rounds of prayers (rakats) made secretly and\ntaking of steps to the mosques, (all these) expiate sins."
+        },
+        "source_page": 22,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 92 : arabe p. 22.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-93",
+        "position": 93,
+        "arabic": "كَذَاكَ إِسْبَاغُ الْوُضُوءِ وَقُدِ\nأَعْمَى كَذَا قَضَاءُ حَاجَةٍ زِدِ",
+        "transliteration": "Kadhāka isbāghu al-wuḍūʾi wa-qudi\nAʿmā kadhā qaḍāʾu ḥājatin zidi",
+        "translations": {
+          "fr": "De même, accomplir parfaitement les ablutions, guider un aveugle, ainsi que satisfaire le besoin d’autrui — ajoute cela.",
+          "en": "Likewise, the perfection of ablution and the guiding of\na blind person, as well as Fulfilling people's needs (all these\nare among expiation of sins)."
+        },
+        "source_page": 22,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 93 : arabe p. 22.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-94",
+        "position": 94,
+        "arabic": "وَعَدُّ مَوْجِ الْبَحْرِ فِكْرَةً مُصَا\nفَحَةُ الْإِخْوَانِ فَخُذْ مُقْتَنِصَا",
+        "transliteration": "Wa-ʿaddu mawji al-baḥri fikratan muṣā-\nfaḥatu al-ikhwāni fa-khudh muqtaniṣā",
+        "translations": {
+          "fr": "Compter les vagues de la mer avec méditation et serrer la main des frères : saisis ces occasions avec empressement.",
+          "en": "And the reflective counting of sea waves and ripples plus,\nShaking the hands of fellow Muslims should be taken\nadvantage of (in seeking forgiveness)."
+        },
+        "source_page": 22,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 94 : arabe p. 22.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-95",
+        "position": 95,
+        "arabic": "تَعْمِيرُ شَخْصٍ رَمَضَانَ صَوْمُهُ\nوَقَائِمٌ فِيهِ يُمَحَّى جُرْمُهُ",
+        "transliteration": "Taʿmīru shakhṣin Ramaḍāna ṣawmuhu\nWa-qāʾimun fīhi yumaḥḥā jurmuhu",
+        "translations": {
+          "fr": "Remplir le mois de Ramadan par le jeûne et y veiller en prière efface les péchés de celui qui l’accomplit.",
+          "en": "Filling up of Ramadan by a person (with worship) and\nfasting in it, keeping night vigils in it (Ramadan) erases\nhis sins."
+        },
+        "source_page": 22,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 95 : arabe p. 22 ; traduction pp. 22–23.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-96",
+        "position": 96,
+        "arabic": "حَجٌّ وَعُمْرَةٌ وَسِرُّ صَدَقَهْ\nمِنْ حِلِّ مَالٍ نِعْمَ تِلْكَ الصَّدَقَهْ",
+        "transliteration": "Ḥajjun wa-ʿumratun wa-sirru ṣadaqah\nMin ḥilli mālin niʿma tilka aṣ-ṣadaqah",
+        "translations": {
+          "fr": "Le pèlerinage (Ḥajj), la ʿUmra et l’aumône faite en secret à partir d’un bien licite : quelle excellente aumône !",
+          "en": "Performance of Hajj, Umra and charity in secret,\nMade from lawful wealth is indeed a wonderful charity."
+        },
+        "source_page": 23,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 96 : arabe p. 23.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-97",
+        "position": 97,
+        "arabic": "تَعْلِيمُ صِبْيَةٍ صَلَاةُ الصَّفِّ\nفَكُلُّ ذَاكَ ذَكَرُوا فِي الصُّحُفِ",
+        "transliteration": "Taʿlīmu ṣibyatin ṣalātu aṣ-ṣaffi\nFa-kullu dhāka dhakarū fī aṣ-ṣuḥufi",
+        "translations": {
+          "fr": "Instruire les enfants et prier en rang (en congrégation) : tout cela a été mentionné dans les Écritures.",
+          "en": "Teaching of children (Qur`an and Hadith), praying in\nstraight rows (congregational prayers), All these are\nmentioned in the Book (Qur`an)."
+        },
+        "source_page": 23,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 97 : arabe p. 23.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-98",
+        "position": 98,
+        "arabic": "وَهَاكَ آفَاتٍ تُقَسِّي الْقَلْبَا\nحُبُّ الرِّيَاسَةِ أَشَدُّ عَيْبَا",
+        "transliteration": "Wa-hāka āfātin tuqassī al-qalbā\nḤubbu ar-riyāsati ashaddu ʿaybā",
+        "translations": {
+          "fr": "Et voici les fléaux qui endurcissent le cœur : l’amour du pouvoir (ou de la prééminence) en est le pire défaut.",
+          "en": "And the following are defects that harden the heart,\nThe love of leadership is the worst of these defects."
+        },
+        "source_page": 23,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 98 : arabe p. 23.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-99",
+        "position": 99,
+        "arabic": "مَزْحٌ وَغِيبَةٌ جَلِيسُ السُّوءِ\nفُحْشٌ نَمِيمَةٌ وَنَفْسُ السُّوءِ",
+        "transliteration": "Mazḥun wa-ghībatun jalīsu as-sūʾi\nFuḥshun namīmatun wa-nafsu as-sūʾi",
+        "translations": {
+          "fr": "La plaisanterie excessive, la médisance, la mauvaise fréquentation, l’indécence, la calomnie et l’âme instigatrice du mal.",
+          "en": "Jesting, backbiting, sitting with bad/evil companions,\nIndecency, slandering, and evil soul (are defects that harden\nthe heart)."
+        },
+        "source_page": 23,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 99 : arabe p. 23.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-100",
+        "position": 100,
+        "arabic": "كَذَا هَوَى النَّفْسِ فَلَا تَتَّبِعِ\nوَفِي الدُّنَا ازْهَدِ بِلَا تَتَبُّعِ",
+        "transliteration": "Kadhā hawā an-nafsi fa-lā tattabiʿi\nWa-fī ad-dunā izhadi bilā tatabbuʿi",
+        "translations": {
+          "fr": "Ainsi que les passions de l’ego : ne les suis donc pas, et fais preuve de détachement envers ce bas monde sans t’y attacher.",
+          "en": "Likewise passionate desires of mind/ego should not be\nfollowed, and in worldly things, show abstinence without\nalways following."
+        },
+        "source_page": 23,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 100 : arabe p. 23 ; traduction p. 24.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-101",
+        "position": 101,
+        "arabic": "كُنْ حِلْسَ بَيْتٍ وَاعْتَزِلْ كُلَّ الْوَرَى\nلَا تَسْتَطِبْ أَقَاوِلًا وَلَا مِرَا",
+        "transliteration": "Kun ḥilsa baytin wa-ʿtazil kulla al-warā\nLā tastaṭib aqāwilan wa-lā mirā",
+        "translations": {
+          "fr": "Demeure attaché à ta maison et isole-toi des gens ; ne trouve aucun plaisir aux vains bavardages ni aux polémiques.",
+          "en": "Be someone who is homely and withdraw from people,\nDon't enjoy vain talks nor disputes (of people)."
+        },
+        "source_page": 24,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 101 : arabe p. 24.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-102",
+        "position": 102,
+        "arabic": "وَغُضَّ طَرْفًا عَنْ عُيُوبِ النَّاسِ\nوَلْتَغْفَلَنْ عَنْهُمْ بِكُلِّ بَاسِ",
+        "transliteration": "Wa-ghuḍḍa ṭarfan ʿan ʿuyūbi an-nāsi\nWa-ltaghfalan ʿanhum bi-kulli bāsi",
+        "translations": {
+          "fr": "Baisse le regard devant les défauts des gens et détourne-en ton attention autant que possible.",
+          "en": "Take your eyes off people's faults, And as much as\npossible, pay them no attention."
+        },
+        "source_page": 24,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 102 : arabe p. 24.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-103",
+        "position": 103,
+        "arabic": "تَصَدَّقِ الْمَالَ لِوَجْهِ اللَّهِ\nزُرْ قَبْرَ مُسْلِمٍ بِلَا تَنَاهِ",
+        "transliteration": "Taṣaddaqi al-māla li-wajhi Allāhi\nZur qabra muslimin bilā tanāhi",
+        "translations": {
+          "fr": "Fais l’aumône de tes biens pour la Face d’Allah et visite sans relâche les tombes des musulmans.",
+          "en": "Give charity out of your wealth for Allah's sake, Visit\nMuslim tombs without cease."
+        },
+        "source_page": 24,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 103 : arabe p. 24.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-104",
+        "position": 104,
+        "arabic": "لَا تَحْلِفَنْ إِلَّا إِذَا قَيَّدْتَا\nعَلَى الْمَشِيئَةِ مَتَى حَلَفْتَا",
+        "transliteration": "Lā taḥlifan illā idhā qayyadtā\nʿAlā al-mashīʾati matā ḥalaftā",
+        "translations": {
+          "fr": "Ne prête jamais serment sans le lier à la volonté d’Allah (en disant « in shāʾa Allāh ») chaque fois que tu jures.",
+          "en": "Don't ever swear except you limit (your swearing) to\nthe will (of Allah) whenever you do swear."
+        },
+        "source_page": 24,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 104 : arabe p. 24.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-105",
+        "position": 105,
+        "arabic": "قَدِ انْتَهَتْ نَصِيحَةُ الْإِخْوَانِ\nعَلَى اخْتِصَارٍ مِثْلَ أَهْلِ الْآنِ",
+        "transliteration": "Qadi intahat naṣīḥatu al-ikhwāni\nʿAlā ikhtiṣārin mithla ahli al-āni",
+        "translations": {
+          "fr": "Ici s’achève le conseil adressé aux frères, sous une forme abrégée adaptée aux gens de notre époque.",
+          "en": "Here comes to an end the brotherly advice, In\nsummarised form just like people of these days."
+        },
+        "source_page": 24,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 105 : arabe p. 24 ; traduction p. 25.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-106",
+        "position": 106,
+        "arabic": "فِي عَامِ الِاثْنَيْنِ وَالْأَرْبَعِينَا\nبَعْدَ ثَلَاثَ عَشْرَةَ مِئِينَا",
+        "transliteration": "Fī ʿāmi al-ithnayni wa-l-arbaʿīnā\nBaʿda thalātha ʿashrata miʾīnā",
+        "translations": {
+          "fr": "En l’an quarante-deux après treize siècles (1342 de l’Hégire).",
+          "en": "In the year forty two, After thirteen hundred (years\nof Hijra)."
+        },
+        "source_page": 25,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 106 : arabe p. 25.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-107",
+        "position": 107,
+        "arabic": "سَمَّيْتُ ذَا النَّظْمَ بِرُوحِ الْأَدَبِ\nلِمَا حَوَى مِنْ حِكَمٍ وَأَدَبِ",
+        "transliteration": "Sammaytu dhā an-naẓma bi-Rūḥi al-Adabi\nLimā ḥawā min ḥikamin wa-adabi",
+        "translations": {
+          "fr": "J’ai nommé ce poème « L’Esprit des bonnes convenances » (Rūḥ al-Adab) pour ce qu’il renferme de sagesses et de règles de conduite.",
+          "en": "I name this poem \"Spirit of Good Morals,\" For what\nit contains of wisdom and manners."
+        },
+        "source_page": 25,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 107 : arabe p. 25.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-108",
+        "position": 108,
+        "arabic": "مُعْتَذِرًا عِنْدَ ذَوِي الْأَلْبَابِ\nوَمُنْشِدًا قَوْلَ فَتَى الْآدَابِ",
+        "transliteration": "Muʿtadhiran ʿinda dhawī al-albābi\nWa-munshidan qawla fatā al-ādābi",
+        "translations": {
+          "fr": "Présentant mes excuses aux gens doués d’intelligence, et déclamant les paroles d’un jeune homme épris de belles-lettres.",
+          "en": "Seeking excuse of the people of intellect, And just a\nsong of sayings of an active youth."
+        },
+        "source_page": 25,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 108 : arabe p. 25.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-109",
+        "position": 109,
+        "arabic": "وَلِبَنِي إِحْدَى وَعِشْرِينَ سَنَهْ\nمَعْذِرَةٌ مَقْبُولَةٌ مُسْتَحْسَنَهْ",
+        "transliteration": "Wa-li-banī iḥdā wa-ʿishrīna sanah\nMaʿdhiratun maqbūlatun mustaḥsanah",
+        "translations": {
+          "fr": "Et pour un jeune homme âgé de vingt et un ans, l’excuse est recevable et jugée louable.",
+          "en": "And for a child of twenty-one years, are reasons\nacceptable and beautifully justified."
+        },
+        "source_page": 25,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 109 : arabe p. 25.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-110",
+        "position": 110,
+        "arabic": "فَانْفَعْ بِذَا النَّظْمِ جَمِيعَ الْمُؤْمِنِينْ\nيَا رَبَّنَا بِجَاهِ خَيْرِ الْمُرْسَلِينْ",
+        "transliteration": "Fa-nfaʿ bi-dhā an-naẓmi jamīʿa al-muʾminīn\nYā Rabbanā bi-jāhi khayri al-mursalīn",
+        "translations": {
+          "fr": "Rends donc ce poème bénéfique à l’ensemble des croyants, ô notre Seigneur, par le rang du meilleur des Messagers.",
+          "en": "Benefit with this poem, all of the believers, Oh our\nLord! By the magnificence of the best of the Messengers"
+        },
+        "source_page": 25,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 110 : arabe p. 25 ; traduction pp. 25–26.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-111",
+        "position": 111,
+        "arabic": "وَاجْعَلْهُ خَالِصًا لِوَجْهِكَ الْكَرِيمْ\nيَا رَبِّ يَا لَطِيفُ رَحْمَنُ رَحِيمْ",
+        "transliteration": "Wa-jʿalhu khāliṣan li-wajhika al-Karīm\nYā Rabbi yā Laṭīfu Raḥmānu Raḥīm",
+        "translations": {
+          "fr": "Et rends-le purement voué à Ta noble Face, ô Seigneur, ô Doux, Tout-Miséricordieux, Très-Miséricordieux.",
+          "en": "And make it to be purely for the sake of your Noble\nsake, Oh Lord! oh Kind One, Beneficent, Merciful."
+        },
+        "source_page": 26,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 111 : arabe p. 26.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-112",
+        "position": 112,
+        "arabic": "وَلَا يَغُرَّنَّكَ بِحِفْظِ النَّظْمِ\nكَوْنِي صَغِيرًا فِي بِلَادِ الْعَجْمِ",
+        "transliteration": "Wa-lā yaghurrannaka bi-ḥifẓi an-naẓmi\nKawnī ṣaghīran fī bilādi al-ʿajmi",
+        "translations": {
+          "fr": "Que mon jeune âge et mon origine en terre non arabe ne t’empêchent point d’apprendre ce poème par cœur.",
+          "en": "Don't be prevented from memorizing the poem,\nBecause I am a young man from the Land of non-Arabs\n(African country)."
+        },
+        "source_page": 26,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 112 : arabe p. 26.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-113",
+        "position": 113,
+        "arabic": "فَاللَّهُ يَخْتَصُّ بِفَضْلٍ مَنْ يُرِيدْ\nوَاللَّهُ ذُو الْفَضْلِ الْعَظِيمِ وَالْمُرِيدْ",
+        "transliteration": "Fa-Allāhu yakhtaṣṣu bi-faḍlin man yurīd\nWa-Allāhu dhū al-faḍli al-ʿaẓīmi wa-l-murīd",
+        "translations": {
+          "fr": "Car Allah accorde Sa grâce spéciale à qui Il veut, et Allah est le Détenteur de la grâce immense et Celui qui veut toute chose.",
+          "en": "Allah favors is with whom He wills, And Allah is\npossessor of great virtues, and Willer (of what He wants)."
+        },
+        "source_page": 26,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 113 : arabe p. 26.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-114",
+        "position": 114,
+        "arabic": "قَدْ قَالَ فِي هَذَا الْمَجَالِ الْأَمْجَدُ\nخَدِيمُ طَهَ الْمَالِكِيُّ أَحْمَدُ",
+        "transliteration": "Qad qāla fī hādhā al-majāli al-amjadu\nKhadīmu Ṭāhā al-Mālikiyyu Aḥmadu",
+        "translations": {
+          "fr": "À ce sujet, le très illustre serviteur de Ṭāhā (le Prophète), le malékite Aḥmad (Cheikh Ahmadou Bamba), a dit :",
+          "en": "Indeed it has been said in this respect, the illustrious,\nServant of Taha and of Maliki (school of thought), Ahmad\n(the son of Bamba of Senegal)."
+        },
+        "source_page": 26,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 114 : arabe p. 26.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-115",
+        "position": 115,
+        "arabic": "فَلَيْسَ يُكْسِبُ سَوَادُ الْجِسْمِ\nبَلَادَةَ الْفَتَى وَسُوءَ الْفَهْمِ",
+        "transliteration": "Fa-laysa yuksibu sawādu al-jismi\nBalādata al-fatā wa-sūʾa al-fahmi",
+        "translations": {
+          "fr": "« La couleur noire du corps n’entraîne nullement la stupidité d’un jeune homme ni la faiblesse de sa compréhension. »",
+          "en": "A black skinned will never acquire (because of his\ncolor), Youthful stupidity and bad understanding."
+        },
+        "source_page": 26,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 115 : arabe p. 26 ; traduction p. 27.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-116",
+        "position": 116,
+        "arabic": "يَا رَبِّ يَا رَبِّ بِجَاهِ الْهَادِي\nفَكُفَّ عَنَّا كُلَّ شَرٍّ عَادِي",
+        "transliteration": "Yā Rabbi yā Rabbi bi-jāhi al-Hādī\nFa-kuffa ʿannā kulla sharrin ʿādī",
+        "translations": {
+          "fr": "Ô Seigneur, ô Seigneur, par le rang du Guide (le Prophète), écarte de nous tout mal provenant d’un ennemi.",
+          "en": "Oh Lord, Oh Lord, by the magnificence of the\nGuide/al-Hadi (SAWS), Protect us from every evil of our\nenemies."
+        },
+        "source_page": 27,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 116 : arabe p. 27.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-117",
+        "position": 117,
+        "arabic": "مُنَّ عَلَيْنَا بِكَمَالِ الْعِرْفَانْ\nوَكُلِّ مَرْغُوبٍ بِخَيْرِ عَدْنَانْ",
+        "transliteration": "Munna ʿalaynā bi-kamāli al-ʿirfān\nWa-kulli marghūbin bi-khayri ʿAdnān",
+        "translations": {
+          "fr": "Accorde-nous par pure grâce la perfection de la connaissance divine et tout ce que nous souhaitons, par le meilleur descendant d’ʿAdnān.",
+          "en": "Bless us with complete divine knowledge (gnosis),\nAnd everything desirous, by the best of (the lineage of the\nlegendary) Adnan (SAWS)."
+        },
+        "source_page": 27,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 117 : arabe p. 27.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-118",
+        "position": 118,
+        "arabic": "فَاسْتُرْ عُيُوبَنَا بِسِتْرِكَ الْجَمِيلْ\nوَاقْهَرْ عَدُوَّنَا بِقَهْرِكَ الْجَلِيلْ",
+        "transliteration": "Fa-stur ʿuyūbanā bi-sitrika al-jamīl\nWa-qhar ʿaduwwanā bi-qahrika al-Jalīl",
+        "translations": {
+          "fr": "Couvre nos défauts de Ton beau voile et subjugue nos ennemis par Ta puissance majestueuse.",
+          "en": "And cover our faults with your beautiful veil, And\noverpower our enemies with your exalted power."
+        },
+        "source_page": 27,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 118 : arabe p. 27.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-119",
+        "position": 119,
+        "arabic": "وَالْحَمْدُ لِلَّهِ الَّذِي قَدْ أَوْلَى\nتَيْسِيرَ نَظْمِي فَهُوَ نِعْمَ الْمَوْلَى",
+        "transliteration": "Wa-l-ḥamdu lillāhi alladhī qad awlā\nTaysīra naẓmī fa-huwa niʿma al-mawlā",
+        "translations": {
+          "fr": "Et louange à Allah qui a facilité la composition de mon poème ; Il est certes un merveilleux Maître.",
+          "en": "All praise is to Allah who has supported and made\neasy my poem composition. He is indeed a Wonderful\nPatron."
+        },
+        "source_page": 27,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 119 : arabe p. 27.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-120",
+        "position": 120,
+        "arabic": "ثُمَّ الصَّلَاةُ مَعَ تَسْلِيمِ السَّلَامْ\nعَلَى النَّبِيِّ الْمُصْطَفَى خَيْرِ الْأَنَامْ",
+        "transliteration": "Thumma aṣ-ṣalātu maʿa taslīmi as-salām\nʿAlā an-Nabiyyi al-Muṣṭafā khayri al-anām",
+        "translations": {
+          "fr": "Puis que la prière et la salutation de paix soient sur le Prophète élu, la meilleure des créatures.",
+          "en": "Then Blessings and peaceful salutations be upon the\nProphet (SAWS), the chosen, the best of creations."
+        },
+        "source_page": 27,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 120 : arabe p. 27 ; traduction p. 28.",
+        "editorial_status": "a_relire"
+      },
+      {
+        "id": "v-121",
+        "position": 121,
+        "arabic": "عَلَيْهِ وَالْآلِ وَصَحْبٍ أَبْرَارْ\nمَا فَازَ بِالْعِرْفَانِ كُلُّ صَبَّارْ",
+        "transliteration": "ʿAlayhi wa-l-āli wa-ṣaḥbin abrār\nMā fāza bi-l-ʿirfāni kullu ṣabbār",
+        "translations": {
+          "fr": "Sur lui, sur sa famille et sur ses pieux compagnons, tant que tout homme endurant remportera la connaissance divine.",
+          "en": "Upon him and his household and dutiful companions\n(is blessing), As long as every patient one succeeds in\nattaining gnosis/the knowledge (of Allah)."
+        },
+        "source_page": 28,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41). Vers 121 : arabe p. 28.",
+        "editorial_status": "a_relire"
+      }
+    ],
+    "source_reference": "PDF fourni : Rūḥ al-Adab, impression du 02/07/2018, pp. 2–28 (sur 41), vers 1–121.",
+    "editorial_status": "draft",
+    "source_credits": {
+      "author": "Cheikh Ibrahima Niass",
+      "english_translation": "Imam Hassan Cisse",
+      "transcribed_and_edited": "Alhaji Abdul Hakim Halim",
+      "source_transliteration": "Abdulahi Thani Zainul Inyass",
+      "re_edited": "Isma‘eel Bakare",
+      "new_phonetic": "Proposition de translittération latine, à relire",
+      "french_translation": "Proposition de traduction de travail depuis l'arabe, à relire",
+      "rights": "Autorisation de diffusion non vérifiée. Réservé à la relecture privée."
+    },
+    "source_parts": [
+      {
+        "id": "ruh-al-adab-2018-v1-30",
+        "first_verse": 1,
+        "last_verse": 30,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 2–9 (sur 41).",
+        "source_credits": {
+          "author": "Cheikh Ibrahima Niass",
+          "english_translation": "Imam Hassan Cisse",
+          "transcribed_and_edited": "Alhaji Abdul Hakim Halim",
+          "source_transliteration": "Abdulahi Thani Zainul Inyass",
+          "re_edited": "Isma‘eel Bakare",
+          "new_phonetic": "Proposition de translittération latine, à relire",
+          "french_translation": "Proposition de traduction de travail depuis l'arabe, à relire",
+          "rights": "Autorisation de diffusion non vérifiée. Réservé à la relecture privée."
+        }
+      },
+      {
+        "id": "ruh-al-adab-2018-v31-60",
+        "first_verse": 31,
+        "last_verse": 60,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 9–15 (sur 41).",
+        "source_credits": {
+          "author": "Cheikh Ibrahima Niass",
+          "english_translation": "Imam Hassan Cisse",
+          "transcribed_and_edited": "Alhaji Abdul Hakim Halim",
+          "source_transliteration": "Abdulahi Thani Zainul Inyass",
+          "re_edited": "Isma‘eel Bakare",
+          "new_phonetic": "Proposition de translittération latine, à relire",
+          "french_translation": "Proposition de traduction de travail depuis l'arabe, à relire",
+          "rights": "Autorisation de diffusion non vérifiée. Réservé à la relecture privée."
+        }
+      },
+      {
+        "id": "ruh-al-adab-2018-v61-90",
+        "first_verse": 61,
+        "last_verse": 90,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 15–21 (sur 41).",
+        "source_credits": {
+          "author": "Cheikh Ibrahima Niass",
+          "english_translation": "Imam Hassan Cisse",
+          "transcribed_and_edited": "Alhaji Abdul Hakim Halim",
+          "source_transliteration": "Abdulahi Thani Zainul Inyass",
+          "re_edited": "Isma‘eel Bakare",
+          "new_phonetic": "Proposition de translittération latine, à relire",
+          "french_translation": "Proposition de traduction de travail depuis l'arabe, à relire",
+          "rights": "Autorisation de diffusion non vérifiée. Réservé à la relecture privée."
+        }
+      },
+      {
+        "id": "ruh-al-adab-2018-v91-121",
+        "first_verse": 91,
+        "last_verse": 121,
+        "source_reference": "PDF fourni : Rūḥ al-Adab, impression de la page blogspot.com du 02/07/2018, pp. 21–28 (sur 41).",
+        "source_credits": {
+          "author": "Cheikh Ibrahima Niass",
+          "english_translation": "Imam Hassan Cisse",
+          "transcribed_and_edited": "Alhaji Abdul Hakim Halim",
+          "source_transliteration": "Abdulahi Thani Zainul Inyass",
+          "re_edited": "Isma‘eel Bakare",
+          "new_phonetic": "Proposition de translittération latine, à relire",
+          "french_translation": "Proposition de traduction de travail depuis l'arabe, à relire",
+          "rights": "Autorisation de diffusion non vérifiée. Réservé à la relecture privée."
+        }
+      }
+    ]
+  }
+]

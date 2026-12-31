@@ -39,3 +39,17 @@
  .heritageReaderRoot .header .link{font-size:12px;gap:4px}
 }
 .resumeHint{font-size:13px;color:var(--fayda-muted)}
+
+/* V10.1 — native modal keeps administrative actions visible, independent of list length. */
+.removalDialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(620px,calc(100% - 24px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border:1px solid var(--fayda-line);border-radius:16px;background:var(--fayda-surface);color:var(--fayda-ink);padding:0;overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 65px #102f2540}
+.removalDialog::backdrop{background:#112a2280}
+.removalDialogHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--fayda-line);position:sticky;top:0;z-index:1;background:var(--fayda-surface)}
+.removalDialogHeader>div{min-width:0;flex:1}
+.removalDialogHeader small{font-size:12px;color:var(--fayda-muted)}
+.root .removalDialogHeader h2{margin:5px 0 0;overflow-wrap:anywhere;font-size:clamp(17px,4vw,21px)}
+.removalDialogHeader button{flex-shrink:0}
+.removalDialogBody{padding:8px 20px 20px}
+.removalDialogBody>.actions{align-items:stretch}
+.removalDialogBody>.actions button{flex:1 1 140px}
+.removalDialogBody>.primary,.removalDialogBody>.danger{width:100%}
+@media(max-width:600px){.removalDialogHeader{padding:12px 14px}.removalDialogBody{padding:8px 14px 16px}.removalDialogBody>.actions button{flex:1 1 100px}}

@@ -1,0 +1,3928 @@
+{
+  "format": "fayda-library-v6",
+  "book": {
+    "id": "kanz-al-arifin",
+    "title": "Kanz al-ʿĀrifīn",
+    "title_ar": "كنز العارفين",
+    "collection": "Recueils complémentaires",
+    "collection_ar": "المجموعات التكميلية",
+    "author": "Cheikh Ibrahima Niass (RTA)",
+    "source_filename": "Diwane_Recueil_Complet(1).html",
+    "source_sha256": "51f99d821e8bdad965d647fc9a242d1b455f9009aae2a31a622ef2d5882ae060",
+    "source_edition": null,
+    "source_classification": "Texte collé(1).txt — chapitre 7, « Kanz al-ʿĀrifīn », ouvrages 186 à 201. Positions des poèmes conservées ; rubriques regroupées par lettre.",
+    "editorial_status": "to_review",
+    "rights_status": "unverified"
+  },
+  "sections": [
+    {
+      "key": "harf-lam",
+      "parent_key": null,
+      "kind": "letter",
+      "title": "Harf al-Lām",
+      "title_ar": "حرف اللام",
+      "position": 1,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 186 — #livre-701 ; édition à confirmer."
+    },
+    {
+      "key": "harf-hamza",
+      "parent_key": null,
+      "kind": "letter",
+      "title": "Harf al-Hamza",
+      "title_ar": "حرف الهمزة",
+      "position": 2,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 187 — #livre-702 ; édition à confirmer."
+    },
+    {
+      "key": "harf-ba",
+      "parent_key": null,
+      "kind": "letter",
+      "title": "Harf al-Bāʾ",
+      "title_ar": "حرف الباء",
+      "position": 3,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 188 — #livre-703 ; édition à confirmer."
+    },
+    {
+      "key": "harf-ta",
+      "parent_key": null,
+      "kind": "letter",
+      "title": "Harf at-Tāʾ",
+      "title_ar": "حرف التاء",
+      "position": 4,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 189 — #livre-704 ; édition à confirmer."
+    },
+    {
+      "key": "harf-ra",
+      "parent_key": null,
+      "kind": "letter",
+      "title": "Harf ar-Rāʾ",
+      "title_ar": "حرف الراء",
+      "position": 5,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 190 — #livre-705 ; édition à confirmer."
+    },
+    {
+      "key": "harf-nun",
+      "parent_key": null,
+      "kind": "letter",
+      "title": "Harf an-Nūn",
+      "title_ar": "حرف النون",
+      "position": 6,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 194 — #livre-709 ; édition à confirmer."
+    },
+    {
+      "key": "harf-fa",
+      "parent_key": null,
+      "kind": "letter",
+      "title": "Harf al-Fāʾ",
+      "title_ar": "حرف الفاء",
+      "position": 7,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 195 — #livre-710 ; édition à confirmer."
+    },
+    {
+      "key": "harf-dal",
+      "parent_key": null,
+      "kind": "letter",
+      "title": "Harf ad-Dāl",
+      "title_ar": "حرف الدال",
+      "position": 8,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 196 — #livre-711 ; édition à confirmer."
+    },
+    {
+      "key": "harf-ya",
+      "parent_key": null,
+      "kind": "letter",
+      "title": "Harf al-Yāʾ",
+      "title_ar": "حرف الياء",
+      "position": 9,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 198 — #livre-713 ; édition à confirmer."
+    }
+  ],
+  "texts": [
+    {
+      "section_key": "harf-lam",
+      "position": 1,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 186 — #livre-701 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-701",
+        "position": 186,
+        "source_label": "Ouvrage 186",
+        "title_ar": "جُــــلُّ فِكْــــــرِي فِــــــي مَعَالِـــي",
+        "subtitle_original": "جُــــلُّ فِكْــــــرِي فِــــــي مَعَالِـــي • Harf Lâm • Jullu fikrî fî ma'âlî",
+        "incipit_ar": "جُــــلُّ فِكْــــــرِي فِــــــي مَعَالِـــي",
+        "letter_label_original": "Harf Lâm",
+        "incipit_transliteration": "Jullu fikrî fî ma'âlî",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-701",
+        "verse_count": 31,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-701-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "جُــــلُّ فِكْــــــرِي فِــــــي مَعَالِـــي\nأَحْمَــــــــدَ الْجَــــــــــمِّ النَّــــــوَالِ",
+            "transliteration": "Jullu fikrî fî ma'âlî\nAhmadal jammi n-nawâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "إِنَّـــــــــهُ حَقًّـــــــــا ضَجِيعِــــــي\nوَرَفِيقِــــــي فِـــــــــي مَجَالِـــــي",
+            "transliteration": "Innahu haqqan daji 'î\nWa rafîqî fî majâlî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "بَـــــاتَ يَسْـــــــــرِي فَتَدَلَّـــــــــى\nدُونَ كَيْـــــــــــفٍ أَوْ مِثَـــــــــــالِ",
+            "transliteration": "Bâta yasrî fatadallâ\nDûna kayfin aw mithâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "جَــــــلَّ طَـــــــــــهَ وَتَعَالَــــــــى\nفَــــــــوْقَ فِكْـــــــرِي وَمَقَالِــــــي",
+            "transliteration": "Jalla Ṭā-Hā wa ta'âlâ\nFawqa fikrî wa maqâlî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "دَبَّ فِـــي سِــــــــرِّي هَــــــــــوَاهُ\nمِـــــــنْ قُرُونِـــــــــــي لِنِعَالِـــــي",
+            "transliteration": "Dabba fî Sirrî hawâhu\nMin qurûnî li ni'âlî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "هُـــــــوَ سِــــــرُّ الْحَـــقِّ أَبْــــــدَى\nالسَّلْـــــمَ مِــــنْ عَيْــــــنِ الْقِتَــــالِ",
+            "transliteration": "Huwa sirrul Haqqi abdâ\nSalma min 'aynil qitâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "وَهْــــوَ يَدْعُـــــو الْحَــــقَّ دَهْـــرًا\nبِسِـــــــــــــوَاهُ لاَ يُبَـــــــــالِــــي",
+            "transliteration": "Wahwa yad'ûl Haqqa dahran\nBi siwâhu lâ yubâlî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "زَجَــــــرَ الْأَحْــــــزَابَ بِالسَّيْــــ\nـــــفِ أَوْ صُــــــدُورٍ لِلْعَــــوَالِي",
+            "transliteration": "Zajaral ahzâba bi s-say-\n-fi aw sudûrin lil 'awâlî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "حَكَّــــــــــمَ الْأَسْيَـــــــافَ فِيهِـــمْ\nمَاحِيًـــــــــا كُـــــــــلَّ جِــــــدَالِ",
+            "transliteration": "Hakkamal asyâfa fîhim\nMâhiyan kulla jidâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "طَــــــــــرَدَ الْأَصْنَــــــــامَ وَالْأَوْ\nثَــــــــــانَ تَــــــــدْعُو لِلــــزَّوَالِ",
+            "transliteration": "Taradal asnâma wal aw-\n-thâna tad'û li z-zawâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "يَسْجُـــدُ الْمُشْــــــرِكُ كَرْهًــــــــا\nلِإِلَهِــــــــي ذِي الْجَــــــــــــــلاَلِ",
+            "transliteration": "Yasjudul muchriku kar-han\nLi Ilâhî zîl Jalâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-012",
+            "position": 12,
+            "source_number": 12,
+            "arabic": "كُـــلُّ كُفْــــــرٍ صَــــــارَ سِلْمًــــا\nرَغْـــــــمَ أَنْــــــــــفٍ لِلضَّــــلاَلِ",
+            "transliteration": "Kullu kufrin sâra silman\nRaghma anfin li d-dalâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-013",
+            "position": 13,
+            "source_number": 13,
+            "arabic": "لاَنَ صَخْــــرٌ وَهْـــــوَ صَخْـــــرٌ\nثُـــــمَّ عَمْــــــرٌ فِــــي انْجِــــدَالِ",
+            "transliteration": "Lâna Sakhrun wahwa sakhrun\nThumma 'amrun fî-njidâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-014",
+            "position": 14,
+            "source_number": 14,
+            "arabic": "وَالْمُـــــــــــــرَادُونَ جَمِيعــــــــاً\nقَادَهُـــــمْ بَـــــــدْرُ الْكَمَـــــــــالِ",
+            "transliteration": "Wal murâdûna jamî'an\nQâdahum Badrul Kamâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-015",
+            "position": 15,
+            "source_number": 15,
+            "arabic": "نِعْمَـــــــهُ بَطْنًــــا وَظَهْــــــــرًا\nمُصْطَفًـــى عَيْـــــــنُ الْجَمَـــــالِ",
+            "transliteration": "Ni'mahu batnan wa zahran\nMustafan 'aynul jamâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-016",
+            "position": 16,
+            "source_number": 16,
+            "arabic": "صَفْـــــــــــــوَةُ اللّٰهِ نَجِــــــــــــيُّـ\nـــلَّهِ مَحْمُـــــــــودُ الْفِعَـــــــــــالِ",
+            "transliteration": "Safwatullâhi najiyyu-\n-llâhi Mahmûdul fi'âli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-017",
+            "position": 17,
+            "source_number": 17,
+            "arabic": "عَيْـــــــنُ سِــــــــرٍّ جَاءَ جَهْــــرًا\nذُو انْفِصَــــــــــــالٍ وَاتِّصَـــــــالِ",
+            "transliteration": "'Aynu sirrin jâ-a jahran\nZû-nfisâlin wat-tisâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-018",
+            "position": 18,
+            "source_number": 18,
+            "arabic": "فَهْـــــــوَ سِــــــرًّا ذُو اتِّصَـــــــالٍ\nوَهْــــــوَ جَهْــــرًا ذُو انْفِصَــــــالِ",
+            "transliteration": "Fahwa sirran zû-ttisâlin\nWahwa jahran zû-nfisâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-019",
+            "position": 19,
+            "source_number": 19,
+            "arabic": "ضَامَنِــــــي بَـــــــــــــاءٌ وَتَـــــاءٌ\nنَالَــــــــــــــــــهُ لاَمٌ بِـــــــــــــذَالِ",
+            "transliteration": "Dâmanî Bâ-un wa Tâ-un\nNâlahu Lâmun bi Zâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-020",
+            "position": 20,
+            "source_number": 20,
+            "arabic": "قِيـــــــــدَ جَهْـــــــــرًا لاِنْحِطَــــاطٍ\nوَانْخِفَـــــــــــاضٍ وَانْسِفَــــــــــــالِ",
+            "transliteration": "Qîda jahran lin-hitâtin\nWankhifâdin wansifâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-021",
+            "position": 21,
+            "source_number": 21,
+            "arabic": "رَاشَ لِلْحَـــــــــــقِّ سِهَامًـــــــــــــا\nوَيْلَــــــــــهُ كَيْــــــــــفَ يُبَالِـــــــي",
+            "transliteration": "Râcha lil Haqqi sihâman\nWaylahu kayfa yubâlî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-022",
+            "position": 22,
+            "source_number": 22,
+            "arabic": "سُــــــــمُّ طَــــــــهَ لِلْأَعَـــــــــادِي\nنَالَــــــهُ عَــــــــــذْبَ الْمَنَـــــــــالِ",
+            "transliteration": "Summu Ṭā-Hā lil a'âdî\nNâlahu 'azbal manâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-023",
+            "position": 23,
+            "source_number": 23,
+            "arabic": "تَــــبَّ هَــــــــذَا بَــــــــتَّ هَـــــذَا\nفِـــــي اتِّسَـــــــــاقٍ وَتَــــــــوَالِ",
+            "transliteration": "Tabba hâzâ batta hâzâ\nFî-ttisâqin wa tawâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-024",
+            "position": 24,
+            "source_number": 24,
+            "arabic": "ثُـــــمَّ رُوْحِـــي وَهْــــوَ عَوْنِـــي\nوَهْـــــــوَ سَيْفِـــــــي وَنِبَالِـــــي",
+            "transliteration": "Thumma rûhî wahwa 'awnî\nWahwa sayfî wa nibâlî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-025",
+            "position": 25,
+            "source_number": 25,
+            "arabic": "خَاتِــــــــمُ الْأَرْسَـــــالِ طُـــــرًّا\nوَهْـــــــوَ يَكْفِـــــي لِلنِّضَـــــــالِ",
+            "transliteration": "Khâtimul Arsâli turran\nWahwa yakfî li n-nidâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-026",
+            "position": 26,
+            "source_number": 26,
+            "arabic": "ذَلِــــــكَ الْمُخْتَـــــــــارُ طَــــــــهَ\nوَهْـــــــــوَ لَيْــــثٌ فِي الْقِتَــــــالِ",
+            "transliteration": "Zâlikal Mukhtâru Ṭā-Hā\nWahwa laythun fîl qitâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-027",
+            "position": 27,
+            "source_number": 27,
+            "arabic": "ظَعَـــــنَ الْقَلْـــــــبُ إِلَى الْمَـحْــــ\nـــمُـــودِ مِــــنْ طَيْـــــفٍ عَـرَالِي",
+            "transliteration": "Za'anal qalbu ilâl Mah-\n-mûdi min tayfin 'arâlî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-028",
+            "position": 28,
+            "source_number": 28,
+            "arabic": "غُدْوَتِــــــي ثُــــــــمَّ أَصِيلِــــــــي\nفِيـــــكَ يَــــا عَيْــــــنَ الْكَمَــــــالِ",
+            "transliteration": "Ghudwatî thumma asîlî\nFîka yâ 'Aynal Kamâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-029",
+            "position": 29,
+            "source_number": 29,
+            "arabic": "شُغِــــفَ الْقَلْــــــــبُ جِهَــــــــارًا\nفِيـــــكَ يَــــا عَيْـــــنَ الْجَمَـــــالِ",
+            "transliteration": "Chughifal qalbu jihâran\nFîka yâ 'Aynal Jamâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-030",
+            "position": 30,
+            "source_number": 30,
+            "arabic": "وَصَـــــــــــلاَةٌ وَسَــــــــــــلاَمٌ\nنَحْــــوَ طَـــــهَ ذِي الْمَعَـــــــالِي",
+            "transliteration": "Wa salâtun wa salâmun\nNahwa Ṭā-Hā zîl ma'âlî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-701-vers-031",
+            "position": 31,
+            "source_number": 31,
+            "arabic": "ثُــــــــــــمَّ آلٍ وَصِحَـــــــــابِ\nالْمُصْطَفَـــى الْجَـــــمِّ النَّــــوَالِ",
+            "transliteration": "Thumma âlin wa sihâbil\nMustafâl jammi n-nawâli",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-hamza",
+      "position": 2,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 187 — #livre-702 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-702",
+        "position": 187,
+        "source_label": "Ouvrage 187",
+        "title_ar": "أَعِنِّي عَلَى التَّهْيَـــامِ وَالْبُرَحَــاءِ",
+        "subtitle_original": "أَعِنِّي عَلَى التَّهْيَـــامِ وَالْبُرَحَــاءِ • Harf Hamza • A'innî 'alâ t-tahyâmi wal burahâ-i",
+        "incipit_ar": "أَعِنِّي عَلَى التَّهْيَـــامِ وَالْبُرَحَــاءِ",
+        "letter_label_original": "Harf Hamza",
+        "incipit_transliteration": "A'innî 'alâ t-tahyâmi wal burahâ-i",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-702",
+        "verse_count": 33,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-702-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "أَعِنِّي عَلَى التَّهْيَـــامِ وَالْبُرَحَــاءِ\nحَبِيبَ إِلَهِــــي مَلْجَــأَ الْكُرَمَــاءِ",
+            "transliteration": "A'innî 'alâ t-tahyâmi wal burahâ-i\nHabîba Ilâhî malja-al kuramâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "أَرِقْتُ وَمَا بِي شَوْقُ جَيْدَاءَ طَفْلَةٍ\nخَدَلَّجِ سَاقٍ فِــــي كَمَـــالِ بَهَــاءِ",
+            "transliteration": "Ariqtu wa mâ bî chawqu jaydâ-a taflatin\nKhadallaji sâqin fî kamâli bahâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "وَلاَ شَاقَنِي رَيَّا الدَّمَالِجِ سَاجِيًـــا\nلَهَا الطَّرْفُ كَالْبُرْغُوزِ بَيْنَ مَلاَءِ",
+            "transliteration": "Wa lâ châqanî rayyâ d-damâliji sâjiyan\nLahâ t-tarfu kal burghûzi bayna malâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "أَرَى كُلَّ إِنْسَــانٍ بُلِـــي بِمَحَبَّـــةٍ\nفَكُلٌّ وَلَيْـــــلاَهُ وَطَــــهَ بَلاَئِــي",
+            "transliteration": "Arâ kulla Insânin bulî bi mahabbatin\nFa kullun wa Laylâhu wa Ṭā-Hā balâ-î",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "أَبِيتُ أُرَاعِي النَّجْمَ شَوْقًا وَجِيرَتِي\nنِيَامٌ وَنَارُ الشَّوْقِ بَيْــــنَ حَشَائِــي",
+            "transliteration": "Abîtu urâ 'î n-najma chawqan wa jîratî\nNiyâmun wa nâru ch-chawqi bayna hachâ-î",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "وَمَا شَاقَنِي حَتَّى وَلاَ رَبْــــعُ عَــزَّةٍ\nفَشَوْقِي لِزَرْقَا الْعَيْنِ وَهْــيَ مُنَائِــي",
+            "transliteration": "Wa mâ châqanî hattâ wa lâ rab'u 'azzatin\nFa chawqî li Zarqâl 'Ayni wahya munâ-î",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "إِلَى أَحْمَدٍ أَبْهَى الْوَرَى أَجْوَدِ الْوَرَى\nوَلَيْسَ يُدَانَى فِـــــي كَمَــــالِ وَفَــاءِ",
+            "transliteration": "Ilâ Ahmadin ab-hâl warâ ajwadil warâ\nWa laysa yudânâ fî kamâli wafâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "أَجَلِّ الْوَرَى قَدْرًا وَصِهْرًا وَعُنْصُرًا\nوَأَكْرَمِ مَــــنْ يَعْلُـــو عَنَـــانَ سَمَــاءِ",
+            "transliteration": "Ajallil warâ qadran wa sihran wa 'unsuran\nWa akrami man ya'lû 'anâna samâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "أَمِينِ إِلَـــهِ الْعَــــرْشِ مَرْكَـــزِ سِـــرِّهِ\nوَقَدْ فَــــاضَ مِنْــــهُ الْعِلْــــمُ لِلْعُلَمَــاءِ",
+            "transliteration": "Amîni Ilâhil 'Archi markazi sirrihi\nWa qad fâda minhul 'ilmu lil 'ulamâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "أَبَا الْقَاسِمِ الْمَاحِي الضَّـــلاَلَ مُحَمَّــدًا\nوَخَيْــــرَ مَعَـــــدٍّ مَفْخَــــرَ الْكُبَــرَاءِ",
+            "transliteration": "Abâl Qâsimil Mâhî d-dalâla Muhammadan\nWa khayra Ma'addin mafkharal kubarâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "أَيُرْجَى نَوَالٌ مِنْ سِوَاكُمْ وَقَدْ حَوَى\nالَّذِينَ مَضَوْا مِنْكُـــمْ كَمَـــالَ حِبَــاءِ",
+            "transliteration": "A yurjâ nawâlun min siwâkum wa qad hawâl\nLazîna madaw minkum kamâla hibâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-012",
+            "position": 12,
+            "source_number": 12,
+            "arabic": "أَيَأْوِي لَكَ الرُّسْلُ الْكِرَامُ وَلَمْ تَسَـــعْ\nلِذَا الْعَبْــدِ إِبْرَاهِيــــمَ يَــــوْمَ اللِّقَــاءِ",
+            "transliteration": "A ya-wî laka R-Ruslul kirâmu wa lam tasa'\nLi zâl 'Abdi Ibrâhîma yawmal liqâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-013",
+            "position": 13,
+            "source_number": 13,
+            "arabic": "أَتُعْطِي جَمِيــعَ الْعَالَمِيـــنَ وَخَــادِمٌ\nمُحِــبٌّ أَتَاكُـــمْ لَــمْ يَـــؤُبْ بِعَطَــاءِ",
+            "transliteration": "A tu'tî jamî 'al âlamîna wa khâdimun\nMuhibbun atâkum lam ya-ub bi 'atâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-014",
+            "position": 14,
+            "source_number": 14,
+            "arabic": "أَتَتْرُكُ عَبْـــدًا قَـــدْ أَتَـــاكَ مُقَرِّظًــا\nوَمِنْ جُودِكَ الْأُخْرَى كَمِثْلِ الدُّنَاءِ",
+            "transliteration": "A tatruku 'Abdan qad atâka muqarrizan\nWa min jûdikal ukhrâ ka mithli d-dunâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-015",
+            "position": 15,
+            "source_number": 15,
+            "arabic": "أَيَا شَافِعًا فِي النَّاسِ بِالْحَشْرِ سَيِّدًا\nتَلُــوذُ بِـــهِ الْأَبْصَــارُ رَبَّ لِــوَاءِ",
+            "transliteration": "A yâ Châfi'an fî N-Nâsi bil hachri Sayyidan\nTalûzu bihil absâru Rabba liwâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-016",
+            "position": 16,
+            "source_number": 16,
+            "arabic": "وَقَدْ خَافَ أُولُو الْعَزْمِ وَالْحَالُ إِنَّهُمْ\nلَهُمْ عِصْمَـــةٌ تَأْبَــى لِفِعْــلِ خَطَــاءِ",
+            "transliteration": "Wa qad khâfa Ûlûl 'Azmi wal hâlu innahum\nLahum 'ismatun ta-bâ li fi'li khatâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-017",
+            "position": 17,
+            "source_number": 17,
+            "arabic": "وَقَدْ خَضَعَ الْأَمْلاَكُ وَالْكُـــلُّ قَائِــلٌ\nلَدَى ذَاكَ نَفْسِـــي لَمْ أُبَــلْ لِسِوَائِــي",
+            "transliteration": "Wa qad khada'al Amlâku wal kullu qâ-ilun\nLadâ zâka nafsî lam ubal li siwâ-î",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-018",
+            "position": 18,
+            "source_number": 18,
+            "arabic": "هُنَالِكَ خَرَّ الْمُصْطَفَى سَاجِــدًا لِمَــنْ\nلَهُ الْأَمْرُ إِذْ يُثْنِـــــي بِخَيْـــرِ الثَّنَــاءِ",
+            "transliteration": "Hunâlika kharral Mustafâ sâjidan li man\nLahul amru iz yuthnî bi khayri th-thanâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-019",
+            "position": 19,
+            "source_number": 19,
+            "arabic": "وَقَالَ لَهُ سَلْ تُعْطَ وَاشْفَعْ وَأَنْقِذَنْ\nفَإِنَّـــكَ مَقْبُــــولٌ وَأَهْـــلُ عَطَــاءِ",
+            "transliteration": "Wa qâla lahu sal tu'ta wachfa' wa anqizan\nFa innaka maqbûlun wa ahlu 'atâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-020",
+            "position": 20,
+            "source_number": 20,
+            "arabic": "فَقُمْتَ مَقَامًا قَــــدْ تَقَاصَـــرَ دُونَــهُ\nأَكَابِرُ رُسْــلٍ هُــمْ نُجُـــومُ سَمَــاءِ",
+            "transliteration": "Fa qumta maqâman qad taqâsara dûnahu\nAkâbiru Ruslin hum nujûmu samâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-021",
+            "position": 21,
+            "source_number": 21,
+            "arabic": "أَيَا سَيِّدِي إِنِّي اسْتَجَـــرْتُ بِحُبِّكُـمْ\nفَلاَ ضَرَّنِي حَوْبِي وَكُـــلُّ جَفَــاءِ",
+            "transliteration": "A yâ Sayyidî innî-stajartu bi hubbikum\nFalâ darranî hawbî wa kullu jafâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-022",
+            "position": 22,
+            "source_number": 22,
+            "arabic": "وَلاَ ضَرَّنِي صَرْفُ الزَّمَانِ وَلاَ أَرَى\nشَمَاتَــــةَ أَعْــــدَاءٍ وَسُــــوءَ قَضَــاءِ",
+            "transliteration": "Wa lâ darranî sarfu z-zamâni wa lâ arâ\nChamâtata a'dâ-in wa sû-a qadâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-023",
+            "position": 23,
+            "source_number": 23,
+            "arabic": "وَلاَ سَلَبًا مِمَّــــا عَمِلْــــتُ وَلاَ انْثَنَــتْ\nبِيَ النَّفْـــسُ وَالْأَهْـــوَا وَكَيْـدُ عَــدَاءِ",
+            "transliteration": "Wa lâ salaban mimmâ 'amiltu wa la-nthanat\nBiya n-nafsu wal ahwâ wa kaydu 'adâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-024",
+            "position": 24,
+            "source_number": 24,
+            "arabic": "وَلاَ ضَرَّنِي مَكْـــرٌ وَفَقْــرٌ وَلاَ غِنًـى\nأَمُــوتُ وَأَحْيَــا عَبْــــدَ رَبِّ السَّمَـاءِ",
+            "transliteration": "Wa lâ darranî makrun wa faqrun wa lâ ghinan\nAmûtu wa ahyâ 'Abda Rabbi s-samâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-025",
+            "position": 25,
+            "source_number": 25,
+            "arabic": "عَلَــــى أَنَّنِـــــي رَاضٍ بِكُـــلِّ فِعَالِــهِ\nمُطَــأْطِئَ رَأْسٍ فِي مَقَـــامِ الرِّضَــاءِ",
+            "transliteration": "'Alâ annanî râdin bi kulli fi'âlihi\nMuta-ti-a ra-sin fî maqâmi r-ridâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-026",
+            "position": 26,
+            "source_number": 26,
+            "arabic": "أُسَائِلُهُ لُطْفًـــــا وَفَضْـــلاً وَرَحْمَــةً\nوَعَافِيَـــــةً تَكْفِــــــي جَمِيـــعَ بَــلاَءِ",
+            "transliteration": "Usâ-iluhu lutfan wa fadlan wa rahmatan\nWa 'âfiyatan takfî jamî 'a balâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-027",
+            "position": 27,
+            "source_number": 27,
+            "arabic": "وَجَازِ أَحِبَّائِي وَأَنْصَــــارَ مَنْهَجِــي\nبِنَيْــلِ مُـــرَادٍ مَـــعْ كَمَـــالِ رِضَــاءِ",
+            "transliteration": "Wa jâzi ahibbâ-î wa ansâra man-hajî\nBi nayli murâdin ma' kamâli ridâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-028",
+            "position": 28,
+            "source_number": 28,
+            "arabic": "وَبَارِكْ لَهُمْ فِــي فِعْلِهِــمْ وَنُفُوسِهِــمْ\nوَآلٍ وَأَوْلاَدٍ وَكُــــــــلِّ ثَــــــــرَاءِ",
+            "transliteration": "Wa bârik lahum fî fi'lihim wa nufûsihim\nWa âlin wa awlâdin wa kulli tharâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-029",
+            "position": 29,
+            "source_number": 29,
+            "arabic": "فَلاَ دَهَشٌ يُخْشَــــى وَهُــمْ بِحِمَاكُــمُ\nوَلاَ عَطَــــشٌ إِذْ مِنْـــكَ كُــلُّ سِقَــاءِ",
+            "transliteration": "Falâ dahachun yukhchâ wa hum bi himâkumu\nWa lâ 'atachun iz minka kullu siqâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-030",
+            "position": 30,
+            "source_number": 30,
+            "arabic": "بِجَــــاهِ نَبِـــيِّ الْأَنْبِيَــــاءِ وَحِزْبِـــهِ\nوَأَنْصَــــــــارِهِ وَالْآلِ آلِ عَبَــــــاءِ",
+            "transliteration": "Bijâhi Nabiyyil Anbiyâ-i wa hizbihi\nWa ansârihi wal âli âli 'abâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-031",
+            "position": 31,
+            "source_number": 31,
+            "arabic": "عَلَيْـــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nصَــــلاَةً بِهَـــا يَنْفَـــكُّ كُــلُّ غِطَــاءِ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nSalâtan bihâ yanfakku kullu ghitâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-032",
+            "position": 32,
+            "source_number": 32,
+            "arabic": "عَلَيْـــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nصَــــلاَةً وَتَسْلِيمًــا شِفَــا الْبُرَحَـاءِ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nSalâtan wa taslîman chifâl burahâ-i",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-702-vers-033",
+            "position": 33,
+            "source_number": 33,
+            "arabic": "عَلَيْـــــهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِــهِ\nصَــــلاَةٌ وَتَسْلِيـــمٌ تُزِيـلُ طَخَائِــي",
+            "transliteration": "'Alayhi ma'al âlil kirâmi wa sahbihi\nSalâtun wa taslîmun tuzîlu takhâ-î",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-ba",
+      "position": 3,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 188 — #livre-703 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-703",
+        "position": 188,
+        "source_label": "Ouvrage 188",
+        "title_ar": "بِحُبِّ الْإِمَـــــامِ الْهَاشِمِـــي أَتَقَـــرَّبُ",
+        "subtitle_original": "بِحُبِّ الْإِمَـــــامِ الْهَاشِمِـــي أَتَقَـــرَّبُ • Harf Bâ • Bi hubbil Imâmil Hâchimî ataqarrabu",
+        "incipit_ar": "بِحُبِّ الْإِمَـــــامِ الْهَاشِمِـــي أَتَقَـــرَّبُ",
+        "letter_label_original": "Harf Bâ",
+        "incipit_transliteration": "Bi hubbil Imâmil Hâchimî ataqarrabu",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-703",
+        "verse_count": 21,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-703-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "بِحُبِّ الْإِمَـــــامِ الْهَاشِمِـــي أَتَقَـــرَّبُ\nطَرِبْتُ لَهُ شَوْقًا وَذُو الشَّوْقِ يَطْرَبُ",
+            "transliteration": "Bi hubbil Imâmil Hâchimî ataqarrabu\nTaribtu lahu chawqan wa zû ch-chawqi yatrabu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "أُخَيِّلُــــهُ فِــــي خَاطِــــرِي وَكَأَنَّمَـــا\nأَرَاهُ عِيَانًــــا وَهْــــوَ مِنِّـــيَ يَقْــرُبُ",
+            "transliteration": "Ukhayyiluhu fî khâtirî wa ka annamâ\nArâhu 'iyânan wahwa minniya yaqrubu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "فَإِنْ يَكُ جِسْمَانِــــي بِكُـــوسِ فَإِنَّنِــي\nلِحَضْرَتِهِ الْعُلْيَــــا بِرُوحِــي مُقَــرَّبُ",
+            "transliteration": "Fa in yaku jismânî bi Kûsi fa innanî\nLi Hadratihil 'Ulyâ bi Rûhî muqarrabu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "أَرِقْتُ وَقَـــــدْ نَامَ الْأَخِـــلاَّ وَطَالَمَــا\nبِذِي الشَّوْقِ يَلْهُو الْإِشْتِيَـــاقُ وَيَلْعَـبُ",
+            "transliteration": "Ariqtu wa qad nâmal akhillâ wa tâlamâ\nBi zî ch-chawqi yal-hûl ichtiyâqu wa yal'abu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "لِكَاظِمَـــةٍ وَالسَّلْــعِ شَوْقِـــي فَمَنْ لَنَــا\nبِعَلٍّ مِــــنَ الزَّرْقَــا بِطَيْبَــةَ مَشْــرَبُ",
+            "transliteration": "Li Kâzimatin wa S-Sal'i chawqî fa man lanâ\nBi 'Allin mina Z-Zarqâ bi Taybata machrabu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "مَشَارِبُ خَيْرِ الْخَلْــقِ صَفْــوَةِ هَاشِـمٍ\nوَمَـــنْ حُبُّــــهُ نَـــارٌ بِقَلْبِـــي تَلَهَّــبُ",
+            "transliteration": "Machâribu khayril khalqi safwati Hâchimin\nWa man hubbuhu nârun bi qalbî talahhabu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "رَسُـــولٌ أَتَانَــــا بِالْمَلاَحِـــمِ هَادِيًــا\nجَمِيعَ الْوَرَى وَالْجُودُ فِيهِ مُحَبَّـــبُ",
+            "transliteration": "Rasûlun atânâ bil malâhimi hâdiyan\nJamî 'al warâ wal jûdu fîhi muhabbabu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "بِبَـــدْرٍ أَرَاهُـــمْ عِبْـــرَةً وَأَبَادَهُــــمْ\nوَسَلْهُمْ عَنِ الْأَحْزَابِ حِينَ تَحَزَّبُوا",
+            "transliteration": "Bi Badrin arâhum 'ibratan wa abâdahum\nWa sal-hum 'anil ahzâbi hîna tahazzabû",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "وَقَدْ قَادَ لِلْبَطْحَا الْحَـرَامِ عَرَمْرَمًــا\nوَقَدْ لاَنَ صَخْرٌ حَيْثُمَا الْأُسْدُ تَرْعَبُ",
+            "transliteration": "Wa qad qâda lil Bat-hâl Harâmi 'aramraman\nWa qad lâna Sakhrun haythumâl usdu tar'abu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "وَيَوْمَ حُنَيْنٍ فَــرَّقَ الْجَيْـــشَ وَحْــدَهُ\nأَنَا الضَّيْغَمُ الشَّهْمُ الشُّجَاعُ الْمُدَرَّبُ",
+            "transliteration": "Wa yawma Hunaynin farraqal jaycha wahdahu\nAnâ d-dayghamu ch-chahmu ch-chujâ'ul mudarrabu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "فَأَعْطَى أَبَا سُفْيَـــانَ مِائَـــةَ نَاقَــةٍ\nوَصَفْوَانَ حَتَّى صَارَ مِمَّنْ تَقَرَّبُوا",
+            "transliteration": "Fa a'tâ Abâ Sufyâna mî-ata nâqatin\nWa Safwâna hattâ sâra mimman taqarrabû",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-012",
+            "position": 12,
+            "source_number": 12,
+            "arabic": "وَمَالِـــكُ وَالْعَبَّـــاسُ أَقْرَعُ مِنْهُــمُ\nعُيَيْنَةُ قَدْ نِيلُـــوا عَطَـاءً فَقُرِّبُــوا",
+            "transliteration": "Wa Mâliku wal 'Abbâsu aqra'u minhumu\n'Uyaynatu qad nîlû 'atâ-an fa qurrîbû",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-013",
+            "position": 13,
+            "source_number": 13,
+            "arabic": "فَكُلٌّ لَهُ مَا الْإِبْنِ حَــــرْبٍ وَإِنَّمَــا\nيُغَيِّرُنِي مَنْ حَظُّـــهُ ذَا الْمُحَبَّــبُ",
+            "transliteration": "Fa kullun lahu mâl Ibni Harbin wa innamâ\nYughayyirunî man hazzuhu zâl muhabbabu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-014",
+            "position": 14,
+            "source_number": 14,
+            "arabic": "عَلَيْـــهِ صَــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nصَـــلاَةً وَتَسْلِيمًـــا بِهَا أَتَقَــرَّبُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nSalâtan wa taslîman bihâ ataqarrabu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-015",
+            "position": 15,
+            "source_number": 15,
+            "arabic": "عَلَيْـــهِ صَــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nصَـــلاَةً بِهَا نَفْسُ الْعُبَيْدِ تُهَــذَّبُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nSalâtan bihâ nafsul 'Ubaydi tuhazzabu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-016",
+            "position": 16,
+            "source_number": 16,
+            "arabic": "عَلَيْـــهِ صَــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nوَيَصْفُو فُؤَادِي وَالْغَيَاهِبُ تَذْهَبُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nWa yasfû fu-âdî wal ghayâhibu taz-habu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-017",
+            "position": 17,
+            "source_number": 17,
+            "arabic": "عَلَيْـــهِ صَــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nفَمَا لِيَ إِلاَّ مَذْهَبَ الْحُبِّ مَذْهَـبُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nFamâ liya illâ maz-habal hubbi maz-habu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-018",
+            "position": 18,
+            "source_number": 18,
+            "arabic": "عَلَيْـــهِ صَــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nتُبَشِّرُ خَيْرَ الْخَلْقِ مِنِّي وَتُطْرِبُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nTubach-chiru khayral khalqi minnî wa tutribu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-019",
+            "position": 19,
+            "source_number": 19,
+            "arabic": "عَلَيْـــهِ صَــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nتَسُوقُ لِأَصْحَابِي الْعَطَايَا وَتَجْلِبُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nTasûqu li as-hâbîl 'atâyâ wa tajlibu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-020",
+            "position": 20,
+            "source_number": 20,
+            "arabic": "عَلَيْـــهِ صَــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nإِذَا اجْتَمَعَ الْمُدَّاحُ أَحْظَى وَأَغْلِبُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nIzâ-jtama'al muddâhu ahzâ wa aghlibu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-703-vers-021",
+            "position": 21,
+            "source_number": 21,
+            "arabic": "عَلَيْـــهِ مَــعَ الْآلِ الْكِــرَامِ وَصَحْبِــهِ\nصَلاَةٌ كَأَزْكَى الطِّيبِ بَلْ هِيَ أَطْيَبُ",
+            "transliteration": "'Alayhi ma'al âlil kirâmi wa sahbihi\nSalâtun ka azkâ t-tîbi bal hiya atyabu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-ta",
+      "position": 4,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 189 — #livre-704 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-704",
+        "position": 189,
+        "source_label": "Ouvrage 189",
+        "title_ar": "تَذَكَّـــرْتُ وَالْأَشْـــوَاقُ وَالذِّكَـــرَاتُ",
+        "subtitle_original": "تَذَكَّـــرْتُ وَالْأَشْـــوَاقُ وَالذِّكَـــرَاتُ • Harf Tâ • Tazakkartu wal achwâqu wa z-zikarâtu",
+        "incipit_ar": "تَذَكَّـــرْتُ وَالْأَشْـــوَاقُ وَالذِّكَـــرَاتُ",
+        "letter_label_original": "Harf Tâ",
+        "incipit_transliteration": "Tazakkartu wal achwâqu wa z-zikarâtu",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-704",
+        "verse_count": 18,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-704-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "تَذَكَّـــرْتُ وَالْأَشْـــوَاقُ وَالذِّكَـــرَاتُ\nلِنَحْــــــوِ رَسُـــولِ اللّٰهِ وَالزَّفَــرَاتُ",
+            "transliteration": "Tazakkartu wal achwâqu wa z-zikarâtu\nLi nahwi Rasûlillâhi wa z-zafarâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "وَفِيهِ غَرَامِي ثُمَّ وَجْدِي وَلَوْعَتِــي\nوَأُمْلِــــي إِلَيْــهِ الدَّهْــرَ وَالْعَبَـرَاتُ",
+            "transliteration": "Wa fîhi gharâmî thumma wajdî wa law'atî\nWa umlî ilayhi d-dahra wal 'abarâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "وَلَمْ أَحْجُ أَنْ فِي الْكَوْنِ شَيْءٌ أُحِبُّهُ\nسِـــوَاهُ فَوَقْتِــي فِيــهِ وَالسَّكَــرَاتُ",
+            "transliteration": "Wa lam ahju an fîl kawni chay-un uhibbuhu\nSiwâhu fa waqtî fîhi wa s-sakarâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "وَهَلْ يَتَأَتَّى حُــــبُّ غَيْــرِ مُحَمَّــدٍ\nوَمَا الشِّعْــرُ إِلاَّ فِيـــهِ وَالنَّغَمَــاتُ",
+            "transliteration": "Wa hal yata-attâ hubbu ghayri Muhammadin\nWa mâ ch-chi'ru illâ fîhi wa n-naghamâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "فَمَا عَشِقَ الْمَاضُــونَ غَيْــرَ مُحَمَّـــدٍ\nوَمَا يَعْشَقُ الْمَاضُونَ تِي الْحَضَرَاتُ",
+            "transliteration": "Famâ 'achiqal mâdûna ghayra Muhammadin\nWa mâ ya'chaqul mâdûna tîl Hadarâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "وَمَا وَجَدَ الْمَاضُـــونَ غَيْرَ مُحَمَّــدٍ\nفَأَحْمَدُ مِــــنْ رَحْمَانِنَـــا رَحَمَــاتُ",
+            "transliteration": "Wa mâ wajadal mâdûna ghayra Muhammadin\nFa Ahmadu min rahmâninâ rahamâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "لَهُ الْحَمْدُ وَالشُّكْرُ الْعَظِيمُ وَأَحْمَدٌ\nعَلَيْـهِ أَتَــتْ مِــنْ رَبِّــهِ صَلَــوَاتُ",
+            "transliteration": "Lahul Hamdu wa ch-chukrul 'azîmu wa Ahmadun\n'Alayhi atat min Rabbihi salawâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "أُرِيدُ لِقَا الْمَاحِي وَذَنْبِــيَ حَاجِزِي\nوَإِنْ يَلْحَظِ الْمَاحِي طُوِي الْعَقَبَاتُ",
+            "transliteration": "Urîdu liqâl Mâhî wa zanbiya hâjizî\nWa in yal-hazil Mâhî tuwîl 'aqabâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "مُحَمَّدُ مَاحٍ أَحْمَـــدٌ وَهْـــوَ حَاشِــرٌ\nوَعَاقِبُ مَنْ تَعْلُو بِــــهِ الدَّرَجَــاتُ",
+            "transliteration": "Muhammadu Mâhin Ahmadun wahwa Hâchirun\nWa 'Aqibu man ta'lû bihi d-darajâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "لِعِيسَى وَإِبْرَاهِيـــمَ كُــلٍّ مَزِيَّــةٌ\nفَذَا لَـهُـمَا التَّبْشِيــرُ وَالدَّعَــوَاتُ",
+            "transliteration": "Li 'Îsâ wa Ibrâhîma kullin maziyyatun\nFa zâ lahumâ t-tabchîru wa d-da'awâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "عَلَيْـــهِ صَــلاَةُ اللّٰهِ ثُــمَّ سَلاَمُــهُ\nلَنَا عَظُمَتْ مِــــنْ أَجْلِهِ بَرَكَـاتُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nLanâ 'azumat min ajlihi barakâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-012",
+            "position": 12,
+            "source_number": 12,
+            "arabic": "عَلَيْـــهِ صَــلاَةُ اللّٰهِ ثُــمَّ سَلاَمُــهُ\nفَتَقْرُبُ مِنِّـــي عَامَــهُ عَرَفَــاتُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nFa taqrubu minnî 'âmahu 'arafâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-013",
+            "position": 13,
+            "source_number": 13,
+            "arabic": "وَيَحْلُو شَرَابِي مِنْ أَرِيسٍ وَرُومَةٍ\nوَتَدْنُو لَنَا الْأَنْـــــوَارُ وَالثَّمَــرَاتُ",
+            "transliteration": "Wa yahlû charâbî min Arîsin wa Rûmatin\nWa tadnû lanâl anwâru wa th-thamarâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-014",
+            "position": 14,
+            "source_number": 14,
+            "arabic": "فَآتِــــي بَقِيعًـــا مَوْهِنًــا وَإِقَامَتِــي\nلَدَى حَـــرَمِ الْمَاحِي فَتِـي قُرُبَاتُ",
+            "transliteration": "Fa âtî Baqî 'an maw-hinan wa iqâmatî\nLadâ Haramil Mâhî fa tî qurubâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-015",
+            "position": 15,
+            "source_number": 15,
+            "arabic": "أُنَاجِيـــهِ يَـا خَيْــرَ الْأَنَامِ فَإِنَّنِــي\nأَسِيرُ غَــــرَامٍ مَطْلَبِي لَحَظَــاتُ",
+            "transliteration": "Unâjîhi yâ khayral Anâmi fa innanî\nAsîra gharâmin matlabî lahazâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-016",
+            "position": 16,
+            "source_number": 16,
+            "arabic": "عَلَيْـــكَ صَــلاَةُ اللّٰهِ ثُــمَّ سَلاَمُــهُ\nتُفَـــرَّجُ لِي الْأَحْـزَانُ وَالْكُرُبَاتُ",
+            "transliteration": "'Alayka salâtullâhi thumma salâmuhu\nTufarraju lîl ahzânu wal kurubâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-017",
+            "position": 17,
+            "source_number": 17,
+            "arabic": "عَلَيْـــكَ صَــلاَةُ اللّٰهِ ثُــمَّ سَلاَمُــهُ\nفَتَسْهُلُ لِي الطَّاعَــاتُ وَالنَّفَقَـاتُ",
+            "transliteration": "'Alayka salâtullâhi thumma salâmuhu\nFa tas-hulu lî t-tâ'âtu wa n-nafaqâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-704-vers-018",
+            "position": 18,
+            "source_number": 18,
+            "arabic": "عَلَيْـــهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nبِهَا دَامَ لِي الْأَشْوَاقُ وَالذِّكَـرَاتُ",
+            "transliteration": "'Alayhi ma'al âlil kirâmi wa sahbihi\nBihâ dâma lîl achwâqu wa z-zikarâtu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-ra",
+      "position": 5,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 190 — #livre-705 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-705",
+        "position": 190,
+        "source_label": "Ouvrage 190",
+        "title_ar": "مُقَامِــي بِانْدَكَــارَ بِــــهِ ادِّكَـــارِي",
+        "subtitle_original": "مُقَامِــي بِانْدَكَــارَ بِــــهِ ادِّكَـــارِي • Harf Râ • Muqâmî bi-ndakâra bihid-dikârî",
+        "incipit_ar": "مُقَامِــي بِانْدَكَــارَ بِــــهِ ادِّكَـــارِي",
+        "letter_label_original": "Harf Râ",
+        "incipit_transliteration": "Muqâmî bi-ndakâra bihid-dikârî",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-705",
+        "verse_count": 20,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-705-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "مُقَامِــي بِانْدَكَــارَ بِــــهِ ادِّكَـــارِي\nيَزِيــــدُ كَــذَا اشْتِيَاقِــي وَاعْتِبَارِي",
+            "transliteration": "Muqâmî bi-ndakâra bihid-dikârî\nYazîdu kazâ-chtiyâqî wa'tibârî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "قَلَوْتُ سِــوَى الْأَمِيــنِ وَهُوَ حِبِّــي\nمَحَبَّتُـــــهُ شِعَــارِي وَادِّثَــــــارِي",
+            "transliteration": "Qalawtu siwâl Amîni wahuwa hibbî\nMahabbatuhu chi'ârî wad-dithârî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "أَلاَ لَيْتِــــــي أُجَـــاوِرُهُ زَمَانِـــــي\nفَلاَ سُعْــــدَى أَرُومُ وَلاَ نَــــوَارِي",
+            "transliteration": "A lâ laytî ujâwiruhu zamânî\nFalâ Su'dâ arûmu wa lâ nawârî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "مَحَا حُـــبُّ الْأَمِيـــنِ مَتَى تَقَــوَّى\nوِدَادًا مَّــــا عَلَــى بُعْـــدِ الْمَــزَارِ",
+            "transliteration": "Mahâ hubbul Amîni matâ taqawwâ\nWidâdan mâ 'alâ bu'dil mazâri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "يَطِيرُ إِلَيْــهِ رُوحِــــي كُلَّ وَقْــتٍ\nوَآثَامِي كَبَـــتْ بِي عَـنْ سِفَارِي",
+            "transliteration": "Yatîru ilayhi Rûhî kulla waqtin\nWa âthâmî kabat bî 'an sifârî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "بِهِ رَبِّــي أُسَائِــــلُ نَيْـــلَ عَفْــوٍ\nوَسَتْرًا مَانِعًـــا مِــنْ كُلِّ عَــارِ",
+            "transliteration": "Bihi Rabbî usâ-ilu nayla 'afwin\nWa satran mâni'an min kulli 'âri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "دَرَأْتُ بِــــــهِ عَنِــي كَيْــدَ الْأَعَادِي\nفَيَرْفَعُنِــــي وَيَخْفَضُهُـــــــمْ لِنَــــارِ",
+            "transliteration": "Dara-tu bihi 'anî kaydal a'âdî\nFa yarfa'unî wa yakhfaduhum li nâri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "إِلَهِــي فَاكْفِنِـــي وَلْتَكْـــفِ عَنِّــــي\nمَكَائِدَهُــــــمْ وَحَلُّـــــوا لِلْبَــــــوَارِ",
+            "transliteration": "Ilâhî fakfinî wal takfi 'annî\nMakâ-idahum wa hallû lil bawâri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "رَأَيْنَاهُـــــــمْ بِـــــذُلٍّ وَانْخِفَــاضٍ\nوَنَحْـــنُ عُـــلاً إِلَــى دَارِ الْقَـرَارِ",
+            "transliteration": "Ra-aynâhum bi zullin wankhifâdin\nWa nahnu 'ulan ilâ dâril qarâri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "أَلَيْـــــــسَ اللّٰهُ مَوْلاَنَـــا بِكَـــــــافٍ\nلَـــــهُ عَبْـــدًا فَهُــو رَبٌّ وَبَــــارِي",
+            "transliteration": "A laysallâhu Mawlânâ bi kâfin\nLahu 'Abdan fa hû Rabbun wa Bârî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "لَـــــهُ شَــــأْنٌ وَيُبْدِيـــــهِ دَوَامًـــــا\nسَوَاءٌ فِي الْبِحَـارِ وَفِي الْبَــرَارِي",
+            "transliteration": "Lahu cha-nun wa yubdîhi dawâman\nSawâ-un fîl bihâri wa fîl barârî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-012",
+            "position": 12,
+            "source_number": 12,
+            "arabic": "حَنَنْــتُ إِلَيْــــهِ أَذْكُـــرُهُ بِشِعْــرِي\nوَأَحْمَـــدُهُ بِسِــرِّي أَوْ جِهَــــارِي",
+            "transliteration": "Hanantu ilayhi azkuruhu bi chi'rî\nWa Ahmaduhu bi sirrî aw jihârî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-013",
+            "position": 13,
+            "source_number": 13,
+            "arabic": "أُنَاجِيهِ عَلَــــى الْأَوْقَــاتِ أَدْعُــو\nكَرِيمًا وَاهِبًــــا مَوْلَـــى الْيَسَــارِ",
+            "transliteration": "Unâjîhi 'alâl awqâti ad'û\nKarîman Wâhiban Mawlâl yasâri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-014",
+            "position": 14,
+            "source_number": 14,
+            "arabic": "جَرَى قَلَمُ الْمُصَــوِّرِ لِي بِحُبِّــي\nإِمَامَ الْمُرْسَلِيــــنَ أَخَــا الْفَخَـارِ",
+            "transliteration": "Jarâ qalamul musawwiri lî bi hubbî\nImâmal Mursalîna akhâl fakhâri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-015",
+            "position": 15,
+            "source_number": 15,
+            "arabic": "جَمِيلُ الْوَجْهِ مِعْطَاءُ الْعَطَايَـــا\nفَيُعْطِــــي لِلْكِبَــارِ وَلِلصِّغَــارِ",
+            "transliteration": "Jamîlul waj-hi mi'tâ-ul 'atâyâ\nFa yu'tî lil kibâri wa li s-sighâri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-016",
+            "position": 16,
+            "source_number": 16,
+            "arabic": "عُمُومًا فَهْوَ غَيْثٌ وَهْوَ غَـوْثٌ\nعَطَاءً يَزْدَرِي فَيْضَ الْبِحَــارِ",
+            "transliteration": "'Umûman fahwa ghaythun wahwa ghawtun\n'Atâ-an yazdarî faydal bihâri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-017",
+            "position": 17,
+            "source_number": 17,
+            "arabic": "مَرَامِي الْيَوْمَ أَنْ أَبْقَى عُبَيْــدًا\nلِرَبِّ الْخَلْقِ يُسْبِلُ لِي سِتَارِي",
+            "transliteration": "Marâmîl yawma an abqâ 'Ubaydan\nLi Rabbil khalqi yusbilu lî sitârî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-018",
+            "position": 18,
+            "source_number": 18,
+            "arabic": "رِمَاحِي ثُمَّ أَسْفَـــارِي بِرَبِّــي\nوَرَبِّي لِي يُرَاعِي لِي جِوَارِي",
+            "transliteration": "Rimâhî thumma asfârî bi Rabbî\nWa Rabbî lî yurâ 'î lî jiwârî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-019",
+            "position": 19,
+            "source_number": 19,
+            "arabic": "كَمَا يَرْعَى رِجَـــالَ اللّٰهِ طُـرًّا\nوَيَحْفَظُهُمْ وَلَــوْ وَسْــطَ الْقِفَـارِ",
+            "transliteration": "Kamâ yar'â Rijâlallâhi turran\nWa yahfazuhum wa law wastal qifâri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-705-vers-020",
+            "position": 20,
+            "source_number": 20,
+            "arabic": "نُسَلِّمُ إِذْ نُصَلِّــــي كُــلَّ وَقْــتٍ\nعَلَى خَيْرِ الْأَنَامِ عَلَى النِّجَــارِ",
+            "transliteration": "Nusallimu iz nusallî kulla waqtin\n'Alâ khayril Anâmi 'alâ n-nijâri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-ra",
+      "position": 6,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 191 — #livre-706 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-706",
+        "position": 191,
+        "source_label": "Ouvrage 191",
+        "title_ar": "دَعَوْتُ رَسُـــولَ رَبِّ الْخَلْـــقِ طُرَّا",
+        "subtitle_original": "دَعَوْتُ رَسُـــولَ رَبِّ الْخَلْـــقِ طُرَّا • Harf Râ aydan • Da'awtu Rasûla Rabbil khalqi turrâ",
+        "incipit_ar": "دَعَوْتُ رَسُـــولَ رَبِّ الْخَلْـــقِ طُرَّا",
+        "letter_label_original": "Harf Râ aydan",
+        "incipit_transliteration": "Da'awtu Rasûla Rabbil khalqi turrâ",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-706",
+        "verse_count": 21,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-706-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "دَعَوْتُ رَسُـــولَ رَبِّ الْخَلْـــقِ طُرَّا\nلِيَشْفَــــعَ فِــــي وَيَدْفَـــعَ مَا أَضَــرَّا",
+            "transliteration": "Da'awtu Rasûla Rabbil khalqi turrâ\nLi yachfa'a fî wa yadfa'â mâ adarrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "مُحَمَّـــــــدُ خَيْـــرُ خَلْــقِ اللّٰهِ طُــرًّا\nمُمِـــــدُّ جَمِيعِهِــــمْ سِــرًّا وَجَهْــرَا",
+            "transliteration": "Muhammadu khayru khalqillâhi turran\nMumiddu jamî' ihim sirran wa jahrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "بِأَحْمَدَ قَــــــدْ تَوَسَّـــلَ كُـــلُّ عَبْــدٍ\nأَنَــــالَ مَرَامَـــــــهُ وَأَزَالَ ضُــرَّا",
+            "transliteration": "Bi Ahmada qad tawassala kullu 'Abdin\nAnâla marâmahu wa azâla durrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "فَــــآدَمُ قَــدْ تَوَسَّــــلَ بِالْمُقَفَّـــــى\nوَنُـــــــــوحٌ بَعْــدَهُ وَهَلُـــمَّ جَــرَّا",
+            "transliteration": "Fa Âdamu qad tawassala bil Muqaffâ\nWa Nûhun ba'dahu wa halumma jarrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "لِهَـــــذَا يَــا إِلَهِـــــي يَا إِلَهِــــــي\nأَرُومُ بِهِ الْمَطَالِبَ وَهْـيَ تَتْــرَى",
+            "transliteration": "Li hâzâ yâ Ilâhî yâ Ilâhî\nArûmu bihil matâliba wahya tatrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "وَقَدْ عَلِــــمَ الْخَلاَئِـــقُ أَنَّ طَـــهَ\nالْوَسِيلَةُ لِي إِمَـامُ الْخَلْــقِ طُـرَّا",
+            "transliteration": "Wa qad 'alimal khalâ-iqu anna Ṭā-Hāl\nWasîlatu lî Imâmul khalqi turrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "وَثِقْــــتُ بِــــهِ وَيَهْـــوَاهُ فُـؤَادِي\nوَعَوَّدَنِي الْجَمِيـــلَ أَنَالُ فَخْــرَا",
+            "transliteration": "Wathiqtu bihi wa yahwâhu fu-âdî\nWa 'awwadanîl jamîla anâlu fakhrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "وَأَعْطَانِــي الْجَزِيــلَ بِكُــلِّ آنٍ\nوَجَاوَرَنِي بِذَلِـــكَ نِلْــتُ سِــرَّا",
+            "transliteration": "Wa a'tânîl jazîla bi kulli ânin\nWa jâwaranî bi zâlika niltu sirrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "وَرَافَقَنِــــــــي بِبَحْــــرٍ أَوْ بِبَــرٍّ\nوَأَعْلاَنِـي عَلَــى الْأَقْـــوَامِ بِـرَّا",
+            "transliteration": "Wa râfaqanî bi bahrin aw bi barrin\nWa a'lânî 'alâl Aqwâmi birrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "مُحَمَّدُ وَهْوَ رُوحُ الْحَمْـــدِ سِــرُّ\nالْوُجُودِ وَدَافِعُ الْأَصْنَامِ كَسْــرَا",
+            "transliteration": "Muhammadu wahwa Rûhul Hamdi Sirrul\nWujûdi wa dâfi'ul asnâmi kasrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "مُحَمَّدُ مِدْفَعِي دَهْرِي وَدِرْعِي\nوَفِي السَّـــرَّاءِ عُدَّتُنَا وَضَـرَّا",
+            "transliteration": "Muhammadu midfa 'î dahrî wa dir'î\nWa fî s-sarrâ-i 'uddatunâ wa darrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-012",
+            "position": 12,
+            "source_number": 12,
+            "arabic": "مُحَمَّدُ سَيِّدِي كَنْــــزِي وَغَوْثِــي\nحَبَانِي بِالْمُـــــرَادِ وَزَادَ مَيْــرَا",
+            "transliteration": "Muhammadu Sayyidî Kanzî wa Ghawthî\nHabânî bil murâdi wa zâda mayrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-013",
+            "position": 13,
+            "source_number": 13,
+            "arabic": "شِفَائِي عِنْدَ أَمْرَاضِي وَغَيْثِـــي\nوَمُسْتَنَدِي لِدَهْرِي حِينَ غَــــرَّا",
+            "transliteration": "Chifâ-î 'inda amrâdî wa ghaythî\nWa mustanadî li dahrî hîna gharrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-014",
+            "position": 14,
+            "source_number": 14,
+            "arabic": "مُحَمَّدُ مَرْكَزِي وَمَدَارُ أَمْـــرِي\nعَلَى الْمَحْمُودِ دُنْيَائِي وَأُخْرَى",
+            "transliteration": "Muhammadu markazî wa madâru amrî\n'Alâl Mahmûdi dunyâ-î wa ukhrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-015",
+            "position": 15,
+            "source_number": 15,
+            "arabic": "مُحَمَّدُ قُدْوَتِـــي وَأَرَاهُ حَسْبِــي\nفَلاَ زَيْدًا وَلاَ عَمْــــرًا وَبَكْــرَا",
+            "transliteration": "Muhammadu qudwatî wa arâhu hasbî\nFa lâ Zaydan wa lâ 'Amran wa Bakrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-016",
+            "position": 16,
+            "source_number": 16,
+            "arabic": "نَدِيمِي سُنَّــــةُ الْمُخْتَــارِ لاَ لاَ\nعَلَى غَيْرِ الْحَدِيثِ أَرُومُ خَيْرَا",
+            "transliteration": "Nadîmî Sunnatul Mukhtâri lâ lâ\n'Alâ ghayril hadîthi arûmu khayrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-017",
+            "position": 17,
+            "source_number": 17,
+            "arabic": "سَأَرْفَعُهَـا وَأَقْبِضُهَــــا جِهَــارًا\nعَلَى ذَا فَلْيَلُمْنِــي النَّاسُ طُــرَّا",
+            "transliteration": "Sa arfa'uhâ wa aqbiduhâ jihâran\n'Alâ zâ fal yalumnî N-Nâsu turrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-018",
+            "position": 18,
+            "source_number": 18,
+            "arabic": "إِذَا رَضِـــيَ الْأَمِينُ فَــلاَ أُبَالِي\nأَذَمَّ سِـــوَاهُ أَمْ أَطْــرَا وَأَطْــرَا",
+            "transliteration": "Izâ radiyal Amînu falâ ubâlî\nAzamma siwâhu am atrâ wa atrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-019",
+            "position": 19,
+            "source_number": 19,
+            "arabic": "إِذَا كَانَ النَّصِيبُ سِوَى الْمُقَفَّـى\nفَإِنِّي لاَ أَرَى لِيَ الْحَظَّ دَهْــرَا",
+            "transliteration": "Izâ kâna n-nasîbu siwâl Muqaffâ\nFa innî lâ arâ lîyal hazza dahrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-020",
+            "position": 20,
+            "source_number": 20,
+            "arabic": "صَــــــلاَةُ اللّٰهِ يَتْبَعُهَـــا سَــلاَمٌ\nعَلَى عَبْدٍ بِــــهِ مَوْلاَهُ أَسْــرَى",
+            "transliteration": "Salâtullâhi yatba'uhâ salâmun\n'Alâ 'Abdin bihi Mawlâhu asrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-706-vers-021",
+            "position": 21,
+            "source_number": 21,
+            "arabic": "وَآلٍ ثُــــمَّ أَصْحَــابٍ كِــــــرَامٍ\nنُجُومِ الْمُهْتَدِينَ وَلَــــوْهُ نَصْـرَا",
+            "transliteration": "Wa âlin thumma as-hâbin kirâmin\nNujûmil muhtadîna walaw-hu nasrâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-ra",
+      "position": 7,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 192 — #livre-707 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-707",
+        "position": 192,
+        "source_label": "Ouvrage 192",
+        "title_ar": "صَفَا لِيَ وَقْتِــي فِي الْهَــوَاءِ أَطِيـرُ",
+        "subtitle_original": "صَفَا لِيَ وَقْتِــي فِي الْهَــوَاءِ أَطِيـرُ • Harf Râ aydan • Safâ liya waqtî fîl hawâ-i atîru",
+        "incipit_ar": "صَفَا لِيَ وَقْتِــي فِي الْهَــوَاءِ أَطِيـرُ",
+        "letter_label_original": "Harf Râ aydan",
+        "incipit_transliteration": "Safâ liya waqtî fîl hawâ-i atîru",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-707",
+        "verse_count": 28,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-707-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "صَفَا لِيَ وَقْتِــي فِي الْهَــوَاءِ أَطِيـرُ\nمَعَ الْمُصْطَفَى الْمُخْتَارِ وَهْوَ بَشِيرُ",
+            "transliteration": "Safâ liya waqtî fîl hawâ-i atîru\nMa'al Mustafâl Mukhtâri wahwa Bachîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "أَطِيــرُ بِــــهِ مِنْـــهُ إِلَيْــهِ وَإِنَّــهُ\nإِلَى كُلِّ أَسْـــرَارِ الْإِلَــهِ يُشِيــرُ",
+            "transliteration": "Atîru bihi minhu ilayhi wa innahu\nIlâ kulli asrâril Ilâhi yuchîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "تَرَى الْمُزْنَ وَالْأَجْبَالَ كَالْأَرْضِ تَارَةً\nوَطَــــوْرًا تَـــرَى أَنَّ السَّمَــاءَ تَمُــورُ",
+            "transliteration": "Tarâl muzna wal ajbâla kal ardi târatan\nWa tawran tarâ anna s-samâ-a tamûru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "فَصُبْحًا بِيُــوفٍ ضَحْـــوَةً بِكُنَاكِــرٍ\nصَنِيــعَ قَدِيـــرٍ بِالشُّئُــونِ يُدِيــرُ",
+            "transliteration": "Fa sub-han bi Yûfin dahwatan bi Kunâkirin\nSanî 'a qadîrin bi ch-chu-ûni yudîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "تَرَانَا كَبَـــرْقٍ خَاطِفِيــنَ وَإِنَّنَا\nجُلُوسٌ رُقُـــودٌ وَالْإِلَــهُ قَدِيــرُ",
+            "transliteration": "Tarânâ ka barqin khâtifîna wa innanâ\nJulûsun ruqûdun wal Ilâhu qadîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "تَرَانَـــــا كَـــذَا بَيْـــنَ النَّصَــارَى وَإِنَّنَــا\nلَدَى الْمُصْطَفَى الْمَاحِي الضَّلاَلِ حُضُورُ",
+            "transliteration": "Tarânâ kazâ bayna N-Nasârâ wa innanâ\nLadâl Mustafâl Mâhî d-dalâli hudûru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "أُخَاطِبُــهُ بِالْمَــــدْحِ وَهْــوَ بِطَيْبَــةٍ\nوَإِنِّي عَلَـــــى شِبْـهِ الْبُـرَاقِ أَدُورُ",
+            "transliteration": "Ukhâtibuhu bil mad-hi wahwa bi Taybatin\nWa innî 'alâ chib-hil Burâqi adûru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "أُنَاجِي الَّذِي قَدْ ذَلَّ عَرْشٌ لِقَدْرِهِ\nوَفِي كَفِّــــهِ إِذْ رَامَ سَــالَ نَمِيــرُ",
+            "transliteration": "Unâjîl lazî qad zalla 'Archun li qadrihi\nWa fî kaffihi iz râma sâla namîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "وَشُقَّ لَهُ الْبَدْرُ الْمُنِيرُ تَقَهْقَـــرَتْ\nلَهُ الشَّمْسُ مَهْمَا رَامَ ، لاَنَ بَعِيرُ",
+            "transliteration": "Wa chuqqa lahul badrul munîru taqahqarat\nLahu ch-chamsu mahmâ râma , lâna ba 'îru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "وَأَحْيَا أُنَاسًا بَعْدَ مَوْتٍ وَقَدْ شَفَـى\nكَذَا السُّقْمَ وَالْأَمْرَاضَ وَهْوَ خَبِيرُ",
+            "transliteration": "Wa ahyâ Unâsan ba'da mawtin wa qad chafâ\nKazâ s-suqma wal amrâda wahwa khabîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "تُنَازِعُنِي الْأَشْوَاقُ نَحْوَ مُحَمَّــــدٍ\nبِكِنْدِيَّــةٍ إِذْ جِئْتُ حِيـــــنَ أَسِيــرُ",
+            "transliteration": "Tunâzi'unîl achwâqu nahwa Muhammadin\nBi Kindiyyatin iz ji-tu hîna asîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-012",
+            "position": 12,
+            "source_number": 12,
+            "arabic": "أَسِيحُ إِلَى كُلِّ النَّوَاحِي لَعَلَّنِـــي\nأَرَى أَمَلِي فِي اللّٰهِ وَهْـوَ كَبِيــرُ",
+            "transliteration": "Asîhu ilâ kulli n-nawâhî la 'allanî\nArâ amalî fîllâhi wahwa kabîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-013",
+            "position": 13,
+            "source_number": 13,
+            "arabic": "أَيَا رَبَّ جِبْرِيلَ الْأَمِينِ لِتَسْمَعَنْ\nدُعَاءَ غَرِيبٍ ذَلَّ وَهْـــوَ حَقِيــرُ",
+            "transliteration": "A yâ Rabba Jibrîlal Amîni li tasma'an\nDu'â-a gharîbin zalla wahwa haqîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-014",
+            "position": 14,
+            "source_number": 14,
+            "arabic": "وَهِمَّتُهُ رَفْـــعُ الْحَنِيفَـــةِ مُعْلِيًــا\nلِرَايَتِهَا وَالْعَوْنُ مِنْــــكَ يَسِيــرُ",
+            "transliteration": "Wa himmatuhu raf 'ul Hanîfati mu'liyan\nLi râyatihâ wal 'awnu minka yasîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-015",
+            "position": 15,
+            "source_number": 15,
+            "arabic": "أُنَاجِيكَ فِي الْبَيْدَاءِ بِالْإِسْمِ سَائِلاً\nلِرَبِّيَ نَصْــــرًا فَالْإِلَــهُ نَصِيــرُ",
+            "transliteration": "Unâjîka fîl baydâ-i bil Ismi sâ-ilan\nLi Rabbiya nasran fal Ilâhu nasîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-016",
+            "position": 16,
+            "source_number": 16,
+            "arabic": "وَأَنْشُدُ مَا قَالَ الْمُحِـــــبُّ لَعَلَّنِــي\nأَنَالُ رَجَائِي وَهْوَ قَبْـــلُ عَسِيــرُ",
+            "transliteration": "Wa anchudu mâ qâlal muhibbu la 'allanî\nAnâlu rajâ-î wahwa qablu 'asîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-017",
+            "position": 17,
+            "source_number": 17,
+            "arabic": "\"نَبِيَّ الْهُـدَى ضَاقَتْ بِيَ الْحَالُ فِي الْوَرَى\nوَأَنْـــــــتَ بِمَـــا أَمَّلْــــتُ فِيــكَ جَدِيــرُ",
+            "transliteration": "\" Nabiyyal Hudâ dâqat biyal hâlu fîl warâ\nWa anta bimâ ammaltu fîka jadîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-018",
+            "position": 18,
+            "source_number": 18,
+            "arabic": "فَسَلْ خَالِقِي تَفْرِيجَ كَرْبِي فَإِنَّـــهُ\nبِتَفْرِيجِــــهِ دُونَ الْأَنَــامِ قَدِيــرُ\"",
+            "transliteration": "Fa sal khâliqî tafrîja karbî fa innahu\nBi tafrîjihi dûnal Anâmi qadîru \"",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-019",
+            "position": 19,
+            "source_number": 19,
+            "arabic": "عَلَيْــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nأَقُودُ قُـــــــرُونِي وَالْفُـــؤَادُ بَصِيــرُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nAqûdu qurûnî wal fu-âdu basîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-020",
+            "position": 20,
+            "source_number": 20,
+            "arabic": "عَلَيْــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nيَكُونُ أَمَامِي فِـــي الشُّئُــونِ مُنِيــرُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nYakûnu amâmî fî ch-chu-ûni munîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-021",
+            "position": 21,
+            "source_number": 21,
+            "arabic": "عَلَيْــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nصُدُورِي لِأَسْرَارِ الْأَمِيــــنِ قُبُــورُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nSudûrî li asrâril Amîni qubûru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-022",
+            "position": 22,
+            "source_number": 22,
+            "arabic": "عَلَيْــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nوُرُودِيَ بِالْـهَـادِي وَمِنْــهُ صُــدُورُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nWurûdiya bil Hâdî wa minhu sudûru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-023",
+            "position": 23,
+            "source_number": 23,
+            "arabic": "عَلَيْــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nأَؤُوبُ بِشُكْــرِ اللّٰهِ وَهْــــوَ شَكُـــورُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nA-ûbu bi chukrillâhi wahwa chakûru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-024",
+            "position": 24,
+            "source_number": 24,
+            "arabic": "عَلَيْــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nمَوَاهِــــــبُ رَبِّـــي لِلْحَقِيـــرِ كَثِيــرُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nMawâhibu Rabbî lil haqîri kathîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-025",
+            "position": 25,
+            "source_number": 25,
+            "arabic": "عَلَيْــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nأَنَالُ مَنَـــــالاً لَيْــــسَ فِيـــهِ نَظِيــرُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nAnâlu manâlan laysa fîhi nazîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-026",
+            "position": 26,
+            "source_number": 26,
+            "arabic": "عَلَيْــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nفَقَلْبِي لَـــدَى هَــــادِي الْعِبَادِ أَسِيــرُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nFa qalbî ladâ Hâdîl 'Ibâdi asîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-027",
+            "position": 27,
+            "source_number": 27,
+            "arabic": "عَلَيْــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nفَفِعْلِي عَلَى دَعْــــوَى الْوِدَادِ نَذِيــرُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nFa fi'lî 'alâ da'wâl widâdi nazîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-707-vers-028",
+            "position": 28,
+            "source_number": 28,
+            "arabic": "عَلَيْــــهِ صَـــــلاَةُ اللّٰهِ ثُـــمَّ سَلاَمُــهُ\nفَتَقْلِيــــبُ أَحْوَالِي عَلَيْـــــهِ يَسِيـــرُ",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nFa taqlîbu ahwâlî 'alayhi yasîru",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-ra",
+      "position": 8,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 193 — #livre-708 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-708",
+        "position": 193,
+        "source_label": "Ouvrage 193",
+        "title_ar": "بِالْمُصْطَفَى الْمُجْتَبَى الْمُخْتَارِ مِنْ مُضَرِ",
+        "subtitle_original": "بِالْمُصْطَفَى الْمُجْتَبَى الْمُخْتَارِ مِنْ مُضَرِ • Harf Râ aydan • Bil Mustafâl Mujtabâl Mukhtâri min Mudari",
+        "incipit_ar": "بِالْمُصْطَفَى الْمُجْتَبَى الْمُخْتَارِ مِنْ مُضَرِ",
+        "letter_label_original": "Harf Râ aydan",
+        "incipit_transliteration": "Bil Mustafâl Mujtabâl Mukhtâri min Mudari",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-708",
+        "verse_count": 23,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-708-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "بِالْمُصْطَفَى الْمُجْتَبَى الْمُخْتَارِ مِنْ مُضَرِ\nتَعَلُّقِي وَهْــــوَ لِي فِي الْبَــدْوِ وَالْحَضَـرِ",
+            "transliteration": "Bil Mustafâl Mujtabâl Mukhtâri min Mudari\nTa'alluqî wahwa lî fîl badwi wal hadari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "قَدْ دَارَ بِي الشَّوْقُ فِي كُلِّ الْبِلاَدِ وَطَـ\nــهَ مَطْلَبِي وَإِلَيْـــهِ مُنْتَهَــى سَفَــرِي",
+            "transliteration": "Qad dâra bî ch-chawqu fî kullil bilâdi wa Tâ-\n-ha matlabî wa ilayhi muntahâ safarî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "نَادَيْتُهُ يَا رَسُـــــولَ اللّٰهِ ضَيْفُـــكَ يَــرْ\nجُو الْفَيْضَ وَالْعَوْنَ وَالْأَهْلُونَ فِي كَدَرِ",
+            "transliteration": "Nâdaytuhu yâ Rasûlallâhi dayfuka yar-\n-jûl fayda wal 'awna wal ahlûna fî kadari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "إِنِّي فَقِيـــرٌ وَقِيـــــرٌ ضَـــارِعٌ وَجِــلٌ\nمَا لِي سِوَى الْمُصْطَفَى الْمُخْتَارِ مِنْ وَزَرِ",
+            "transliteration": "Innî faqîrun waqîrun dâri'un wajilun\nMâ lî siwâl Mustafâl Mukhtâri min wazari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "فَارْزُقْ لِيَ الْعَوْدَ مَنْصُورًا لَدَيكَ وَتَقْ\nـضِي كُلَّ مَا كَانَ لِي فِي اللّٰهِ مِنْ وَطَرِ",
+            "transliteration": "Farzuq liyal 'awda mansûran ladayka wa taq-\n-dî kulla mâ kâna lî fîllâhi min watari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "أَنْتَ الَّذِي مَا أَتَاكَ الدَّهْرَ مُنْتَصِــرٌ\nإِلاَّ وَفَازَ بِنَصْرٍ غَيْــــرِ مُنْحَصِــرِ",
+            "transliteration": "Antal lazî mâ atâka d-dahra muntasirun\nIllâ wa fâza bi nasrin ghayri mun-hasiri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "وَذَاكَ سَارَ بِهِ الرُّكْبَانُ عَنْـكَ فَـــلاَ\nأُرَى أَخِيبُ وَخَيْرُ الْخَلْقِ لِي وَزَرِي",
+            "transliteration": "Wa zâka sâra bihi r-rukbânu 'anka falâ\nUrâ akhîbu wa khayrul khalqi lî wazarî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "إِنْ أُبْتُ لَمْ أُنْصَرَنْ مِنْ عِنْدِ طَــهَ فَمَا\nأَقُــــولُ يَا سَيِّــــدَ الْأَكْــــوَانِ لِلزُّمَــرِ",
+            "transliteration": "In ubtu lam unsaran min 'indi Ṭā-Hā fa mâ\nAqûlu yâ Sayyidal akwâni li z-zumari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "إِمَّا تَجُودُ بِنَصْــرٍ خَـــارِقٍ وَكَفَــى\nأَوْ يَرْجِعُ الْجَارُ مِنْكَ غَيْرَ مُنْتَصِرِ",
+            "transliteration": "Immâ tajûdu bi nasrin khâriqin wa kafâ\nAw yarji'ul jâru minka ghayra muntasiri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "يَا فَاتِحًا خَاتِمًا لِلرُّسْــــلِ نَاصِرَ دِيــ\nــنِ الْحَقِّ تَرْفَعُ مَا بِالْعَبْدِ مِنْ ضَرَرِ",
+            "transliteration": "Yâ Fâtihan Khâtiman li R-Rusli nâsiru Dî-\n-nil Haqqi tarfa'u mâ bil 'Abdi min darari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "حَاشَاكَ تُرْجِعُ جَارًا شَاعِرًا وَخَدِيـ\nــمًا قَدْ أَتَاكَ لِأَمْـــــرٍ نَالَــهُ خَطِــرِ",
+            "transliteration": "Hâchâka turji'u jâran châ'iran wa khadî-\n-man qad atâka li amrin nâlahu khatiri",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-012",
+            "position": 12,
+            "source_number": 12,
+            "arabic": "يَضِيقُ صَدْرِيَ طَوْرًا يَا أَمِينُ وَتَا\nرَاتٍ أَعِيشُ بِمَا أَرْجُو مِنَ الْوَزَرِ",
+            "transliteration": "Yadîqu sadriya tawran yâ Amînu wa tâ-\n-râtin a 'îchu bimâ arjû minal wazari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-013",
+            "position": 13,
+            "source_number": 13,
+            "arabic": "تُحَوِّلُ الْحَالَ حَالاً يَا كَرِيـــمُ وَيَا\nبَابَ الْإِلَــهِ وَمَنْ عَادَاكَ فِي سَقَرِ",
+            "transliteration": "Tuhawwilul hâla hâlan yâ Karîmu wa yâ\nBâbal Ilâhi wa man 'âdâka fî saqari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-014",
+            "position": 14,
+            "source_number": 14,
+            "arabic": "عَلَيْـكَ صَلَّــى إِلَــهُ النَّاسِ قَاطِبَـةً\nيَا سَيِّدَ النَّاسِ جُدْ لِي مِنْكَ بِالْوَطَرِ",
+            "transliteration": "'Alayka sallâ Ilâhu N-Nâsi qâtibatan\nYâ Sayyida N-Nâsi jud lî minka bil watari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-015",
+            "position": 15,
+            "source_number": 15,
+            "arabic": "مُحَمَّـدًا خَيْرَ خَلْــقِ اللّٰهِ أَجْمَعِهِــمْ\nعَبْدَ الْإِلَــهِ الَّذِي قَدْ جَا عَلَى قَدَرِ",
+            "transliteration": "Muhammadan khayra khalqillâhi ajma'ihim\n'Abdal Ilâhil lazî qad jâ 'alâ qadari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-016",
+            "position": 16,
+            "source_number": 16,
+            "arabic": "هَادِي الْبَرَايَا إِلَى النَّهْجِ الْقَوِيمِ أَغِثْ\nيَا مَنْ تُرَى ءَايُهُ فِي الشَّمْسِ وَالْقَمَرِ",
+            "transliteration": "Hâdîl Barâyâ ilâ n-nahjil qawîmi aghith\nYâ man turâ âyuhu fi ch-chamsi wal qamari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-017",
+            "position": 17,
+            "source_number": 17,
+            "arabic": "وَفِي الْعَنَاصِرِ قَدْ بَانَــتْ عَجَائِبُــهُ\nوَفِي الْبَهَائِمِ وَالْأَشْجَــارِ وَالْحَجَــرِ",
+            "transliteration": "Wa fîl 'anâsiri qad bânat 'ajâ-ibuhu\nWa fîl bahâ-imi wal achjâri wal hajari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-018",
+            "position": 18,
+            "source_number": 18,
+            "arabic": "وَفِي السَّمَــاوَاتِ وَالْآفَاقِ أَجْمَعِهَــا\nوَأَنْفُسِ النَّاسِ مِنْ آيٍ وَمِـــنْ عِبَـرِ",
+            "transliteration": "Wa fî s-samâwâti wal âfâqi ajma'ihâ\nWa anfusi N-Nâsi min âyin wa min 'ibari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-019",
+            "position": 19,
+            "source_number": 19,
+            "arabic": "وَلْتَذْكُـــــرَنَّ أَبَابَكْـــــرٍ وَتَالِيَــــــهُ\nوَتِلْــــوَهُ جَامِـــعَ الْآيَاتِ وَالسُّــوَرِ",
+            "transliteration": "Wal tazkuranna Abâ Bakrin wa tâliyahu\nWa tilwahu jâmi'al âyâti wa s-suwari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-020",
+            "position": 20,
+            "source_number": 20,
+            "arabic": "وَاذْكُرْ عَلِيًّا وَسَعْدًا طَلْحَـةً وَأَبَــا\nعُبَيْدَةَ وَابْنَ عَوْفٍ قُرَّةَ الْبَصَـــرِ",
+            "transliteration": "Wazkur 'Aliyyan wa Sa'dan Tal-hatan wa Abâ\n'Ubaydata wabna 'Awfin qurratal basari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-021",
+            "position": 21,
+            "source_number": 21,
+            "arabic": "وَجَابِـرًا وَسَعِيــدًا وَالزُّبَيْـــرَ بِهِــمْ\nأَرْجُو قَضَاءَ شُؤُونٍ أَتْعَبَتْ فِكَرِي",
+            "transliteration": "Wa Jâbiran wa Sa 'îdan wa Z-Zubayra bihim\nArjû qadâ-a chu-ûnin at'abat fikarî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-022",
+            "position": 22,
+            "source_number": 22,
+            "arabic": "صَلَّى الْإِلَــهُ عَلَى مَنْ ظَلْتُ سَائِلَهُ\nمَنْ ظَلَّ يُعْطِي بِــلاَ مَنٍّ وَلاَ كَـدَرِ",
+            "transliteration": "Sallâl Ilâhu 'alâ man zaltu sâ-ilahu\nMan zalla yu'tî bilâ mannin wa lâ kadari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-708-vers-023",
+            "position": 23,
+            "source_number": 23,
+            "arabic": "مَا آبَ بِالْمُقْتَضَــى مَــــنْ قَــالَ مُمْتَدِحًا\nبِالْمُصْطَفَى الْمُجْتَبَى الْمُخْتَارِ مِنْ مُضَرِ",
+            "transliteration": "Mâ âba bil muqtadâ man qâla mumtahidan\nBil Mustafâl Mujtabâl Mukhtâri min Mudari",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-nun",
+      "position": 9,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 194 — #livre-709 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-709",
+        "position": 194,
+        "source_label": "Ouvrage 194",
+        "title_ar": "إِنَّ سِــــــرِّي كَــلاَمُ رَبِّـــي الْمُبِيــنُ",
+        "subtitle_original": "إِنَّ سِــــــرِّي كَــلاَمُ رَبِّـــي الْمُبِيــنُ • Harf Nûn • Inna sirrî kalâmu Rabbîl Mubînu",
+        "incipit_ar": "إِنَّ سِــــــرِّي كَــلاَمُ رَبِّـــي الْمُبِيــنُ",
+        "letter_label_original": "Harf Nûn",
+        "incipit_transliteration": "Inna sirrî kalâmu Rabbîl Mubînu",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-709",
+        "verse_count": 32,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-709-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "إِنَّ سِــــــرِّي كَــلاَمُ رَبِّـــي الْمُبِيــنُ\nأَيْ إِلَـــهِـــي الَّـــذِي بِـــــهِ نَسْتَعِيـنُ",
+            "transliteration": "Inna sirrî kalâmu Rabbîl Mubînu\nAy Ilâhîl lazî bihi nasta 'înu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "فَاجْعَــلِ الرُّوحَ وَاللِّسَـــانَ دَوَامًــا\nوَفُــؤَادِي مَتَــى تَلَـــــــوْتُ يَلِيــنُ",
+            "transliteration": "Faj'ali r-rûha wal lisâna dawâman\nWa fu-âdî matâ talawtu yalînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "تَقْشَعِرُّ الْجُلُــــودُ وَالرُّوحُ يَسْمُــو\nعِنْدَ ذِكْـــرِ الْحَكِيـــمِ أَوْ يَسْتَبِيــنُ",
+            "transliteration": "Taqcha'irrul julûdu wa r-rûhu yasmû\n'Inda zikril Hakîmi aw yastabînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "أَسْلُـــكُ النَّهْـــــجَ بِالشَّرِيعَـــةِ نَحْــوَ\nالْحَقِّ خَلْفَ الْمَصْدُوقِ وَهْوَ الْأَمِينُ",
+            "transliteration": "Asluku n-nahja bi Ch-Charî 'ati nahwal\nHaqqi khalfal masdûqi wahwal Amînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "نَبْتَــدِي عِنْــــدَ حَمْــدِهِ ثُــمَّ نَمْضِـي\nنَشْهَدُ الْحَــقَّ وَهْـــوَ جَــلَّ الْمُبِيــنُ",
+            "transliteration": "Nabtadî 'inda Hamdihi thumma namdî\nNach-hadul Haqqa wahwa jallal mubînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "ثُـــــمَّ تَذْكَارُ وَعْـــدِهِ وَهْــوَ وَعْــدٌ\nمِنْ كَرِيمٍ وَهْـــوَ الْجَلِيــلُ الْمُعِيــنُ",
+            "transliteration": "Thumma tazkâru wa'dihi wahwa wa'dun\nMin Karîmin wahwal Jalîlul Mu 'înu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "وَنَخَـــافُ الْوَعِيــدَ أَيْضًــا نُرَجِّــي\nعَفْــــــوَهُ فَالْغُفْـــرَانُ حَقًّا يَكُــونُ",
+            "transliteration": "Wa nakhâful wa 'îda aydan nurajjî\n'Afwahu fal ghufrânu haqqan yakûnu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "حَيْــثُ كُنَّــا لَــهُ سَجَدْنَـا وَإِنَّـــا\nقَدْ عَدِمْنَا سِـــوَى الْإِلَــهِ يُعِيــنُ",
+            "transliteration": "Haythu kunnâ lahu sajadnâ wa innâ\nQad 'adimnâ siwâl Ilâhi yu 'înu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "فَاهْدِ قَلْبَ الْمُحِبِّ نَحْوَ صِــرَاطٍ\nمُسْتَقِيــــمٍ تَرْضَاهُ وَهْـوَ مَكِيــنُ",
+            "transliteration": "Fahdi qalbal muhibbi nahwa sirâtin\nMustaqîmin tardâhu wahwa makînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "وَهْوَ نَهْجُ الرَّسُولِ لاَ نَهْجَ قَوْمٍ\nأَغْضَبُوهُ وَالْكُلُّ مِنْهُـــمْ لَعِيــنُ",
+            "transliteration": "Wahwa nahju R-Rasûli lâ nahja qawmin\nAghdabûhu wal kullu minhum la 'înu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "بَلْهَ دِينَ الْأُلَى أَضَلُّوا الْبَرَايَـــا\nثَلَّثُــــوا ثُــــمَّ بَدَّلُـــوا فَأُهِينُــوا",
+            "transliteration": "Bal-ha Dînal ulâ adallûl Barâyâ\nThallathû thumma baddalû fa uhînû",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-012",
+            "position": 12,
+            "source_number": 12,
+            "arabic": "رَبِّ هَبْ لِي هَــذَا الْكِتَابَ وَهَبْ لِي\nسِــــرَّهُ إِذْ مَــا لِــي سِـــوَاهُ مُعِيــنُ",
+            "transliteration": "Rabbi hab lî hâzâl Kitâba wa hab lî\nSirrahu iz mâ lî siwâhu mu 'înu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-013",
+            "position": 13,
+            "source_number": 13,
+            "arabic": "كُـنْ نَصِيرِي وَكُنْ طَبِيبِي وَهَبْ لِي\nرَشَـــــدًا أَنْـــتَ بِالرَّشَــادِ قَمِيــــنُ",
+            "transliteration": "Kun Nasîrî wa kun Tabîbî wa hab lî\nRachadan anta bi r-rachâdi qamînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-014",
+            "position": 14,
+            "source_number": 14,
+            "arabic": "دَارِكَنِّــــي وَدَارِكِ الْقَـــرْنَ مَــوْلاَ\nيَ أُصِبْنَــــا بِصَدْمَـــةٍ يَــا مَتِيــنُ",
+            "transliteration": "Dârikannî wa dârikil qarna Mawlâ-\n-ya usibnâ bi sadmatin yâ Matînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-015",
+            "position": 15,
+            "source_number": 15,
+            "arabic": "سَكِّـــنِ الرَّوْعَ يَـــا لَطِيــفُ فَإِنَّا\nقَدْ عَدِمْنَا سِوَاكَ مَـــنْ نَسْتَعِيــنُ",
+            "transliteration": "Sakkini r-raw'a yâ Latîfu fa innâ\nQad 'adimnâ siwâka man nasta 'înu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-016",
+            "position": 16,
+            "source_number": 16,
+            "arabic": "وَاشْفِنِي ثُمَّ عَافِنِي وَاعْــفُ عَنِّـي\nوَاحْصِنَنِّي فَالْحِصْنُ مِنْكَ حَصِينُ",
+            "transliteration": "Wachfinî thumma 'âfinî wa'fu annî\nWa-hsinannî fal hisnu minka hasînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-017",
+            "position": 17,
+            "source_number": 17,
+            "arabic": "أَعْطِنِـــي مُنْيَتِــي وَبُغْيَــةَ قَلْبِــي\nبِأَبِـــي الْأَنْبِيَـــا بِكُـــنْ فَيَكُــونُ",
+            "transliteration": "A'tinî munyatî wa bughyata qalbî\nBi Abîl Anbiyâ bi kun fa yakûnu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-018",
+            "position": 18,
+            "source_number": 18,
+            "arabic": "بِالْمُقَفَّــــى بِــــآدَمٍ وَبِعِيسَـــــى\nوَبِمُوسَى وَهْوَ الْقَوِيُّ الْأَمِيــنُ",
+            "transliteration": "Bil Muqaffâ bi Âdamin wa bi 'Îsâ\nWa bi Mûsâ wahwal Qawiyyul Amînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-019",
+            "position": 19,
+            "source_number": 19,
+            "arabic": "وَبِنُـــوحٍ وَيُوسُــــفٍ وَبِيَعْقُـــو\nبَ أَبِيــــهِ فَعَزْمُهُـــمْ لاَ يَلِيــنُ",
+            "transliteration": "Wa bi Nûhin wa Yûsufin wa bi Ya'qû-\n-ba abîhi fa 'azmuhum lâ yalînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-020",
+            "position": 20,
+            "source_number": 20,
+            "arabic": "وَبِيَحْيَـــى وَيُونُــــسٍ وَسُلَيْمَــا\nنَ فَهَبْ لِي عَيْشًا يَطِيبُ يَهُونُ",
+            "transliteration": "Wa bi Yahyâ wa Yûnusin wa Sulaymâ-\n-na fa hab lî 'aychan yatîbu yahûnu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-021",
+            "position": 21,
+            "source_number": 21,
+            "arabic": "بِأَبِي بَكْـــرٍ الْعَتِيــــقِ أَنِلْنِــي\nمَطْلَبِي إِنِّي بَائِــسٌ مُسْتَكِيــنُ",
+            "transliteration": "Bi Abî Bakrinil 'Atîqi anilnî\nMatlabî innî bâ-isun mustakînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-022",
+            "position": 22,
+            "source_number": 22,
+            "arabic": "وَبِعُثْمَانَ جَامِعِ الذِّكْرِ مِـنْ بَعْـ\nـدِ أَبِي حَفْصٍ السِّرَاجُ الْمُبِينُ",
+            "transliteration": "Wa bi Uthmâna jâmi'i Z-Zikri min ba'\ndi Abî Hafsini s-sirâjul mubînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-023",
+            "position": 23,
+            "source_number": 23,
+            "arabic": "وَوَلِـيِّي مَوْلاَيَ وَهْـــوَ عَلِــيٌّ\nوَالِدُ السِّبْطِ وَالْقَرِيبُ الْقَرِينُ",
+            "transliteration": "Wa waliyyî Mawlâya wahwa 'Aliyyun\nWâlidu s-sibti wal qarîbul qarînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-024",
+            "position": 24,
+            "source_number": 24,
+            "arabic": "وَبِزَهْرَا خَيْرِ النِّسَــاءِ جَمِيعًــا\nوَبَنِيهَـــــا هُـــمْ لِلنَّبِــيِّ بَنُــونُ",
+            "transliteration": "Wa bi Zahrâ khayri N-Nisâ-i jamî 'an\nWa banîhâ hum li N-Nabiyyi banûnu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-025",
+            "position": 25,
+            "source_number": 25,
+            "arabic": "بِالْحَوَامِيمِ بِالطَّوَاسِيـــمِ بِالْكَــا\nفِ وَيَتْلُو مِنْ بَعْدُ يَاءٌ وَسِيــنُ",
+            "transliteration": "Bil hawâmîmi bi t-tawâsîmi bil kâ-\n-fi wa yatlû min ba'du yâ-un wa sînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-026",
+            "position": 26,
+            "source_number": 26,
+            "arabic": "جَازِ صَحْبِي وَرِفْقَتِي كُــلَّ خَيْرٍ\nسَلِّمَنْهُمْ يَـــوْمَ الْجَمِيــعُ رَهِيــنُ",
+            "transliteration": "Jâzi sahbî wa rifqatî kulla khayrin\nSalliman-hum yawmal jamî 'u rahînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-027",
+            "position": 27,
+            "source_number": 27,
+            "arabic": "وَاجْزِيَنْ فَالَ أَيْ مُنِيلُ وَتَجْزِي\nمِثْلَ ذَا بَاوَ فَالطَّبِيــبُ الْمُزِيـــنُ",
+            "transliteration": "Wajziyan fâla ay munîlu wa tajzî\nMithla zâ bâwa fa t-tabîbul muzînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-028",
+            "position": 28,
+            "source_number": 28,
+            "arabic": "وَكَذَاكَ الْإِبْنُ الْكَبِيـــرُ خَدِيمِــي\nبَارِكَنْ فِي الْجَمِيعِ يَا مَنْ يُعِينُ",
+            "transliteration": "Wa kazâkal Ibnul Kabîru khadîmî\nBârikan fîl jamî' i yâ man yu 'înu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-029",
+            "position": 29,
+            "source_number": 29,
+            "arabic": "وَكَذَا الزَّائِرُونَ مِــــنْ كُلِّ أُفْــقٍ\nوَجَدُوا وَعْدَ صَــادِقٍ لاَ يَمِيــنُ",
+            "transliteration": "Wa kazâ z-zâ-irûna min kulli ufqin\nWajadû wa'da sâdiqin lâ yamînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-030",
+            "position": 30,
+            "source_number": 30,
+            "arabic": "وَكَذَا مَنْ بَقَواْ مُوَالِيـــــنَ طُــرًّا\nبَقِـــيَ الْكُـلُّ بِالْكِتَـــابِ يَدِيــنُ",
+            "transliteration": "Wa kazâ man baqaw muwâlîna turran\nBaqiyal kullu bil Kitâbi yadînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-031",
+            "position": 31,
+            "source_number": 31,
+            "arabic": "وَصَلاَةٌ عَلَــى إِمَــــامِ الْبَرَايَــا\nمُصْطَفَى الْخَلْقِ مِثْلُهُ لاَ يَكُونُ",
+            "transliteration": "Wa salâtun 'alâ Imâmil Barâyâ\nMustafâl khalqi mithluhu lâ yakûnu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-709-vers-032",
+            "position": 32,
+            "source_number": 32,
+            "arabic": "وَعَلَى الْآلِ وَالصَّحَابَةِ طُـــرًّا\nدَوْمَ سِرِّي كَلاَمُ رَبِّي الْمُبِيــنُ",
+            "transliteration": "Wa 'alâl âli wa s-sahâbati turran\nDawma sirrî kalâmu Rabbîl Mubînu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-fa",
+      "position": 10,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 195 — #livre-710 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-710",
+        "position": 195,
+        "source_label": "Ouvrage 195",
+        "title_ar": "لَقَدْ عَادَنِي شَـــوْقٌ لِأَحْمَــدَ مُدْنِــفُ",
+        "subtitle_original": "لَقَدْ عَادَنِي شَـــوْقٌ لِأَحْمَــدَ مُدْنِــفُ • Harf Fâ • La qad 'âdanî chawqun li Ahmada mudnifu",
+        "incipit_ar": "لَقَدْ عَادَنِي شَـــوْقٌ لِأَحْمَــدَ مُدْنِــفُ",
+        "letter_label_original": "Harf Fâ",
+        "incipit_transliteration": "La qad 'âdanî chawqun li Ahmada mudnifu",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-710",
+        "verse_count": 6,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-710-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "لَقَدْ عَادَنِي شَـــوْقٌ لِأَحْمَــدَ مُدْنِــفُ\nفَشَوْقِي لِخَيْرِ النَّاسِ شَوْقٌ مُضَعَّفُ",
+            "transliteration": "La qad 'âdanî chawqun li Ahmada mudnifu\nFa chawqî li khayri N-Nâsi chawqun muda''afu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-710-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "وَلِمْ لاَ وَخَيْــــرُ النَّاسِ أَكْبَــرُ وَاهِــبٍ\nوَأَحْسَنُ مَنْ يَمْشِي وَأَفْضَلُ مَنْ يَصْفُو",
+            "transliteration": "Wa lim lâ wa khayru N-Nâsi akbaru wâhibin\nWa ahsanu man yamchî wa afdalu man yasfû",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-710-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "رَسُــــولٌ مِــنَ اللّٰهِ الْمُهَيْمِنِ عَبْــدُهُ\nوَذَا وَأَبِــي أَعْلَـى مَقَــامٍ وَأَشْـرَفُ",
+            "transliteration": "Rasûlun minallâhil Muhaymini 'Abduhu\nWa zâ wa Abî a'lâ maqâmin wa achrafu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-710-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "أَتَانَا وَحَسْبُ الْعَالَمِيـــنَ مَجِيئُــهُ\nفَأَحْمَدُ بَحْرُ الْجُودِ وَالْكُلُّ يَغْـرِفُ",
+            "transliteration": "Atânâ wa hasbul 'âlamîna majî-uhu\nFa Ahmadu bahrul jûdi wal kullu yaghrifu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-710-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "فَالْإِيجَــادُ وَالْإِمْــدَادُ لِلْكَــوْنِ مَكْسَــبٌ\nمِنَ الْمُصْطَفَى فَلْتَعْرِفُوا الْأَصْلَ فَاعْرِفُوا",
+            "transliteration": "Fal îjâdu wal imdâdu lil kawni maksabun\nMinal Mustafâ fal ta'rifûl asla fa'rifû",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-710-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "صَـــلاَةٌ وَتَسْلِيـــــــمٌ مِــــنَ اللّٰهِ دَائِمًـــا\nعَلَى الْمُصْطَفَى مَنْ حِبُّهُ الدَّهْرَ يَشْرُفُ",
+            "transliteration": "Salâtun wa taslîmun minallâhi dâ-iman\n'Alâl Mustafâ man hibbuhu d-dahra yachrufu",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-dal",
+      "position": 11,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 196 — #livre-711 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-711",
+        "position": 196,
+        "source_label": "Ouvrage 196",
+        "title_ar": "يَا سَيِّدِي يَا رَسُــــولَ اللّٰهِ خُــذْ بِيَدِي",
+        "subtitle_original": "يَا سَيِّدِي يَا رَسُــــولَ اللّٰهِ خُــذْ بِيَدِي • Harf Dâl • Yâ Sayyidî yâ Rasûlallâhi khuz bi yadî",
+        "incipit_ar": "يَا سَيِّدِي يَا رَسُــــولَ اللّٰهِ خُــذْ بِيَدِي",
+        "letter_label_original": "Harf Dâl",
+        "incipit_transliteration": "Yâ Sayyidî yâ Rasûlallâhi khuz bi yadî",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-711",
+        "verse_count": 4,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-711-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "يَا سَيِّدِي يَا رَسُــــولَ اللّٰهِ خُــذْ بِيَدِي\nفَلَمْ أَجِدْ غَيْرَ خَيْرِ الْخَلْقِ لِي سَنَدِي",
+            "transliteration": "Yâ Sayyidî yâ Rasûlallâhi khuz bi yadî\nFalam ajid ghayra khayril khalqi lî sanadî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-711-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "وَيَسِّـــرَنَّ أُمُــورِي إِنَّنِي وَجِــلٌ\nوَعَاجِزٌ وَذَلِيلٌ أَنْـــتَ مُعْتَمَــدِي",
+            "transliteration": "Wa yassiranna umûrî innanî wajilun\nWa 'âjizun wa zalîlun anta mu'tamadî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-711-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "وَشُدَّ فَقْرِي وَلاَ آوِي إِلَى أَحَـــدٍ\nإِنِّي أَخُو ثِقَةٍ أَنْ تَأْخُذُوا بِيَــدِي",
+            "transliteration": "Wa chudda faqrî wa lâ âwî ilâ ahadin\nInnî akhû thiqatin an ta-khuzû bi yadî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-711-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "لَوْلاَكَ لَمْ يَقَعِ التَّكْوِينُ مَا خُلِقَتْ\nشَمْسٌ وَلاَ قَمَرٌ إِلَيْكَ مُسْتَنَـــدِي",
+            "transliteration": "Lawlâka lam yaqa'i t-takwînu mâ khuliqat\nChamsun wa lâ qamarun ilayka mustanadî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-fa",
+      "position": 12,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 197 — #livre-712 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-712",
+        "position": 197,
+        "source_label": "Ouvrage 197",
+        "title_ar": "شَكَـــرْتُ الْقَدِيــرَ الْمَالِــــكَ الْمُتَصَرِّفَــا",
+        "subtitle_original": "شَكَـــرْتُ الْقَدِيــرَ الْمَالِــــكَ الْمُتَصَرِّفَــا • Harf Fâ • Chakartul Qadîral Mâlikal Mutasarrifâ",
+        "incipit_ar": "شَكَـــرْتُ الْقَدِيــرَ الْمَالِــــكَ الْمُتَصَرِّفَــا",
+        "letter_label_original": "Harf Fâ",
+        "incipit_transliteration": "Chakartul Qadîral Mâlikal Mutasarrifâ",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-712",
+        "verse_count": 11,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-712-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "شَكَـــرْتُ الْقَدِيــرَ الْمَالِــــكَ الْمُتَصَرِّفَــا\nعَلَى حُبِّ مَحْبُوبِ الْجَلِيلِ الَّذِي اصْطَفَى",
+            "transliteration": "Chakartul Qadîral Mâlikal Mutasarrifâ\n'Alâ hubbi Mahbûbil Jalîlil lazî-stafâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-712-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "تَطَوَّفْتُ فِي الْآفَاقِ وَالْحَالُ إِنَّنِــي\nأُكَابِدُ شَوْقًـــا مِنْــهُ نَوْمِي تَخَوَّفَــا",
+            "transliteration": "Tatawwaftu fîl âfâqi wal hâlu innanî\nUkâbidu chawqan minhu nawmî takhawwafâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-712-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "لَقَدْ أَسْهَرَ الْحُـــبُّ الْقَدِيـمُ أَسِيـرَهُ\nوَعَـــذَّبَ قَلْبًــا لَمْ يَــزَلْ مُتَشَوِّفَـا",
+            "transliteration": "La qad as-haral hubbul qadîmu asîrahu\nWa 'azzaba qalban lam yazal mutachawwifâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-712-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "يُخَيِّلُ دُورَ الْحِبِّ سَلْعًا وَطَيْبَــةً\nوَسَلْ عَنْ أَرِيسٍ لاَ دِيَارٍ بِأَوْجَفَا",
+            "transliteration": "Yukhayyilu dûral hibbi Sal'an wa Taybatan\nWa sal 'an Arîsin lâ diyârin bi awjafâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-712-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "وَوَادِي عَقِيــقٍ وَالنَّقَا وَرُبُوعِهَــا\nوَكَاظِمَةٍ وَانْحُ الْبَقِيـــعَ الْمُشَرَّفَــا",
+            "transliteration": "Wa Wâdî 'Aqîqin wa N-Naqâ wa rubû'ihâ\nWa Kâzimatin wanhul Baqî 'al mucharrafâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-712-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "خَلِيلَيَّ قُولاَ لِي إِذَا مَا صَدَقْتُمَــا\nقِفَا نَبْكِ تِلْكَ الدُّورَ خَلِّ قِفَنْ قِفَا",
+            "transliteration": "Khalilayya qûlâ lî izâ mâ sadaqtumâ\nQifâ nabki tilka d-dûra khalli qifan qifâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-712-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "قِفَا وَاذْكُرَاهَا قَدْ سَبَانِي جَمَالُـهَا\nوَلَمْ يُسْلِنِي مَنْ قَدْ جَفَا أَوْ تَلَطَّفَا",
+            "transliteration": "Qifâ wazkurâhâ qad sabânî jamâluhâ\nWa lam yuslînî man qad jafâ aw talattafâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-712-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "فَتِلْكَ دِيَـــارٌ حَلَّهَا النُّورُ أَحْمَـدٌ\nفَطَابَتْ بِمَنْ كُلَّ الْخَلاَئِقِ شَرَّفَا",
+            "transliteration": "Fa tilka diyârun hallahâ N-Nûru Ahmadun\nFa tâbat bi man kullal khalâ-iqi charrafâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-712-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "فَذَاكَ بِهِ أَصْلُ الْوُجُودِ وَجُــودُهُ\nمَعَ الْكُلِّ إِذْ أَعْطَى وَزَادَ وَنَيَّفَــا",
+            "transliteration": "Fa zâka bihi aslul wujûdi wa jûduhu\nMa'al kulli iz a'tâ wa zâda wa nayyafâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-712-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "عَلَيْــــهِ صَــلاَةُ اللّٰهِ ثُــمَّ سَلاَمُـهُ\nأَنَالُ مُرَادِي عِنْدَ أَحْمَدَ مَنْ صَفَا",
+            "transliteration": "'Alayhi salâtullâhi thumma salâmuhu\nAnâlu murâdî 'inda Ahmada man safâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-712-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "عَلَيْهِ مَعَ الْآلِ الْكِــرَامِ وَصَحْبِــهِ\nصَــلاَةٌ وَتَسْلِيــمٌ وَكُلِّ الَّــذِي قَفَـا",
+            "transliteration": "'Alayhi ma'al âlil kirâmi wa sahbihi\nSalâtun wa taslîmun wa kullil lazî qafâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-ya",
+      "position": 13,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 198 — #livre-713 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-713",
+        "position": 198,
+        "source_label": "Ouvrage 198",
+        "title_ar": "إِنَّ لِي فَرْحَـــةً بِــذِكْـــرِ نَبِــيِّ",
+        "subtitle_original": "إِنَّ لِي فَرْحَـــةً بِــذِكْـــرِ نَبِــيِّ • Harf Yâ • Inna lî far-hatan bi zikri Nabiyyî",
+        "incipit_ar": "إِنَّ لِي فَرْحَـــةً بِــذِكْـــرِ نَبِــيِّ",
+        "letter_label_original": "Harf Yâ",
+        "incipit_transliteration": "Inna lî far-hatan bi zikri Nabiyyî",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-713",
+        "verse_count": 9,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-713-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "إِنَّ لِي فَرْحَـــةً بِــذِكْـــرِ نَبِــيِّ\nحُبُّهُ صَارَ ظَاهِــرِي وَخَفِيِّــي",
+            "transliteration": "Inna lî far-hatan bi zikri Nabiyyî\nHubbuhu sâra zâhirî wa khafiyyî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-713-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "إِنَّــهُ بُغْيَتِــــي وَمُنْيَــةُ قَلْبِــي\nوَخَفِيرِي وَجُعْبَتِي وَعِصِيِّـي",
+            "transliteration": "Innahu bughyatî wa munyatu qalbî\nWa khafîrî wa ju'batî wa 'isiyyî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-713-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "وَهْــوَ خِلِّي حَقًّا وَجَنَّةُ خُلْـــدِي\nوَأَمِينِــي وَمَلْجَــــإِي وَصَفِيِّــي",
+            "transliteration": "Wahwa khillî haqqan wa jannatu khuldî\nWa amînî wa malja-î wa safiyyî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-713-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "وَهْوَ كَنْزِي وَذُخْرَتِي وَمَــلاَذِي\nوَهْوَ عُمْرِي مُسْتَقْبَلِي وَمُضِيِّي",
+            "transliteration": "Wahwa kanzî wa zukhratî wa malâzî\nWahwa 'umrî mustaqbalî wa mudiyyî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-713-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "فَيَقِينِي دَهْــــرِي يَقِينِــي يَقِينًــا\nلَسْتُ أَخْشَى قِلًى حَيَاةَ الْخَلِيِّ",
+            "transliteration": "Fa yaqînî dahrî yaqînî yaqînan\nLastu akhchâ qilan hayâtal khaliyyi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-713-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "لاِنْتِصَارِي بِالْمُصْطَفَى فِي حَيَاتِي\nوَهْــــوَ كَهْفِــي وَمُنْقِــذِي وَوَلِـيِّـي",
+            "transliteration": "Li-ntisârî bil Mustafâ fî hayâtî\nWahwa kahfî wa munqizî wa waliyyî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-713-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "حَسْبِـــيَ اللّٰهُ وَالْأَمِيــــنُ وَلِيًّــــا\nوَكَفَى بِالْخِلِّ الصَّــدُوقِ الْوَفِـيِّ",
+            "transliteration": "Hasbiyallâhu wal Amînu waliyyan\nWa kafâ bil khilli s-sadûqil wafiyyi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-713-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "لَسْتُ أَخْشَى كَيْدَ الزَّمَانِ وَلاَ مَكْـ\nــرَ الْأَعَـــادِي وَلاَ بَــذَاءَ الْبَـذِيِّ",
+            "transliteration": "Lastu akhchâ kayda z-zamâni wa lâ mak-\n-ral a'âdî wa lâ bazâ-al baziyyi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-713-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "وَعَلَيْــــــهِ مِـــنَ الْإِلَـــهِ صَــلاَةٌ\nوَسَــــلاَمٌ دَوَامَ فَضْـــــلِ النَّبِــيِّ",
+            "transliteration": "Wa 'alayhi minal Ilâhi salâtun\nWa salâmun dawâma fadli N-Nabiyyi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-dal",
+      "position": 14,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 199 — #livre-714 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-714",
+        "position": 199,
+        "source_label": "Ouvrage 199",
+        "title_ar": "دَعُونِي مِنَ التَّثْلِيثِ إِفْكٌ وَفِرْيَــةٌ",
+        "subtitle_original": "دَعُونِي مِنَ التَّثْلِيثِ إِفْكٌ وَفِرْيَــةٌ • Harf Dâl • Da'ûnî mina t-tathlîthi ifkun wa fir-yatun",
+        "incipit_ar": "دَعُونِي مِنَ التَّثْلِيثِ إِفْكٌ وَفِرْيَــةٌ",
+        "letter_label_original": "Harf Dâl",
+        "incipit_transliteration": "Da'ûnî mina t-tathlîthi ifkun wa fir-yatun",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-714",
+        "verse_count": 6,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-714-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "دَعُونِي مِنَ التَّثْلِيثِ إِفْكٌ وَفِرْيَــةٌ\nفَلِلَّهِ كُلُّ الْخَلْـــقِ ، أَحِّـــدْ وَوَحِّـدِ",
+            "transliteration": "Da'ûnî mina t-tathlîthi ifkun wa fir-yatun\nFa Lîllâhi kullul khalqi , ahhid wa wahhidi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-714-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "كَفَــــى أَنَّـــهُ بَاقٍ قَدِيــمٌ فَحَــادِثٌ\nيَمُــــوتُ عُبَيْـــدٌ لِلْإِلَـــهِ الْمُوَحَّــدِ",
+            "transliteration": "Kafâ annahu bâqin qadîmun fa hâdithun\nYamûtu 'Ubdaydun lil Ilâhil muwahhadi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-714-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "كَذَبْتُمْ وَبَيْـــتِ اللّٰهِ نَعْبُــــدُ حَادِثًــا\nوَنَنْسَى قَدِيمًا ذَاكَ عَيْـــنُ تَمَـرُّدِ",
+            "transliteration": "Kazabtum wa Baytillâhi na'budu hâdithan\nWa nansâ qadîman zâka 'aynu tamarrudi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-714-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "فَعِيسَى وَمَهْمَا جَــلَّ حَيًّـــا وَمَيِّتًــا\nفَمَا فِيهِ مِنْ ضُرٍّ وَلاَ دَرْكِ مَقْصَدِ",
+            "transliteration": "Fa 'Îsâ wa mahmâ jalla hayyan wa mayyitan\nFamâ fîhi min durrin wa lâ darki maqsadi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-714-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "رَسُولٌ كَرِيمٌ مَا عَصَى قَطُّ رَبَّـــهُ\nوَهُو عَابِدٌ بُغْيَاهُ رِضْــــوَانُ سَيِّــدِ",
+            "transliteration": "Rasûlun Karîmun mâ asâ qattu Rabbahu\nWa hû 'Âbidun bughyâhu ridwânu Sayyidi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-714-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "أَيَعْبُدُ رَبٌّ نَفْسَـــــهُ ضَــلَّ رَأْيُكُــمْ\nوَيَاكُلُ مُضْطَرًّا فَذَا غَيْــرُ مُوجَــدِ",
+            "transliteration": "A ya'budu Rabbun nafsahu dalla ra-yukum\nWa yâkulu mud-tarran fazâ ghayru mûjadi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-ba",
+      "position": 15,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 200 — #livre-715 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-715",
+        "position": 200,
+        "source_label": "Ouvrage 200",
+        "title_ar": "مَا أَقْدَرَ اللّٰهَ أَنْ يُعْطِي بِلاَ سَبَــبِ",
+        "subtitle_original": "مَا أَقْدَرَ اللّٰهَ أَنْ يُعْطِي بِلاَ سَبَــبِ • Harf Bâ • Mâ aqdarallâha an yu'tî bilâ sababin",
+        "incipit_ar": "مَا أَقْدَرَ اللّٰهَ أَنْ يُعْطِي بِلاَ سَبَــبِ",
+        "letter_label_original": "Harf Bâ",
+        "incipit_transliteration": "Mâ aqdarallâha an yu'tî bilâ sababin",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-715",
+        "verse_count": 8,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-715-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "مَا أَقْدَرَ اللّٰهَ أَنْ يُعْطِي بِلاَ سَبَــبٍ\nمَا شَاءَهُ دُونَ كَيْدٍ لاَ وَلاَ نَصَــبِ",
+            "transliteration": "Mâ aqdarallâha an yu'tî bilâ sababin\nMâ châ-ahu dûna kaydin lâ wa lâ nasabi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-715-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "يُعْطِي وَيَمْنَعُ لَمْ يُسْأَلْ وَلَيْسَ لَــهُ\nمُعَانِدٌ جَلَّ عَنْ شِرْكٍ وَعَنْ عَقِبِ",
+            "transliteration": "Yu'tî wa yamna'u lam yus-al wa laysa lahu\nMu'ânidun jalla 'an chirkin wa 'an 'aqibi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-715-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "يَا لَيْتَهُ صَبَّ وَبْلاً مِنْ عَطَـاهُ عَلَـى\nذَا الْعَبْدِ بَرْهَامَ حَتَّى يَنْقَضِي كُرَبِي",
+            "transliteration": "Yâ laytahu sabba wablan min 'atâhu 'alâ\nZâl 'Abdi Barhâma hattâ yanqadî kurabî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-715-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "يَا مَالِـــكَ النَّــاسِ يَا مَوْلاَيَ يَا صَمَــدًا\nهَبْ لِي انْكِشَافَ كُرُوبِي وَانْقِضَا خَبَبِي",
+            "transliteration": "Yâ Mâlika N-Nâsi yâ Mawlâya yâ Samadan\nHab lî-nkichâfa kurûbî wanqidâ khababî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-715-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "أَنْتَ الْإِلَــهُ وَأَنْتَ الْحَقُّ أَنْتَ غِيَـــا\nثِي أَعْطِنِي رَاحَتِي وَلْتَكْفِنِي تَعَبِي",
+            "transliteration": "Antal Ilâhu wa antal Haqqu anta ghiyâ-\n-thî a'tinî râhatî wal takfinî ta'abî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-715-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "وَكُنْ نَصِيرِي وَكُنْ حِصْنِي الْقَوِي وَكَفَى\nمَوْلَـى الْبَرِيَّةِ فِــــي الْعَادَاتِ وَالْكُــرَبِ",
+            "transliteration": "Wa kun Nasîrî wa kun Hisnîl qawî wa kafâ\nMawlâl Bariyyati fîl 'âdâti wal kurabi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-715-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "وَصَلِّ رَبِّ عَلَى طَـــهَ الْمُشَفَّعِ يَــا\nمَوْلاَيَ وَالصَّحْبِ ثُمَّ الْآلِ ثُمَّ أَبِـــي",
+            "transliteration": "Wa salli Rabbi 'alâ Ṭā-Hāl Muchaffa'i yâ\nMawlâya wa s-sahbi thummal âli thumma Abî",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-715-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "وَسَلِّمَـــنْ رَبَّنَــا وَلْتُعْــطِ كَاتِبَــــهُ\nبَرْهَامَ مَا رَامَ حِينًا دُونَمَا سَبَــبِ",
+            "transliteration": "Wa salliman Rabbanâ wal tu'ti kâtibahu\nBarhâma mâ râma hînan dûnamâ sababi",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    },
+    {
+      "section_key": "harf-dal",
+      "position": 16,
+      "source_reference": "Diwane_Recueil_Complet(1).html — Ouvrage 201 — #livre-716 ; édition à confirmer.",
+      "poem": {
+        "id": "livre-716",
+        "position": 201,
+        "source_label": "Ouvrage 201",
+        "title_ar": "فَأَحْمَـــدُ رَبِّي ثُـــــمَّ أَمْـــدَحُ سَيِّــدَا",
+        "subtitle_original": "فَأَحْمَـــدُ رَبِّي ثُـــــمَّ أَمْـــدَحُ سَيِّــدَا • Harf Dâl • Fa Ahmadu Rabbî thumma amdahu Sayyidâ",
+        "incipit_ar": "فَأَحْمَـــدُ رَبِّي ثُـــــمَّ أَمْـــدَحُ سَيِّــدَا",
+        "letter_label_original": "Harf Dâl",
+        "incipit_transliteration": "Fa Ahmadu Rabbî thumma amdahu Sayyidâ",
+        "diwan_id": "kanz-al-arifin",
+        "source_anchor": "livre-716",
+        "verse_count": 19,
+        "editorial_status": "to_review",
+        "verses": [
+          {
+            "id": "livre-716-vers-001",
+            "position": 1,
+            "source_number": 1,
+            "arabic": "فَأَحْمَـــدُ رَبِّي ثُـــــمَّ أَمْـــدَحُ سَيِّــدَا\nتَوَسَّطَ لِلْأَكْوَانِ بَحْرًا قَـــــدْ أَزْبَــدَا",
+            "transliteration": "Fa Ahmadu Rabbî thumma amdahu Sayyidâ\nTawassata lil akwâni bahran qad azbadâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-002",
+            "position": 2,
+            "source_number": 2,
+            "arabic": "فَقَدْ طَالَمَا أَسْـــــدَى لِأَفْقَـــرِ أَعْبُــدٍ\nمَوَاهِبَ لَنْ تُحْصَى عَطَاءً مُؤَكَّــدَا",
+            "transliteration": "Fa qad tâlamâ asdâ li afqari a'budin\nMawâhiba lan tuhsâ 'atâ-an mu-akkadâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-003",
+            "position": 3,
+            "source_number": 3,
+            "arabic": "بُرُوزَ تَجَلِّي الْحَقِّ خَيْـــرَ مُكَـــوَّنٍ\nفَنَدْعُوكَ بِاسْمِ الْعَبْدِ لَوْ كُنْتَ سَيِّــدَا",
+            "transliteration": "Burûza tajallîl Haqqi khayra mukawwanin\nFa nad'ûka bismil 'Abdi law kunta Sayyidâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-004",
+            "position": 4,
+            "source_number": 4,
+            "arabic": "فَأَنْـــتَ أَرَانِـــي اللّٰهُ أَكْــرَمُ مُرْسَــلٍ\nوَأَشْمَــخُ قَـــدْرًا دَيْدَنًــا ثُــمَّ مَحْتِــدَا",
+            "transliteration": "Fa anta arânîllâhu akramu Mursalin\nWa achmakhu qadran daydanan thumma mahtidâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-005",
+            "position": 5,
+            "source_number": 5,
+            "arabic": "أَلَمْ يَكْفِ فَخْرًا مَا وُصِفْــتَ بِآيِــهِ\nفَلِلْمَدْحِ حَقًا قَدْرُ مَنْ قَالَ مُسْــرِدَا",
+            "transliteration": "A lam yakfi fakhran mâ wusifta bi âyihi\nFa lil mad-hi haqqan qadru man qâla musridâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-006",
+            "position": 6,
+            "source_number": 6,
+            "arabic": "أَلَــمْ يُعْجِـــزِ الْأَلْبَــابَ آيٌ تَوَاتَــرَتْ\nلَدَى الْمَوْلِدِ السَّامِي وَحَسْبُكَ مَوْلِـــدَا",
+            "transliteration": "A lam yu'jizil albâba âyun tawâtarat\nLadâl mawlidi s-sâmî wa hasbuka mawlidâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-007",
+            "position": 7,
+            "source_number": 7,
+            "arabic": "وَبَعْدُ تَبَدَّتْ فِي الرَّضَاعِ غَرَائِبٌ\nوَحُسْنُ مُحَيَّا الْبَدْرِ يَكْفِيهِ مَحْمَدَا",
+            "transliteration": "Wa ba'du tabaddat fî r-radâ'i gharâ-ibun\nWa husnu muhayyal Badri yakfîhi mahmadâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-008",
+            "position": 8,
+            "source_number": 8,
+            "arabic": "وَفِــيٌّ وَوَهَّــــابٌ وَلِــيٌّ وَنَاصِــرٌ\nتَقِيٌّ نَقِيٌّ سَيْفُ مَوْلاَهُ فِي الْعِدَى",
+            "transliteration": "Wafiyyun wa Wahhâbun Waliyyun wa Nâsirun\nTaqiyyun Naqiyyun sayfu Mawlâhu fîl 'idâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-009",
+            "position": 9,
+            "source_number": 9,
+            "arabic": "عَفِيفٌ وَسَمْحٌ أَرْيَحِيٌّ أَخُو سَخَــا\nشُجَاعٌ كَرِيمٌ رَاحِمٌ هَبْـــهُ مُنْجِــدَا",
+            "transliteration": "'Afîfun wa Sam-hun Aryahiyyun akhû sakhâ\nChujâ'un Karîmun Râhimun hab-hu munjidâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-010",
+            "position": 10,
+            "source_number": 10,
+            "arabic": "فَأَوْصَافُـــهُ غَيْبِيَّــــةٌ عِنْــدَ رَبِّنَــــا\nلَقَدْ جَهِلَ الْمُخْتَارَ غَيْرُ الَّذِي ابْتَدَا",
+            "transliteration": "Fa awsâfuhu ghaybiyyatun 'inda Rabbinâ\nLa qad jahilal Mukhtâra ghayrul lazî-btadâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-011",
+            "position": 11,
+            "source_number": 11,
+            "arabic": "أُحِــبُّ رَسُــولَ اللّٰهِ أَرْجُــو لِقَــاءَهُ\nوَمِنْ قَبْلُ بِالْأَمْدَاحِ مَا زِلْتُ مُنْشِدَا",
+            "transliteration": "Uhibbu Rasûlallâhi arjû liqâ-ahu\nWa min qablu bil amdâhi mâ ziltu munchidâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-012",
+            "position": 12,
+            "source_number": 12,
+            "arabic": "تَيَقَّنْــــتُ أَنْ بِالْحُــبِّ أَلْقَـــى نَبِيَّنَــا\nوَأَظْفَرُ بِالْحَاجَاتِ عَبْـــدًا مُسَــوَّدَا",
+            "transliteration": "Tayaqqantu an bil hubbi alqâ Nabiyyanâ\nWa azfaru bil hâjâti 'Abdan musawwadâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-013",
+            "position": 13,
+            "source_number": 13,
+            "arabic": "وَكَـــــانَ نَبِيًّـــا حِيـــنَ آدَمُ طِينَــةٌ\nوَمَــاءٌ فَفَــاقَ الْمُرْسَلِيــنَ مُمَجَّــدَا",
+            "transliteration": "Wa kâna Nabiyyan hîna Âdamu tînatun\nWa mâ-un fa fâqal Mursalîna mumajjadâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-014",
+            "position": 14,
+            "source_number": 14,
+            "arabic": "نُجُومٌ وَذَاكَ الشَّمْسُ مِنْهُ تَكَسَّبُــوا\nعُلُومًـــا وَأَسْــرَارًا وَآيًا وَسُـؤْدَدَا",
+            "transliteration": "Nujûmun wa zâka ch-chamsu minhu takassabû\n'Ulûman wa asrâran wa âyan wa su-dadâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-015",
+            "position": 15,
+            "source_number": 15,
+            "arabic": "يَمِيـــنُ رَسُـــولِ اللّٰهِ يُمْــنُ أَحِبَّــةٍ\nوَكَفٌّ تَسُوقُ الْمُعْتَدِينَ إِلَى الرَّدَى",
+            "transliteration": "Yamînu Rasûlillâhi yumnu ahibbatin\nWa kaffun tasûqul mu'tadîna ilâ r-radâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-016",
+            "position": 16,
+            "source_number": 16,
+            "arabic": "أَلاَ يَا رَسُولَ اللّٰهِ صِلْنِي وَأَوْصِلَنْ\nوَكَثِّرْ لِيَ الْخَيْرَاتِ سَيْبًا مُجَـــدَّدَا",
+            "transliteration": "A lâ yâ Rasûlallâhi silnî wa awsilan\nWa kath-thir liyal khayrâti sayban mujaddadâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-017",
+            "position": 17,
+            "source_number": 17,
+            "arabic": "وَتَغْمُرُنِي الْأَنْفَالُ مِــنْ كُـلِّ وِجْهَــةٍ\nفَتُثْمِرَ لِي الْعِرْفَانَ وَالشُّكْـرَ وَالْـهُـدَى",
+            "transliteration": "Wa taghmurunîl anfâlu min kulli wij-hatin\nFa tuthmira lîl 'irfâna wa ch-chukra wal hudâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-018",
+            "position": 18,
+            "source_number": 18,
+            "arabic": "وَإِنْ كَانَ يَرْقَـــى بِالْبَــلاَءِ مُحَبَّــبٌ\nفَبِالشُّكْرِ أَرْقَى فَوْقَهُ شَاكِـــراً يَــدَا",
+            "transliteration": "Wa in kâna yarqâ bil balâ-i muhabbabun\nFa bi ch-chukri arqâ fawqahu châkiran yadâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          },
+          {
+            "id": "livre-716-vers-019",
+            "position": 19,
+            "source_number": 19,
+            "arabic": "صَلاَةٌ وَتَسْلِيمٌ عَلَـــى خَيْـــرِ سَيِّــدٍ\nمَعَ الْآلِ وَالْأَصْحَابِ كُلٌّ قَدِ اهْتَدَى",
+            "transliteration": "Salâtun wa taslîmun 'alâ khayri Sayyidin\nMa'al âli wal as-hâbi kullun qadi-htadâ",
+            "translations": {
+              "fr": null,
+              "en": null
+            },
+            "editorial_status": "to_review"
+          }
+        ]
+      }
+    }
+  ],
+  "statistics": {
+    "sections": 9,
+    "texts": 16,
+    "verses": 290,
+    "fully_populated_verses": 0,
+    "arabic_present": 290,
+    "transliteration_present": 290,
+    "french_present": 0,
+    "english_present": 0
+  }
+}
