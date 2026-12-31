@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {searchKey,searchScore,passageSearch,jumpIndex} from '../lib/search-text.ts';
+assert.equal(searchKey('أَبَى الْقَلْبُ ـ Qâlbu'),'ابي القلب qalbu');
+assert.equal(searchScore('Un très grand amour','amour grand'),40);
+assert.equal(searchScore('amour ardent','amour ardent'),120);
+assert.equal(searchScore('amour','!!!'),0);
+assert.equal(searchScore('amour','amour paix'),0);
+const ps=[{id:'a',label:'Vers 1',arabic:'مِثَالٌ',phonetic:'Mithāl',fr:'Un amour'},{id:'b',label:'Vers 2',arabic:'مِثَالٌ آخر',phonetic:'Mithāl ākhar',fr:'Un autre exemple'}];
+assert.deepEqual(passageSearch(ps,'mithal','phonetic').map(x=>x.p.id),['a','b']);
+assert.deepEqual(passageSearch(ps,'مثال','ar').map(x=>x.p.id),['a','b']);
+assert.equal(passageSearch(ps,'mithal','fr').length,0);
+assert.equal(jumpIndex('٣٤',54),33);assert.equal(jumpIndex('۲',54),1);
+for(const raw of ['0','55','1e1','-1','1.5',''])assert.equal(jumpIndex(raw,54),null);
+console.log('OK recherche classée, arabe, phonétique, filtres et navigation numérique');

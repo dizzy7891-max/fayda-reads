@@ -1,3 +1,4 @@
+import {searchKey} from "./search-text";
 import {editorialDisplay,editorialTitleTranscription} from "./editorial-display";
 import type {PublicBookRow} from "./public-reading";
 import {publicStructure,sectionPath,sectionLabel,type LibrarySection,type Placement} from "./library-structure";
@@ -10,7 +11,7 @@ export function bookTextTitle(row:PublicBookRow){
  });
  return {title:display.arabic||display.title,arabic:!!display.arabic,transcription:transcription!==display.arabic?transcription:undefined};
 }
-export const bookSearchKey=(value:string)=>value.normalize("NFKD").replace(/[\p{M}ـ\p{Cf}]/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+export const bookSearchKey=searchKey;
 export function bookContents(rows:PublicBookRow[],sections:LibrarySection[],placements:Placement[],query:string,selected:string){
  const visible=sections.filter(s=>s.status==="published");
  const byText=new Map(placements.map(p=>[p.corpus_id,p.section_id]));

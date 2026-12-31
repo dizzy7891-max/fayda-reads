@@ -75,3 +75,17 @@ export async function fetchPublicBookIndex(bookId:string){
  const placements=(p as import("./library-structure").Placement[]).filter(n=>n.book_id===bookId);
  return {rows:orderBookTexts(rows,sections,placements),sections,placements};
 }
+
+// Anonymous, paginated public search. Older installations retain the V6 search.
+export type SearchHit={id:string;title:string;author:string;collection:string;book_title:string|null;passage_id:string|null;language:string|null;snippet:string;position?:number|null;score?:number};
+export async function searchPublicLibrary(q:string,field:import("./search-text").SearchField,collection:string,page:number){
+ const db=publicDb();
+ const args={p_query:q.trim(),p_field:field,p_collection:collection.trim(),p_offset:page*20};
+ const result=await db.rpc("fayda_search_library_v103",args);
+ if(!result.error){const rows=(result.data||[]) as SearchHit[];return {hits:rows.slice(0,20),more:rows.length>20&&page<250,legacy:false};}
+ if(!["PGRST202","42883"].includes(result.error.code))throw Error("Recherche indisponible. Réessaie dans quelques instants.");
+ const older=await db.rpc("fayda_search_library_v6",{...args,p_offset:page*25});
+ if(older.error)throw Error("Recherche indisponible. Vérifie la connexion et l’installation SQL.");
+ const hits=(older.data||[]) as SearchHit[];
+ return {hits,more:hits.length>=25&&page<200,legacy:true};
+}

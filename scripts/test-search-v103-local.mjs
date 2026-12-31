@@ -1,0 +1,27 @@
+// Optional local test: npm install --no-save @electric-sql/pglite in a disposable copy.
+import {PGlite} from '@electric-sql/pglite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const db=new PGlite();
+await db.exec(`create role anon; create role authenticated; create schema fayda_removal_private;
+create table public.fayda_heritage(id uuid primary key,title text,author text,collection text,edition jsonb,poem jsonb,protected boolean default false);
+alter table public.fayda_heritage enable row level security;
+create policy public_only on public.fayda_heritage for select to anon,authenticated using(not protected);
+grant select on public.fayda_heritage to anon,authenticated;
+create function fayda_removal_private.visible(text,text,text) returns boolean language sql as $$select $2 <> '00000000-0000-0000-0000-000000000003'$$;
+grant usage on schema fayda_removal_private to anon,authenticated;`);
+await db.exec(readFileSync(new URL('../database/install-search-v10.3.sql',import.meta.url),'utf8'));
+const poem={title_ar:"أَبَى الْقَلْبُ",verses:[{id:"v1",arabic:"أَبَى الْقَلْبُ إِلَّا",transliteration:"Abal qâlbu",translations:{fr:"Un amour ardent"}},{id:"v2",arabic:"القَلْبُ",transliteration:"Qâlbu",translations:{fr:"Amour et paix"}}]};
+for(let i=1;i<=3;i++)await db.query("insert into fayda_heritage values ($1,$2,'Auteur','Recueil','{}',$3,$4)",['00000000-0000-0000-0000-00000000000'+i,'Test '+i,JSON.stringify(poem),i===2]);
+await db.exec('set role anon');
+const get=async(q,f='all')=>(await db.query('select * from fayda_search_library_v103($1,$2) ',[q,f])).rows;
+console.log(await db.query("select fayda_search_key_v103('أَبَى الْقَلْبُ – Qâlbu')"));
+assert.equal((await get('ابى القلب','ar')).length,1);
+assert.equal((await get('qalbu','phonetic')).length,2);
+assert.equal((await get('amour','fr')).length,2);
+assert.equal((await get('!!!')).length,0);
+assert.equal((await get('paix amour','fr'))[0].passage_id,'v2');
+assert.ok((await get('qalbu')).every(x=>x.id.endsWith('1')));
+assert.equal((await get('qalbu','title')).length,1);
+console.log('OK public, retrait, RLS, normalisation, langues et passages multiples');
+await db.close();

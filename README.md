@@ -1,6 +1,6 @@
-# FaydaReads V10.2
+# FaydaReads V10.3
 
-Voir [README-V10.2.md](README-V10.2.md) pour les nouveautés, les décisions éditoriales et la mise à jour.
+Voir [README-V10.3.md](README-V10.3.md) pour les nouveautés, les décisions éditoriales et la mise à jour.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

@@ -1,3 +1,4 @@
+import {searchKey,searchWords} from "./search-text";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {type Edition,safeHttps} from "./books";
 import {editorialDisplay} from "./editorial-display";
@@ -19,7 +20,7 @@ export const title=(w:CatalogueItem)=>w.title_phonetic||w.title_fr||w.title_ar||
 export const author=(w:CatalogueItem)=>w.author_name?.trim()||"Auteur non renseigné";
 export const favoriteKey=(w:CatalogueItem)=>w.source==="legacy"?w.slug:w.source+":"+w.id;
 export const isHeading=(w:CatalogueItem)=>w.source==="legacy"&&!w.community&&/^حرف\s+\S+$/.test(normalize(w.title_ar||""))&&w.verses?.[0]?.count===1;
-export const matches=(w:CatalogueItem,q:string)=>normalize([title(w),w.title_ar,w.title_fr,w.title_en,w.incipit_phonetic,author(w),w.collection,w.sub_collection,w.sub_section,w.synopsis].join(" ")).includes(normalize(q));
+export const matches=(w:CatalogueItem,q:string)=>{const hay=searchKey([title(w),w.title_ar,w.title_fr,w.title_en,w.incipit_phonetic,author(w),w.collection,w.sub_collection,w.sub_section,w.synopsis].join(" "));return searchWords(q).every(word=>hay.includes(word));};
 export function legacyItem(w:Legacy):CatalogueItem{
  const c=BAYE_NIASS_COLLECTIONS.find(c=>c.id===w.collection_id);
  return {...w,source:"legacy",community:w.collection_id==="condisciples",href:"/read/"+encodeURIComponent(w.slug),collection:c?.title_phonetic||w.collection_id||"Non classé"};

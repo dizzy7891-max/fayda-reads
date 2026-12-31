@@ -131,3 +131,19 @@
  .controls .boundaryLink{min-height:48px;padding:8px 4px}
  .controls .boundaryLink span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+
+/* V10.3 — access to a passage without changing completed reading marks */
+.progressInfo .jumpTrigger{display:inline-flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:4px 0;min-height:40px;border:0;background:transparent;color:var(--ink);text-align:start;font:inherit;cursor:pointer}
+.jumpTrigger span{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.jumpForm{display:grid;gap:8px;padding:12px;margin:4px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jumpForm label{font-size:14px;font-weight:600}
+.jumpForm>div{display:flex;gap:8px;align-items:center}
+.jumpForm input{min-width:0;flex:1;width:100%;min-height:44px;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}
+.jumpForm button{min-height:44px;padding:6px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-size:14px}
+.jumpForm button[type=submit]{background:var(--brand);color:var(--on)}
+.jumpForm small{color:var(--ink);font-size:13px}
+.searchResults .resultExcerpt{display:grid;gap:6px;text-align:start;min-width:0;flex:1}
+.resultExcerpt strong{font-size:13px}
+.resultExcerpt>span{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.resultExcerpt>span[lang=ar]{font:22px/1.7 var(--font-amiri),serif;text-align:right}
+.searchResults button>svg{flex-shrink:0}
