@@ -89,3 +89,10 @@ export async function searchPublicLibrary(q:string,field:import("./search-text")
  const hits=(older.data||[]) as SearchHit[];
  return {hits,more:hits.length>=25&&page<200,legacy:true};
 }
+
+// Cheap existence check; only load the published index for genuinely structured books.
+export async function fetchPublicHomeChapterIndex(bookId:string){
+ const r=await publicDb().from("fayda_library_sections").select("id").eq("book_id",bookId).eq("status","published").eq("kind","chapter").is("parent_id",null).limit(1);
+ if(r.error){if(["42P01","PGRST205"].includes(r.error.code))return null;throw r.error;}
+ return r.data?.length?fetchPublicBookIndex(bookId):null;
+}

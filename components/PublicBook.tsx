@@ -25,22 +25,24 @@ function BookCover({title,arabic,author,url}:{title:string;arabic?:string;author
 }
 const readHref=(id:string)=>"/patrimoine?oeuvre="+encodeURIComponent(id);
 const quantity=(n:number)=>n+" texte"+(n===1?"":"s");
-export default function PublicBook({id}:{id:string}){
+export default function PublicBook({id,initialSection=""}:{id:string;initialSection?:string}){
  const [sections,setSections]=useState<LibrarySection[]>([]),[placements,setPlacements]=useState<Placement[]>([]);
  const [rows,setRows]=useState<Row[]>([]),[error,setError]=useState(""),[loading,setLoading]=useState(true);
  const [resume,setResume]=useState<{id:string;passageId:string;title:string}|null>(null);
- const [selected,setSelected]=useState(""),[query,setQuery]=useState("");
+ const [selected,setSelected]=useState(initialSection?"section:"+initialSection:""),[query,setQuery]=useState("");
  useEffect(()=>{let active=true;void(async()=>{
   try{
    const data=await fetchPublicBookIndex(id);
    if(!active)return;
    setRows(data.rows);setSections(data.sections);setPlacements(data.placements);
+   if(initialSection&&!bookContents(data.rows,data.sections,data.placements,"","").counts.has(initialSection))setSelected("");
    const positions=readLocal<Record<string,Position>>(storageKeys.progress,{});
    const last=lastBookPosition(data.rows,positions);
    setResume(last?{id:last.id,passageId:positions["editorial:"+last.id].passageId,title:editorialTitle(last.title)}:null);
   }catch(e){if(active)setError(e instanceof Error?e.message:"Ouvrage indisponible.");}
   finally{if(active)setLoading(false);}
- })();return()=>{active=false;};},[id]);
+ })();return()=>{active=false;};},[id,initialSection]);
+ useEffect(()=>{if(!loading&&initialSection&&!error&&rows.length){const frame=requestAnimationFrame(()=>document.getElementById("sommaire")?.scrollIntoView({block:"start"}));return()=>cancelAnimationFrame(frame);}},[loading,initialSection,error,rows.length]);
  const book=rows[0];
  const {shown,groups,allGroups,counts,titles}=useMemo(()=>bookContents(rows,sections,placements,query,selected),[rows,sections,placements,query,selected]);
  const ordered=useMemo(()=>orderedSections(sections).filter(({section})=>counts.has(section.id)),[sections,counts]);
@@ -67,7 +69,7 @@ export default function PublicBook({id}:{id:string}){
     </div>
     {book.edition.book_reference&&<details className={styles.source}><summary>Source et édition</summary><p>{book.edition.book_reference}</p></details>}
    </section>
-   <section className={styles.contents} aria-labelledby="contents-title">
+   <section id="sommaire" className={styles.contents} aria-labelledby="contents-title">
     <div className={styles.heading}><h2 id="contents-title">Sommaire</h2><span role="status">{quantity(shown.length)}{shown.length!==rows.length?" sur "+rows.length:""}</span></div>
     <div className={styles.filters}>
      <label className={styles.search}><Search size={18} aria-hidden="true"/><input aria-label="Rechercher un titre" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Titre arabe ou phonétique…"/>{query&&<button type="button" aria-label="Effacer la recherche" onClick={()=>setQuery("")}><X size={18}/></button>}</label>
