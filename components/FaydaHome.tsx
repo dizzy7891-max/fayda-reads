@@ -27,6 +27,8 @@ const navigation = [
 type Page = typeof navigation[number]["id"];
 type Draft = { id: string; title: string; category: string; chapters: { title: string; text: string }[]; updated: number };
 type LastRead = { slug: string; title_ar: string; title_phonetic: string; title_fr: string; total_verses: number };
+import HomeDiscovery from "./HomeDiscovery";
+import ReadingStatsConsent from "./ReadingStatsConsent";
 const categories = ["Poésie spirituelle", "Méditation", "Témoignage", "Enseignement", "Récit"];
 import {configured} from "../lib/supabase-config";
 import {loadCatalogue, title, author, matches, sourceLabels, favoriteKey, isHeading, type CatalogueItem as Work} from "../lib/catalogue";
@@ -169,10 +171,6 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
   const filtered=inSub.filter(w=>(!excerptOnly||!!w.excerpt)&&(section==="Tout"||w.sub_section===section)&&(showHeadings||!isHeading(w))&&matches(w,query)).sort((a,b)=>collection!=="Tout"&&subCollection!=="Tout"?(a.edition?.position??1000001)-(b.edition?.position??1000001):0);
   const community=works.filter(isCommunity);
   const heritage=works.filter(w=>w.source==="editorial");
-  const groupedBooks=new Map<string,Work[]>();
-  for(const w of heritage){const id=w.edition?.book_id;if(id)groupedBooks.set(id,[...(groupedBooks.get(id)||[]),w]);}
-  const publishedBooks=[...groupedBooks.entries()].slice(0,6).map(([id,texts])=>({id,texts:[...texts].sort((a,b)=>(a.edition?.position??1000001)-(b.edition?.position??1000001)||a.id.localeCompare(b.id)).slice(0,2)}));
-  const standalone=heritage.filter(w=>!w.edition?.book_id);
   const archives=works.filter(w=>w.source==="legacy"&&!w.community&&!isHeading(w));
   const favoriteWorks=works.filter(w=>favorites.includes(favoriteKey(w)));
   const empty = (message: string) => <div className={styles.empty}>{message}</div>;
@@ -228,10 +226,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
         {ready && lastPosition && <section className={styles.homeShelf}><h2>{tr("Reprendre ma lecture","Continue reading","متابعة القراءة")}</h2><Link className={styles.resume} href={readerPath(lastPosition.id,lastPosition.position.passageId)||"/"}><span className={styles.resumeIcon}><BookOpen size={24}/></span><div><strong>{lastPosition.id.startsWith("editorial:")?editorialDisplay(lastPosition.position.title).title:lastPosition.position.title}</strong><p>{tr("Passage","Passage","المقطع")} {lastPosition.position.index+1} {tr("sur","of","من")} {lastPosition.position.total}</p><progress className={styles.readProgress} aria-label={tr("Position dans le texte","Reading position","موضع القراءة")} value={Math.max(0,Math.min(lastPosition.position.index+1,lastPosition.position.total))} max={Math.max(1,lastPosition.position.total)}/></div><ChevronRight size={20}/></Link></section>}
         {ready && !lastPosition && last && <section className={styles.homeShelf}><h2>{tr("Reprendre ma lecture","Continue reading","متابعة القراءة")}</h2><Link className={styles.resume} href={`/read/${encodeURIComponent(last.slug)}`}><span className={styles.resumeIcon}><BookOpen size={25}/></span><div><strong>{last.title_phonetic || last.title_ar}</strong><p>{last.title_fr} · {last.total_verses} vers</p></div><ChevronRight size={21}/></Link></section>}
         {loading&&!works.length&&skeleton}
-        {!!heritage.length&&<section className={styles.homeShelf}><div className={styles.sectionHead}><h2>{tr("Le patrimoine de la Fayḍa","The heritage of the Fayḍa","تراث الفيضة")}</h2><Link className={styles.textLink} href="/bibliotheque-patrimoine">{tr("Tout voir","See all","عرض الكل")} <ChevronRight size={16}/></Link></div>
-          <div className={styles.heritageGroups}>{publishedBooks.map(({id,texts})=><section className={styles.heritageGroup} key={id}><h3 dir="auto">{texts[0].edition?.book_title||texts[0].collection}</h3><div className={styles.heritagePair}>{texts.map(tile)}</div><Link className={styles.secondary+" "+styles.viewBook} href={"/ouvrage/"+encodeURIComponent(id)}>{tr("Voir l’ouvrage","View the book","عرض الكتاب")} <ChevronRight size={16}/></Link></section>)}</div>
-          {!!standalone.length&&<HomeRail label={tr("Œuvres indépendantes","Standalone works","المؤلفات المستقلة")}>{standalone.slice(0,6).map(tile)}</HomeRail>}
-        </section>}
+        <HomeDiscovery items={works}/>
         {!!archives.length&&rail(tr("Archives du patrimoine","Heritage archives","أرشيف التراث"),archives,"Archives")}
         {!!community.length&&rail(tr("Plumes de la Fayḍa","Voices in writing","أقلام الفيضة"),community,"Communauté")}
         <section className={styles.homeShelf}><h2>{tr("Les voix de la Fayḍa","Voices of the Fayḍa","أصوات الفيضة")}</h2><Link className={styles.resume} href="/audio"><span className={styles.resumeIcon}><Headphones size={23}/></span><div><strong>{tr("Zikr et récitations","Zikr and recitations","ذكر وتلاوات")}</strong></div><ChevronRight size={20}/></Link></section>
@@ -267,7 +262,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
       {page === "profile" && <><div className={styles.pageHeading}><h1>{tr("Mon profil","My profile","ملفي الشخصي")}</h1></div>
       <div className={styles.panel}>{user?<div className={styles.profileLine}><span className={styles.resumeIcon}><UserRound size={28}/></span><div><strong>{publicIdentity?.id===user.id?publicIdentity.name:tr("Mon compte","My account","حسابي")}</strong><p className={styles.muted}>{user.email}</p>{editorialRole&&<small>{editorialRole==="admin"?"Administrateur":"Équipe éditoriale"}</small>}</div></div>:<><h2>{tr("Se connecter","Sign in","تسجيل الدخول")}</h2><PasswordAuth/></>}</div>
       <section className={styles.profileMenu}><h2>{tr("Mon espace","My space","مساحتي")}</h2>{user&&<Link href="/communaute?onglet=profile"><UserRound size={19}/>{tr("Mon profil auteur","My author profile","ملفي كمؤلف")}<ChevronRight size={16}/></Link>}<button onClick={()=>navigate("library")}><Bookmark size={19}/>{tr("Ma bibliothèque","My library","مكتبتي")}<ChevronRight size={16}/></button><Link href="/apprendre"><BookOpen size={19}/>{t.study}<ChevronRight size={16}/></Link><Link href="/synchronisation"><LibraryBig size={19}/>{tr("Synchronisation","Sync","المزامنة")}<ChevronRight size={16}/></Link></section>
-      <section className={styles.profileMenu}><h2>{tr("Paramètres","Settings","الإعدادات")}</h2>{user&&<Link href="/securite"><ShieldCheck size={19}/>{tr("Sécurité du compte","Account security","أمان الحساب")}<ChevronRight size={16}/></Link>}<Link href="/aide"><BookOpen size={19}/>{tr("Centre d’aide","Help centre","مركز المساعدة")}<ChevronRight size={16}/></Link></section><MobileSettings/>
+      <section className={styles.profileMenu}><h2>{tr("Paramètres","Settings","الإعدادات")}</h2>{user&&<Link href="/securite"><ShieldCheck size={19}/>{tr("Sécurité du compte","Account security","أمان الحساب")}<ChevronRight size={16}/></Link>}<Link href="/aide"><BookOpen size={19}/>{tr("Centre d’aide","Help centre","مركز المساعدة")}<ChevronRight size={16}/></Link></section><MobileSettings/>{user&&<ReadingStatsConsent key={user.id} userId={user.id}/>}
       {editorialRole&&<Link href="/admin" className={styles.primary+" "+styles.adminEntry}><ShieldCheck size={19}/>{editorialRole==="admin"?"Tableau de bord administrateur":"Espace éditorial"}<ChevronRight size={16}/></Link>}
       <div className={styles.panel}><h2>{tr("Sur cet appareil","On this device","على هذا الجهاز")}</h2><p>{favorites.length} favori(s) · {drafts.length} brouillon(s)</p></div>{user&&<button className={styles.secondary+" "+styles.logout} onClick={logout} disabled={authBusy}><LogOut size={17}/>{tr("Déconnexion","Sign out","تسجيل الخروج")}</button>}</>}
 
