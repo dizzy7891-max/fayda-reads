@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {editorialTitleTranscription} from "../lib/editorial-display.ts";
+import {readFileSync} from "node:fs";
+const synthetic={verses:[{arabic:"مِثَالٌ\nثَانٍ",transliteration:"Mithāl\nThānī"}]};
+assert.equal(editorialTitleTranscription("مثال",synthetic),"Mithāl");
+assert.equal(editorialTitleTranscription("عنوان آخر",synthetic),undefined);
+assert.equal(editorialTitleTranscription("روح الأدب (1–10)",synthetic),"Rûḥ al-Adab");
+assert.equal(editorialTitleTranscription("Titre latin",synthetic),undefined);
+assert.equal(editorialTitleTranscription("مِثَالٌ",{...synthetic,incipit_ar:"مثال",incipit_transliteration:"Mithāl vérifié"}),"Mithāl vérifié");
+assert.equal(editorialTitleTranscription("مثال",{verses:[]}),undefined);
+const corpus=JSON.parse(readFileSync(new URL("../imports/corpus-diwan.json",import.meta.url)));
+const taysir=corpus.poems.filter(p=>/^livre-1[0-9][0-9]$/.test(p.id));
+assert.ok(taysir.length>=28);
+for(const p of taysir.slice(0,28))assert.ok(editorialTitleTranscription(p.incipit_ar,p),p.id);
+console.log("V9.9.5 : transcription sourcée, 28 titres de Taysīr, absence de transcription inventée.");

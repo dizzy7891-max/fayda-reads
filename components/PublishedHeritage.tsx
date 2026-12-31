@@ -1,22 +1,64 @@
 "use client";
-import {useEffect,useState,useMemo} from "react";
+import {useEffect,useState,useMemo,useRef} from "react";
 import Link from "./SmartLink";
 import {BookOpen,ArrowLeft,Search} from "lucide-react";
-import {editorialDisplay} from "../lib/editorial-display";
-import ReadingStudio from "./ReadingStudio";
+import {editorialDisplay,editorialTitleTranscription} from "../lib/editorial-display";
+import ReadingStudio,{type ReaderContext} from "./ReadingStudio";
 import {editorialBook,type CorpusPoem} from "../lib/editorial";
 import {fetchPublicEditorial} from "../lib/public-reading";
 import {type Edition} from "../lib/books";
+import {type LibrarySection} from "../lib/library-structure";
 import styles from "./AdminConsole.module.css";
 type Entry={id:string;title:string;author:string;collection:string;poem:CorpusPoem;edition?:Edition};
 type Summary=Omit<Entry,"poem">;
 export default function PublishedHeritage(){
  const [rows,setRows]=useState<Summary[]>([]),[item,setItem]=useState<Entry|null>(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[query,setQuery]=useState(""),[filter,setFilter]=useState("Tous");
  const [format,setFormat]=useState<"verse"|"prose"|"tafsir"|"travel">("verse");
+ const [section,setSection]=useState<Pick<LibrarySection,"title"|"title_ar"|"kind"|"source_reference">|null>(null);
+ const request=useRef(0);
  const book=useMemo(()=>item?editorialBook(item):null,[item]);
  useEffect(()=>{let active=true;void (async()=>{try{const {getSupabase}=await import("../lib/supabase");const supabase=getSupabase();const r=await supabase.from("fayda_heritage").select("id,title,author,collection").order("collection").order("title").limit(1000);if(r.error)throw Error("Le nouveau catalogue n’est pas installé ou est indisponible.");if(active)setRows(r.data);}catch(e){if(active)setError(e instanceof Error?e.message:"Catalogue indisponible.");}finally{if(active)setLoading(false);}})();return()=>{active=false;};},[]);
- async function select(id:string,passage?:string|null,revision=false){setLoading(true);setError("");try{const {getSupabase}=await import("../lib/supabase");const supabase=getSupabase();let r=await supabase.from("fayda_heritage").select("id,title,author,collection,poem,edition").eq("id",id).single();if(r.error?.code==="42703")r=await supabase.from("fayda_heritage").select("id,title,author,collection,poem").eq("id",id).single() as typeof r;if(r.error||!r.data)throw Error("Cette œuvre n’est pas disponible.");const entry=r.data as Entry;const params=new URLSearchParams({oeuvre:id});if(passage&&entry.poem.verses.some(v=>v.id===passage))params.set("passage",passage);if(revision)params.set("revision","1");history.replaceState(null,"","/patrimoine?"+params.toString());setItem(entry);setFormat("verse");void (async()=>{const placement=await supabase.from("fayda_library_placements").select("section_id").eq("corpus_id",id).maybeSingle();if(placement.data){const node=await supabase.from("fayda_library_sections").select("kind").eq("id",placement.data.section_id).eq("status","published").maybeSingle();if(node.data?.kind==="surah")setFormat("tafsir");else if(node.data?.kind==="stage")setFormat("travel");}})().catch(()=>{});}catch(e){setError(e instanceof Error?e.message:"Œuvre indisponible.");}finally{setLoading(false);}}
+ async function select(id:string,passage?:string|null,revision=false){
+  const current=++request.current;
+  setLoading(true);setError("");
+  try{
+   const {getSupabase}=await import("../lib/supabase");const supabase=getSupabase();
+   let r=await supabase.from("fayda_heritage").select("id,title,author,collection,poem,edition").eq("id",id).single();
+   if(r.error?.code==="42703")r=await supabase.from("fayda_heritage").select("id,title,author,collection,poem").eq("id",id).single() as typeof r;
+   if(r.error||!r.data)throw Error("Cette œuvre n’est pas disponible.");
+   if(current!==request.current)return;
+   const entry=r.data as Entry;
+   const params=new URLSearchParams({oeuvre:id});
+   if(passage&&entry.poem.verses.some(v=>v.id===passage))params.set("passage",passage);
+   if(revision)params.set("revision","1");
+   history.replaceState(null,"","/patrimoine?"+params.toString());
+   let node:typeof section=null;
+   if(entry.edition?.book_id){
+    try{
+     const placement=await supabase.from("fayda_library_placements").select("section_id").eq("corpus_id",id).eq("book_id",entry.edition.book_id).maybeSingle();
+     if(placement.data){
+      const result=await supabase.from("fayda_library_sections").select("title,title_ar,kind,source_reference").eq("id",placement.data.section_id).eq("book_id",entry.edition.book_id).eq("status","published").maybeSingle();
+      if(!result.error&&result.data)node=result.data as typeof section;
+     }
+    }catch{/* Legacy editions remain readable without a structured placement. */}
+   }
+   if(current!==request.current)return;
+   setSection(node);setItem(entry);setFormat(node?.kind==="surah"?"tafsir":node?.kind==="stage"?"travel":"verse");
+  }catch(e){if(current===request.current)setError(e instanceof Error?e.message:"Œuvre indisponible.");}
+  finally{if(current===request.current)setLoading(false);}
+ }
+ const readerContext:ReaderContext|undefined=item?{
+  titleArabic:editorialDisplay(item.title).arabic,
+  titleTranscription:editorialTitleTranscription(item.title,item.poem),
+  bookTitle:item.edition?.book_title,
+  chapter:section?.title||[item.edition?.chapter,item.edition?.section].filter(Boolean).join(" · "),
+  chapterArabic:section?.title_ar,
+  collection:item.collection,
+  sourceReference:item.edition?.source_reference,
+  bookReference:item.edition?.book_reference,
+  sectionReference:section?.source_reference
+ }:undefined;
  useEffect(()=>{const t=setTimeout(()=>{const params=new URLSearchParams(location.search);const id=params.get("oeuvre");if(id)void select(id,params.get("passage"),params.get("revision")==="1");},0);return()=>clearTimeout(t);},[]);
  const collections=["Tous",...new Set(rows.map(r=>r.collection))];
- return <main className={styles.root}><header className={styles.header}><Link href="/" className={styles.brand}><span className="fayda-mark" aria-hidden="true"/>FaydaReads</Link><Link href="/" className={styles.link}><ArrowLeft size={16}/> Bibliothèque</Link></header>{item&&book?<><Link className={styles.secondary} href="/bibliotheque-patrimoine">Retour aux recueils</Link>{item.edition?.book_id&&<section className={styles.panel}><h2 dir="auto"><Link href={"/ouvrage/"+encodeURIComponent(item.edition.book_id)}>{item.edition.book_title}</Link></h2><p>{[item.edition.chapter,item.edition.section].filter(Boolean).join(" · ")} · Texte {item.edition.position}</p><p>Source : {item.edition.source_reference||item.edition.book_reference}</p></section>}<ReadingStudio key={book.id} book={book} displayFormat={format} onDisplayFormatChange={setFormat} publicBook={()=>fetchPublicEditorial(item.id)}/></>:<><h1>Le patrimoine de la Fayḍa</h1><p>Les textes publiés sous la responsabilité de l’administrateur principal.</p><div className={styles.filters}><label><Search size={16}/> Recherche<input value={query} onChange={e=>setQuery(e.target.value)}/></label><label>Recueil<select value={filter} onChange={e=>setFilter(e.target.value)}>{collections.map(c=><option key={c}>{c}</option>)}</select></label></div>{error?<p role="alert" className={styles.error}>{error}</p>:loading?<p>Chargement…</p>:<section className={styles.panel}>{rows.filter(r=>(filter==="Tous"||r.collection===filter)&&[r.title,editorialDisplay(r.title).title,r.author,r.collection].join(" ").toLowerCase().includes(query.toLowerCase())).map(r=><button className={styles.row} key={r.id} onClick={()=>void select(r.id)}><BookOpen size={19}/><strong dir="auto">{editorialDisplay(r.title).title}</strong><span>{editorialDisplay(r.title,r.author).author} · {r.collection}{editorialDisplay(r.title).excerpt&&" · Extrait"}</span></button>)}{!rows.length&&<p>Aucune œuvre publiée dans ce nouveau catalogue pour le moment.</p>}</section>}<Link className={styles.link} href="/catalogue">Catalogue complet</Link></>}</main>;
+ return <main className={styles.root+(item&&book?" "+styles.heritageReaderRoot:"")}><header className={styles.header}><Link href="/" className={styles.brand}><span className="fayda-mark" aria-hidden="true"/>FaydaReads</Link><Link href={item?item.edition?.book_id?"/ouvrage/"+encodeURIComponent(item.edition.book_id):"/bibliotheque-patrimoine":"/"} className={styles.link}><ArrowLeft size={16}/> {item?item.edition?.book_id?"Retour au sommaire":"Retour au patrimoine":"Bibliothèque"}</Link></header>{item&&book?<ReadingStudio key={book.id} book={book} context={readerContext} displayFormat={format} onDisplayFormatChange={setFormat} publicBook={()=>fetchPublicEditorial(item.id)}/>:<><h1>Le patrimoine de la Fayḍa</h1><p>Les textes publiés sous la responsabilité de l’administrateur principal.</p><div className={styles.filters}><label><Search size={16}/> Recherche<input value={query} onChange={e=>setQuery(e.target.value)}/></label><label>Recueil<select value={filter} onChange={e=>setFilter(e.target.value)}>{collections.map(c=><option key={c}>{c}</option>)}</select></label></div>{error?<p role="alert" className={styles.error}>{error}</p>:loading?<p>Chargement…</p>:<section className={styles.panel}>{rows.filter(r=>(filter==="Tous"||r.collection===filter)&&[r.title,editorialDisplay(r.title).title,r.author,r.collection].join(" ").toLowerCase().includes(query.toLowerCase())).map(r=><button className={styles.row} key={r.id} onClick={()=>void select(r.id)}><BookOpen size={19}/><strong dir="auto">{editorialDisplay(r.title).title}</strong><span>{editorialDisplay(r.title,r.author).author} · {r.collection}{editorialDisplay(r.title).excerpt&&" · Extrait"}</span></button>)}{!rows.length&&<p>Aucune œuvre publiée dans ce nouveau catalogue pour le moment.</p>}</section>}<Link className={styles.link} href="/catalogue">Catalogue complet</Link></>}</main>;
 }

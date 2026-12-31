@@ -24,3 +24,21 @@ export function editorialDisplay(rawTitle:string,author?:string|null){
   author:author?.trim().replace(/^Cheikh Ibrahima Niass \(RTA$/u,"Cheikh Ibrahima Niass (RTA)")||undefined
  };
 }
+
+// A title transliteration must come from the matching source, never be generated.
+const arabicKey=(s:string)=>s.normalize("NFKD").replace(/[\p{M}ـ\p{P}\p{Z}\p{Cf}]/gu,"");
+export function editorialTitleTranscription(rawTitle:string,poem:{incipit_ar?:unknown;incipit_transliteration?:unknown;verses:{arabic:string;transliteration?:string|null}[]}){
+ const display=editorialDisplay(rawTitle);
+ if(display.latin)return display.latin;
+ if(!display.arabic)return undefined;
+ const title=arabicKey(display.arabic);
+ const firstLine=(value:string)=>value.split(/\r?\n/u).find(x=>x.trim())?.trim();
+ const matches=(value:unknown)=>typeof value==="string"&&!!title&&arabicKey(value)===title;
+ if(matches(poem.incipit_ar)&&typeof poem.incipit_transliteration==="string"){
+  const latin=firstLine(poem.incipit_transliteration);
+  if(latin)return latin;
+ }
+ const first=poem.verses[0];
+ if(first?.transliteration&&matches(firstLine(first.arabic)))return firstLine(first.transliteration);
+ return undefined;
+}

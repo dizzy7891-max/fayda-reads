@@ -95,3 +95,24 @@
 
 .titleArabic{font-family:var(--font-amiri),serif;font-size:clamp(24px,5vw,36px);line-height:1.5;margin:4px 0;text-align:start}
 .excerptLabel{font-size:13px;font-weight:600;margin:6px 0;color:inherit}
+
+/* V9.9.5 — compact contextual reader: title first, source on demand. */
+.titleBlock{width:100%;min-width:0}
+.shell[data-compact-header=true] .titleBlock :is(.bookContext,.chapterContext,.sub,.titleTranscription,.excerptLabel){margin:3px 0;line-height:1.4}
+.bookContext{font-size:13px;color:var(--muted);font-weight:600}
+.chapterContext{font-size:13px;color:var(--brand);font-weight:650}
+.shell[data-compact-header=true] .titleBlock h1{margin:7px 0 3px;font-size:clamp(24px,4vw,34px);line-height:1.35}
+.shell[data-compact-header=true] .titleBlock h1[lang=ar]{font-family:var(--font-amiri),serif;letter-spacing:normal;text-align:start}
+.titleTranscription{font-size:15px;font-weight:500;color:var(--ink);font-style:italic}
+.sourceDetails{border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--bg);overflow-wrap:anywhere}
+.sourceDetails summary{cursor:pointer;font-size:14px;font-weight:650;min-height:24px}
+.sourceDetails p{font-size:13px;line-height:1.5!important;margin:8px 0!important}
+.shell[data-compact-header=true] .readerActions{margin:10px 0 6px}
+.shell[data-compact-header=true] .progress{margin:6px 0;padding:7px 0}
+.shell[data-compact-header=true] .languages{margin:7px 0 10px}
+.shell[data-focus=true] .titleBlock :is(.bookContext,.chapterContext,.sub,.titleTranscription){display:none}
+@media(max-width:700px){
+ .shell[data-compact-header=true]{margin-top:4px;padding-top:8px}
+ .shell[data-compact-header=true] .titleBlock h1{font-size:clamp(21px,5.5vw,27px)}
+ .shell[data-compact-header=true] .titleBlock .titleTranscription{font-size:14px}
+}
