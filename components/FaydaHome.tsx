@@ -121,7 +121,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
       setLoading(true);setError("");
       try{
         const {getSupabase}=await import("../lib/supabase");
-        const result=await loadCatalogue(getSupabase(),requestLimit||undefined);
+        const result=await loadCatalogue(getSupabase(),requestLimit||undefined,requestLimit===18);
         if(stopped)return;
         setWorks(result.items);setLoadedScope(requestLimit);
         if(result.errors.length)setError("Sources indisponibles : "+result.errors.join(", ")+". Les autres textes restent accessibles.");
@@ -169,7 +169,10 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
   const filtered=inSub.filter(w=>(!excerptOnly||!!w.excerpt)&&(section==="Tout"||w.sub_section===section)&&(showHeadings||!isHeading(w))&&matches(w,query)).sort((a,b)=>collection!=="Tout"&&subCollection!=="Tout"?(a.edition?.position??1000001)-(b.edition?.position??1000001):0);
   const community=works.filter(isCommunity);
   const heritage=works.filter(w=>w.source==="editorial");
-  const publishedBooks=[...new Map(heritage.filter(w=>w.edition?.book_id).map(w=>[w.edition!.book_id!,w])).values()];
+  const groupedBooks=new Map<string,Work[]>();
+  for(const w of heritage){const id=w.edition?.book_id;if(id)groupedBooks.set(id,[...(groupedBooks.get(id)||[]),w]);}
+  const publishedBooks=[...groupedBooks.entries()].slice(0,6).map(([id,texts])=>({id,texts:[...texts].sort((a,b)=>(a.edition?.position??1000001)-(b.edition?.position??1000001)||a.id.localeCompare(b.id)).slice(0,2)}));
+  const standalone=heritage.filter(w=>!w.edition?.book_id);
   const archives=works.filter(w=>w.source==="legacy"&&!w.community&&!isHeading(w));
   const favoriteWorks=works.filter(w=>favorites.includes(favoriteKey(w)));
   const empty = (message: string) => <div className={styles.empty}>{message}</div>;
@@ -180,7 +183,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
           <CoverArt key={w.cover_url} url={w.cover_url} enabled={mobile.ready&&!mobile.dataSaver}/>
           <span className={styles.coverKind}>{w.excerpt?tr("Extrait","Excerpt","مقتطف"):tr(sourceLabels[w.source],w.source==="legacy"?"Archive":w.source==="editorial"?"Heritage":"Community",w.source==="legacy"?"أرشيف":w.source==="editorial"?"تراث":"مجتمع")}</span>
           {w.title_ar && <span lang="ar" dir="rtl" className={styles.arabic}>{w.title_ar}</span>}
-          {(!w.title_ar||w.title_ar!==title(w))&&<span className={styles.coverTitle}>{title(w)}</span>}
+          {(w.title_phonetic||w.incipit_phonetic||!w.title_ar||w.title_ar!==title(w))&&<span className={styles.coverTitle} lang={w.title_phonetic||w.incipit_phonetic?"ar-Latn":undefined} dir="auto">{w.title_phonetic||w.incipit_phonetic||title(w)}</span>}
           {w.source==="editorial"&&<span className={styles.coverAuthor}>{author(w)}</span>}
           {w.excerpt&&<span className={styles.coverRange}>{tr("Vers","Verses","الأبيات")} {w.excerpt.start}–{w.excerpt.end}</span>}
         </div>
@@ -225,8 +228,10 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
         {ready && lastPosition && <section className={styles.homeShelf}><h2>{tr("Reprendre ma lecture","Continue reading","متابعة القراءة")}</h2><Link className={styles.resume} href={readerPath(lastPosition.id,lastPosition.position.passageId)||"/"}><span className={styles.resumeIcon}><BookOpen size={24}/></span><div><strong>{lastPosition.id.startsWith("editorial:")?editorialDisplay(lastPosition.position.title).title:lastPosition.position.title}</strong><p>{tr("Passage","Passage","المقطع")} {lastPosition.position.index+1} {tr("sur","of","من")} {lastPosition.position.total}</p><progress className={styles.readProgress} aria-label={tr("Position dans le texte","Reading position","موضع القراءة")} value={Math.max(0,Math.min(lastPosition.position.index+1,lastPosition.position.total))} max={Math.max(1,lastPosition.position.total)}/></div><ChevronRight size={20}/></Link></section>}
         {ready && !lastPosition && last && <section className={styles.homeShelf}><h2>{tr("Reprendre ma lecture","Continue reading","متابعة القراءة")}</h2><Link className={styles.resume} href={`/read/${encodeURIComponent(last.slug)}`}><span className={styles.resumeIcon}><BookOpen size={25}/></span><div><strong>{last.title_phonetic || last.title_ar}</strong><p>{last.title_fr} · {last.total_verses} vers</p></div><ChevronRight size={21}/></Link></section>}
         {loading&&!works.length&&skeleton}
-        {!!heritage.length&&rail(tr("Le patrimoine de la Fayḍa","The heritage of the Fayḍa","تراث الفيضة"),heritage,"Patrimoine validé")}
-        {!!publishedBooks.length&&<section className={styles.homeShelf}><div className={styles.sectionHead}><h2>{tr("Recueils et ouvrages","Collections and books","الدواوين والمؤلفات")}</h2><Link className={styles.textLink} href="/bibliotheque-patrimoine">{tr("Tout voir","See all","عرض الكل")} <ChevronRight size={16}/></Link></div><HomeRail label={tr("Recueils et ouvrages","Collections and books","الدواوين والمؤلفات")}>{publishedBooks.slice(0,6).map(w=><article className={styles.book} key={w.edition!.book_id}><Link className={styles.bookLink} href={"/ouvrage/"+encodeURIComponent(w.edition!.book_id!)}><div className={`${styles.cover} ${styles["cover"+brandCover(w.source,w.cover_style,w.edition?.book_id||w.id)]}`} data-source={w.source}><CoverArt key={w.cover_url} url={w.cover_url} enabled={mobile.ready&&!mobile.dataSaver}/><span className={styles.arabic} dir="rtl">{w.edition?.book_title_ar}</span><span className={styles.coverTitle} dir="auto">{w.edition?.book_title}</span></div><h3>{w.edition?.book_title}</h3><p>{author(w)}</p></Link></article>)}</HomeRail></section>}
+        {!!heritage.length&&<section className={styles.homeShelf}><div className={styles.sectionHead}><h2>{tr("Le patrimoine de la Fayḍa","The heritage of the Fayḍa","تراث الفيضة")}</h2><Link className={styles.textLink} href="/bibliotheque-patrimoine">{tr("Tout voir","See all","عرض الكل")} <ChevronRight size={16}/></Link></div>
+          <div className={styles.heritageGroups}>{publishedBooks.map(({id,texts})=><section className={styles.heritageGroup} key={id}><h3 dir="auto">{texts[0].edition?.book_title||texts[0].collection}</h3><div className={styles.heritagePair}>{texts.map(tile)}</div><Link className={styles.secondary+" "+styles.viewBook} href={"/ouvrage/"+encodeURIComponent(id)}>{tr("Voir l’ouvrage","View the book","عرض الكتاب")} <ChevronRight size={16}/></Link></section>)}</div>
+          {!!standalone.length&&<HomeRail label={tr("Œuvres indépendantes","Standalone works","المؤلفات المستقلة")}>{standalone.slice(0,6).map(tile)}</HomeRail>}
+        </section>}
         {!!archives.length&&rail(tr("Archives du patrimoine","Heritage archives","أرشيف التراث"),archives,"Archives")}
         {!!community.length&&rail(tr("Plumes de la Fayḍa","Voices in writing","أقلام الفيضة"),community,"Communauté")}
         <section className={styles.homeShelf}><h2>{tr("Les voix de la Fayḍa","Voices of the Fayḍa","أصوات الفيضة")}</h2><Link className={styles.resume} href="/audio"><span className={styles.resumeIcon}><Headphones size={23}/></span><div><strong>{tr("Zikr et récitations","Zikr and recitations","ذكر وتلاوات")}</strong></div><ChevronRight size={20}/></Link></section>

@@ -6,12 +6,12 @@ import { BAYE_NIASS_COLLECTIONS } from "../data/collections";
 export type Source = "legacy" | "editorial" | "community";
 export type CatalogueItem = {
   id:string; slug:string; source:Source; community:boolean; href:string;
-  title_ar?:string|null; title_phonetic?:string|null; title_fr?:string|null; title_en?:string|null;
+  title_ar?:string|null; title_phonetic?:string|null; title_fr?:string|null; title_en?:string|null; incipit_phonetic?:string;
   author_name?:string|null; collection:string; sub_collection?:string|null; sub_section?:string|null;
   excerpt?:{start:number;end:number}; edition?:Edition; cover_url?:string; cover_style?:string; verses?:{count:number}[]; language?:string; synopsis?:string;
 };
 type Legacy = Omit<CatalogueItem,"source"|"community"|"href"|"collection"> & {collection_id?:string|null};
-type Editorial = {id:string;title:string;author:string;collection:string;edition?:Edition};
+type Editorial = {id:string;title:string;author:string;collection:string;edition?:Edition;incipit?:string|null;incipit_ar?:string|null};
 type Story = {id:string;cover_style?:string;title:string;category:string;language:string;synopsis:string;author:{display_name:string}|null};
 export const sourceLabels:Record<Source,string>={legacy:"Archive",editorial:"Patrimoine",community:"Communauté"};
 export const normalize=(s:string)=>s.normalize("NFD").replace(/\p{M}/gu,"").replace(/ـ/g,"").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
@@ -19,17 +19,17 @@ export const title=(w:CatalogueItem)=>w.title_phonetic||w.title_fr||w.title_ar||
 export const author=(w:CatalogueItem)=>w.author_name?.trim()||"Auteur non renseigné";
 export const favoriteKey=(w:CatalogueItem)=>w.source==="legacy"?w.slug:w.source+":"+w.id;
 export const isHeading=(w:CatalogueItem)=>w.source==="legacy"&&!w.community&&/^حرف\s+\S+$/.test(normalize(w.title_ar||""))&&w.verses?.[0]?.count===1;
-export const matches=(w:CatalogueItem,q:string)=>normalize([title(w),w.title_ar,w.title_fr,w.title_en,author(w),w.collection,w.sub_collection,w.sub_section,w.synopsis].join(" ")).includes(normalize(q));
+export const matches=(w:CatalogueItem,q:string)=>normalize([title(w),w.title_ar,w.title_fr,w.title_en,w.incipit_phonetic,author(w),w.collection,w.sub_collection,w.sub_section,w.synopsis].join(" ")).includes(normalize(q));
 export function legacyItem(w:Legacy):CatalogueItem{
  const c=BAYE_NIASS_COLLECTIONS.find(c=>c.id===w.collection_id);
  return {...w,source:"legacy",community:w.collection_id==="condisciples",href:"/read/"+encodeURIComponent(w.slug),collection:c?.title_phonetic||w.collection_id||"Non classé"};
 }
-export function editorialItem(w:Editorial):CatalogueItem{const d=editorialDisplay(w.title,w.author);return {id:w.id,slug:w.id,source:"editorial",community:false,href:"/patrimoine?oeuvre="+encodeURIComponent(w.id),title_ar:d.arabic||undefined,title_phonetic:d.latin,title_fr:d.latin?undefined:d.title,author_name:d.author,excerpt:d.excerpt,collection:w.collection||"Non classé",edition:w.edition,cover_url:safeHttps(w.edition?.cover_url),sub_collection:w.edition?.book_title,sub_section:[w.edition?.chapter,w.edition?.section].filter(Boolean).join(" · ")||null};}
+export function editorialItem(w:Editorial):CatalogueItem{const d=editorialDisplay(w.title,w.author);const incipit=w.incipit?.split(/\r?\n/)[0]?.trim()||undefined;const matched=!!d.arabic&&normalize(d.arabic)===normalize(w.incipit_ar?.split(/\r?\n/)[0]||"");return {id:w.id,slug:w.id,source:"editorial",community:false,href:"/patrimoine?oeuvre="+encodeURIComponent(w.id),title_ar:d.arabic||undefined,title_phonetic:d.latin||(matched?incipit:undefined),incipit_phonetic:!d.latin&&w.edition?.book_id?incipit:undefined,title_fr:d.latin?undefined:d.title,author_name:d.author,excerpt:d.excerpt,collection:w.collection||"Non classé",edition:w.edition,cover_url:safeHttps(w.edition?.cover_url),sub_collection:w.edition?.book_title,sub_section:[w.edition?.chapter,w.edition?.section].filter(Boolean).join(" · ")||null};}
 export function communityItem(w:Story):CatalogueItem{return {id:w.id,slug:w.id,source:"community",community:true,href:"/communaute?oeuvre="+encodeURIComponent(w.id),title_fr:w.title,author_name:w.author?.display_name,collection:w.category||"Non classé",language:w.language,synopsis:w.synopsis,cover_style:w.cover_style};}
-export async function loadCatalogue(db:SupabaseClient,sampleLimit?:number){
+export async function loadCatalogue(db:SupabaseClient,sampleLimit?:number,homePreview=false){
  const requests=await Promise.allSettled([
   readPages<Legacy>(async(a,b)=>await db.from("works").select("*,verses(count)").order("created_at",{ascending:false}).order("id").range(a,b),sampleLimit),
-  readPages<Editorial>(async(a,b)=>{const r=await db.from("fayda_heritage").select("id,title,author,collection,edition").order("collection").order("title").order("id").range(a,b);if(r.error?.code==="42703")return await db.from("fayda_heritage").select("id,title,author,collection").order("collection").order("title").order("id").range(a,b);return r;},sampleLimit),
+  readPages<Editorial>(async(a,b)=>{if(homePreview){const h=await db.rpc("fayda_home_heritage_v994");if(!h.error)return {data:a===0?h.data:[],error:null};}const r=await db.from("fayda_heritage").select("id,title,author,collection,edition,incipit:poem->verses->0->>transliteration,incipit_ar:poem->verses->0->>arabic").order("collection").order("title").order("id").range(a,b);if(r.error?.code==="42703")return await db.from("fayda_heritage").select("id,title,author,collection").order("collection").order("title").order("id").range(a,b);return r;},sampleLimit),
   readPages<Story>(async(a,b)=>await db.from("fayda_stories").select("id,title,category,language,synopsis,cover_style,author:fayda_profiles!fayda_stories_author_id_fkey(display_name)").eq("status","published").order("published_at",{ascending:false}).order("id").range(a,b),sampleLimit),
  ]);
  const items:CatalogueItem[]=[],errors:string[]=[];
