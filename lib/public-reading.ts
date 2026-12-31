@@ -46,13 +46,13 @@ export async function searchDocuments(q:string,field:import("./documentary").Fie
 }
 
 // Only public records, anonymous even when the reader is an administrator.
-export type PublicBookRow={id:string;title:string;author:string;collection:string;edition:import("./books").Edition};
+export type PublicBookRow={id:string;title:string;author:string;collection:string;edition:import("./books").Edition;incipit_ar?:string|null;incipit_transliteration?:string|null;first_arabic?:string|null;first_phonetic?:string|null};
 export async function fetchPublicBookIndex(bookId:string){
  const db=publicDb();
  const {sectionColumns,orderBookTexts}=await import("./library-structure");
  const rows:PublicBookRow[]=[];
  for(let offset=0;;offset+=200){
-  const r=await db.from("fayda_heritage").select("id,title,author,collection,edition").eq("edition->>book_id",bookId).order("id").range(offset,offset+199);
+  const r=await db.from("fayda_heritage").select("id,title,author,collection,edition,incipit_ar:poem->>incipit_ar,incipit_transliteration:poem->>incipit_transliteration,first_arabic:poem->verses->0->>arabic,first_phonetic:poem->verses->0->>transliteration").eq("edition->>book_id",bookId).order("id").range(offset,offset+199);
   if(r.error||!r.data)throw Error("Sommaire indisponible.");
   rows.push(...(r.data as PublicBookRow[]).filter(row=>row.edition?.book_id===bookId));
   if(r.data.length<200)break;
