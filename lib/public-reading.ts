@@ -44,3 +44,34 @@ export async function searchDocuments(q:string,field:import("./documentary").Fie
  const rows=(r.data||[]) as import("./documentary").Source[];
  return {hits:thematicEvidence(rows,q,field,expanded),limited:groups.some(g=>g.length>=25)||new Set(groups.flat().map(g=>g.id)).size>ids.length,works:rows.length};
 }
+
+// Only public records, anonymous even when the reader is an administrator.
+export type PublicBookRow={id:string;title:string;author:string;collection:string;edition:import("./books").Edition};
+export async function fetchPublicBookIndex(bookId:string){
+ const db=publicDb();
+ const {sectionColumns,orderBookTexts}=await import("./library-structure");
+ const rows:PublicBookRow[]=[];
+ for(let offset=0;;offset+=200){
+  const r=await db.from("fayda_heritage").select("id,title,author,collection,edition").eq("edition->>book_id",bookId).order("id").range(offset,offset+199);
+  if(r.error||!r.data)throw Error("Sommaire indisponible.");
+  rows.push(...(r.data as PublicBookRow[]).filter(row=>row.edition?.book_id===bookId));
+  if(r.data.length<200)break;
+  if(offset>=9800)throw Error("Ouvrage trop volumineux.");
+ }
+ const read=async(table:string,columns:string,sort:string)=>{
+  const out:unknown[]=[];
+  for(let offset=0;;offset+=200){
+   let request=db.from(table).select(columns).eq("book_id",bookId);
+   if(table==="fayda_library_sections")request=request.eq("status","published");
+   const r=await request.order(sort).range(offset,offset+199);
+   if(r.error){if(["42P01","PGRST205"].includes(r.error.code))return [];throw Error("Structure indisponible.");}
+   out.push(...(r.data||[]));
+   if((r.data||[]).length<200)return out;
+   if(offset>=9800)throw Error("Structure trop volumineuse.");
+  }
+ };
+ const [s,p]=await Promise.all([read("fayda_library_sections",sectionColumns,"id"),read("fayda_library_placements","corpus_id,book_id,section_id","corpus_id")]);
+ const sections=(s as import("./library-structure").LibrarySection[]).filter(n=>n.book_id===bookId&&n.status==="published");
+ const placements=(p as import("./library-structure").Placement[]).filter(n=>n.book_id===bookId);
+ return {rows:orderBookTexts(rows,sections,placements),sections,placements};
+}

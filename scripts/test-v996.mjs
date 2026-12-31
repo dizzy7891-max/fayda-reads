@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {orderBookTexts,adjacentBookTexts,lastBookPosition} from "../lib/library-structure.ts";
+const section=(id,position,status="published",parent_id=null)=>({id,book_id:"b",title:id,title_ar:"",position,status,parent_id,kind:"chapter",source_reference:"",depth:1});
+const rows=[{id:"third",edition:{position:1}},{id:"second",edition:{position:2}},{id:"first",edition:{position:1}}];
+const sections=[section("s2",2),section("s1",1),section("private",0,"draft")];
+const placements=[["third","s2"],["second","s1"],["first","s1"]].map(([corpus_id,section_id])=>({corpus_id,section_id,book_id:"b"}));
+const sorted=orderBookTexts(rows,sections,placements);
+assert.deepEqual(sorted.map(r=>r.id),["first","second","third"]);
+assert.equal(adjacentBookTexts(sorted,"first").previous,undefined);
+assert.equal(adjacentBookTexts(sorted,"second").next.id,"third");
+assert.equal(adjacentBookTexts(sorted,"third").next,undefined);
+assert.equal(adjacentBookTexts(sorted,"unknown"),null);
+assert.equal(lastBookPosition(sorted,{"editorial:second":{updated:5,passageId:"v2"},"editorial:third":{updated:3,passageId:"v1"},"editorial:hidden":{updated:9,passageId:"v9"}}).id,"second");
+assert.equal(lastBookPosition(sorted,{}),undefined);
+assert.deepEqual(orderBookTexts(rows,[],[]).map(r=>r.id),["first","third","second"]);
+console.log("V9.9.6 : ordre du sommaire, navigation de texte en texte, reprise et exclusion des identifiants absents.");

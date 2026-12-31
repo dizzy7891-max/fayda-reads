@@ -116,3 +116,18 @@
  .shell[data-compact-header=true] .titleBlock h1{font-size:clamp(21px,5.5vw,27px)}
  .shell[data-compact-header=true] .titleBlock .titleTranscription{font-size:14px}
 }
+
+/* V9.9.6 — continue within a published collection without changing reading records. */
+.bookNavigation{display:grid;gap:8px}
+.bookNavigation strong{font-size:13px}
+.textNavLink,.boundaryLink,.nextTextLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 12px;text-decoration:none;font-size:13px;font-weight:650;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--card);box-sizing:border-box}
+.nextText{display:grid;gap:10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:13px 0}
+.nextText small{font-size:12px;color:var(--muted)}
+.nextText h3{font-size:15px;margin:4px 0!important}
+.nextText p{margin:4px 0!important;font-size:15px;line-height:1.5}
+.nextTextLink{justify-content:space-between;background:var(--brand);color:var(--on);border-color:var(--brand)}
+.boundaryLink svg,.nextTextLink svg{flex-shrink:0}
+@media(max-width:700px){
+ .controls .boundaryLink{min-height:48px;padding:8px 4px}
+ .controls .boundaryLink span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}

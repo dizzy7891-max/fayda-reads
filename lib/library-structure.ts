@@ -32,3 +32,17 @@ export function publicStructure<T extends {id:string;edition:{chapter?:string;se
  const order=new Map(orderedSections(visible).map((x,i)=>["section:"+x.section.id,i]));
  return [...groups.entries()].sort((a,b)=>(order.get(a[0])??Infinity)-(order.get(b[0])??Infinity)).map(([key,g])=>({key,...g}));
 }
+
+// Same deterministic sequence for the public contents and continuous reading.
+export function orderBookTexts<T extends {id:string;edition:{position?:number;chapter?:string;section?:string}}>(rows:T[],sections:LibrarySection[],placements:Placement[]){
+ const position=(r:T)=>Number.isSafeInteger(r.edition.position)&&r.edition.position!>0?r.edition.position!:Number.MAX_SAFE_INTEGER;
+ const sorted=[...rows].sort((a,b)=>position(a)-position(b)||a.id.localeCompare(b.id));
+ return publicStructure(sorted,sections,placements).flatMap(group=>group.rows);
+}
+export function adjacentBookTexts<T extends {id:string}>(rows:T[],id:string){
+ const index=rows.findIndex(r=>r.id===id);
+ return index<0?null:{previous:rows[index-1],next:rows[index+1],index,total:rows.length};
+}
+export function lastBookPosition<T extends {id:string}>(rows:T[],positions:Record<string,{updated:number;passageId:string}>){
+ return rows.filter(row=>typeof positions["editorial:"+row.id]?.passageId==="string"&&Number.isFinite(positions["editorial:"+row.id]?.updated)).sort((a,b)=>positions["editorial:"+b.id].updated-positions["editorial:"+a.id].updated)[0];
+}
