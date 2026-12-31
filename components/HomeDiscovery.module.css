@@ -22,3 +22,4 @@
 .list small{display:block;color:#63756a;font-size:.78rem}
 @media(min-width:800px){.card{flex-basis:145px}}
 .cover>span:first-child{z-index:-1}
+.periods{display:flex;gap:8px;flex-wrap:wrap}.periods button{border:1px solid #ccd6c9;border-radius:8px;min-height:40px;padding:6px 14px;font-size:.83rem;font-weight:650}.periods button[aria-pressed=true]{background:#20543f;color:white;border-color:#20543f}.periods button:disabled{opacity:.45}

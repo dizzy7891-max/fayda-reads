@@ -87,3 +87,4 @@
 }
 
 .livePreview{margin:10px 0;font-size:14px}.livePreview>div{padding:12px;background:var(--fayda-ivory);border-radius:9px;margin-top:8px}.livePreview summary{cursor:pointer;color:var(--fayda-forest)}
+.followFilter{display:flex!important;align-items:center;gap:8px;align-self:center}.followFilter input{width:18px!important;height:18px;accent-color:#20543f}.publishChecklist{display:grid;gap:6px;border:1px solid var(--fayda-line,#d0d9cd);border-radius:12px;padding:12px;margin-bottom:16px}.publishChecklist h3{font-weight:700}.publishChecklist p{margin:0;font-size:.9rem}

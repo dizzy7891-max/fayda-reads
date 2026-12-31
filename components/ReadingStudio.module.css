@@ -147,3 +147,4 @@
 .resultExcerpt>span{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .resultExcerpt>span[lang=ar]{font:22px/1.7 var(--font-amiri),serif;text-align:right}
 .searchResults button>svg{flex-shrink:0}
+.rangePanel{display:grid;gap:10px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.rangePanel h4{font-weight:650}.rangeFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rangeFields select{width:100%;min-width:0}.rangePanel button:disabled,.audioPanel button:disabled{opacity:.5}

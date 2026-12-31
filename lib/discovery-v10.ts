@@ -23,3 +23,15 @@ export async function recordPopularRead(id:string){
  if(!id.startsWith("editorial:"))return;
  try{const {getSupabase}=await import("./supabase");const db=getSupabase();const {data:{session}}=await db.auth.getSession();if(!session||!consentLocal(session.user.id))return;const {data:{user}}=await db.auth.getUser();if(!user||user.id!==session.user.id||!consentLocal(user.id))return;await db.rpc("fayda_record_read_v10",{target:id.slice(10)});}catch{/* reading remains local even if stats are unavailable */}
 }
+
+export type PopularPeriod=7|30;
+export async function loadPopularPeriod(period:PopularPeriod,limit=100){
+ const {getSupabase}=await import("./supabase");const db=getSupabase();
+ const result=await db.rpc("fayda_popular_period_v107",{days_count:period}).limit(Math.min(100,Math.max(1,limit)));
+ if(!result.error)return {rows:(result.data||[]) as PopularRow[],period,legacy:false};
+ // Missing migration: old ranking only supports a 30-day window.
+ if(!["PGRST202","42883"].includes(result.error.code))throw result.error;
+ const old=await db.rpc("fayda_popular_v10",{admin_only:false}).limit(Math.min(100,Math.max(1,limit)));
+ if(old.error)throw old.error;
+ return {rows:(old.data||[]) as PopularRow[],period:30 as const,legacy:true};
+}
