@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {registerHooks} from 'node:module';
+registerHooks({resolve(specifier,context,next){try{return next(specifier,context);}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND'&&specifier.startsWith('.')&&!/\.[a-z]+$/i.test(specifier))return next(specifier+'.ts',context);throw e;}}});
+const {reviewItems,reviewDate}=await import('../lib/review-center.ts');
+const key=JSON.stringify(['editorial:a','v1']);
+const item={stage:1,due:100,reviewedAt:10};
+assert.equal(reviewItems({[key]:{...item,due:1e100}},{}).length,0);
+assert.equal(reviewItems({[key]:{...item,due:-1e100}},{}).length,0);
+assert.equal(reviewDate(Infinity),'Date indisponible');
+assert.equal(reviewDate(1e100),'Date indisponible');
+assert.equal(reviewItems(null,{}).length,0);
+assert.equal(reviewItems({[key]:item},{},200,{[key]:{bad:true}})[0].title,'a');
+assert.equal(reviewItems({[key]:item},{},200,{[key]:'Titre valide'})[0].title,'Titre valide');
+assert.equal(reviewItems({[key]:item},{},200)[0].isDue,true);
+console.log('V10.7.1 : dates invalides et données locales malformées tolérées.');

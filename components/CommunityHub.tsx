@@ -88,7 +88,7 @@ export default function CommunityHub(){
   const [unread,setUnread]=useState<number|null>(null);
 
   const identity=useRef<string|null>(null);
-  const storyRequest=useRef(0);
+  const storyRequest=useRef(0),feedEpoch=useRef(0),moreRequest=useRef(false),draftImportEpoch=useRef(0);
   const invalidateStory=useCallback(()=>{storyRequest.current+=1;return storyRequest.current;},[]);
 
   useEffect(()=>{
@@ -108,7 +108,7 @@ export default function CommunityHub(){
       if(disposed)return;
       setDb(supabase);
       const {data:{subscription}}=supabase.auth.onAuthStateChange((_event, session)=>{
-        if(!disposed){const id=session?.user.id??null;if(identity.current!==id){identity.current=id;setInterests([]);setUnread(null);setProfile(null);setModerator(null);setPrincipal(null);setMyStories([]);setPending([]);setFollowed([]);setEdit(null);setRecovery(null);setAutoSave("");setWorkFilter("all");setName("");setBio("");setStory(null);invalidateStory();}setUser(session?.user??null);setAuthReady(true);}
+        if(!disposed){const id=session?.user.id??null;if(identity.current!==id){identity.current=id;feedEpoch.current++;draftImportEpoch.current++;moreRequest.current=false;setMoreBusy(false);setFollowOnly(false);setInterests([]);setUnread(null);setProfile(null);setModerator(null);setPrincipal(null);setMyStories([]);setPending([]);setFollowed([]);setEdit(null);setRecovery(null);setAutoSave("");setWorkFilter("all");setName("");setBio("");setStory(null);invalidateStory();}setUser(session?.user??null);setAuthReady(true);}
       });
       clean=()=>subscription.unsubscribe();
     }).catch(()=>{if(!disposed){setAuthReady(true);setLoading(false);setError("Impossible de connecter Supabase.");}});
@@ -133,9 +133,10 @@ export default function CommunityHub(){
 
   const refresh=useCallback(async()=>{
     if(!db)return;
-    setLoading(true);setError("");
+    if(identity.current!==userId)return;const epoch=++feedEpoch.current;moreRequest.current=false;setMoreBusy(false);setLoading(true);setError("");
     try{
       const publicList=await db.from("fayda_stories").select(summary).eq("status","published").order("published_at",{ascending:false}).order("id").limit(100);
+      if(epoch!==feedEpoch.current)return;
       if(publicList.error)throw new Error("Le module communautaire n’est pas installé ou le catalogue est indisponible.");
       setFeed((publicList.data||[]) as unknown as Story[]);setFeedPage(0);setFeedMore(publicList.data?.length===100);setShown(12);
       if(userId){
@@ -146,11 +147,12 @@ export default function CommunityHub(){
           db.from("fayda_moderators").select("user_id").eq("user_id",userId).maybeSingle(),
           db.rpc("fayda_is_admin")
         ]);
+        if(epoch!==feedEpoch.current)return;
         if(p.error||own.error||follows.error||role.error)throw new Error("Impossible de charger ton espace. Vérifie les permissions du module.");
         if(identity.current!==userId)return;setProfile(p.data);setName(p.data?.display_name??"");setBio(p.data?.bio??"");setMyStories((own.data||[]) as unknown as Story[]);setFollowed((follows.data||[]).map(x=>x.author_id));setModerator(role.data?userId:null);setPrincipal(!adminRole.error&&adminRole.data===true?userId:null);
-        if(role.data||(!adminRole.error&&adminRole.data===true)){const items=await db.from("fayda_stories").select(summary).eq("status","pending").order("updated_at",{ascending:true});if(items.error)throw items.error;if(identity.current===userId)setPending((items.data||[]) as unknown as Story[]);}else setPending([]);
+        if(role.data||(!adminRole.error&&adminRole.data===true)){const items=await db.from("fayda_stories").select(summary).eq("status","pending").order("updated_at",{ascending:true});if(items.error)throw items.error;if(epoch===feedEpoch.current&&identity.current===userId)setPending((items.data||[]) as unknown as Story[]);}else setPending([]);
       }else if(!identity.current){setProfile(null);setMyStories([]);setFollowed([]);setModerator(null);setPrincipal(null);setPending([]);}
-    }catch(e){setError(message(e));}finally{setLoading(false);}
+    }catch(e){if(epoch===feedEpoch.current)setError(message(e));}finally{if(epoch===feedEpoch.current)setLoading(false);}
   },[db,userId]);
   useEffect(()=>{if(!db||!authReady)return;const timer=window.setTimeout(()=>void refresh(),0);return()=>clearTimeout(timer);},[db,authReady,refresh]);
 
@@ -181,8 +183,8 @@ export default function CommunityHub(){
   useEffect(()=>{if(!db||!userId||!profile)return;let active=true;let pending=false;const check=()=>{if(pending||document.visibilityState!=="visible")return;pending=true;void Promise.all([db.rpc("fayda_inbox"),db.from("fayda_inbox_seen").select("seen_at").eq("user_id",userId).maybeSingle()]).then(([r,s])=>{if(!active)return;if(r.error||s.error)setUnread(null);else {const events=(r.data||[]).filter((e:{occurred_at:string})=>!s.data?.seen_at||Date.parse(e.occurred_at)>Date.parse(s.data.seen_at));setUnread(events.length);const latest=events.map((e:{occurred_at:string})=>e.occurred_at).sort((a:string,b:string)=>Date.parse(b)-Date.parse(a))[0];if(latest&&identity.current===userId)void showDeviceAlert(userId,latest);}}).finally(()=>{pending=false;});};const t=setTimeout(check,0);const timer=setInterval(check,60000);window.addEventListener("focus",check);return()=>{active=false;clearTimeout(t);clearInterval(timer);window.removeEventListener("focus",check);};},[db,userId,profile,tab]);
   function participate(c:Challenge){if(!needProfile()||recovery&&!confirm("Commencer cette participation remplacera la copie automatique locale existante. Continuer ?"))return;go("works");setEdit({...fresh(),challengeId:c.id,challengeTitle:c.title});setPreview(false);}
   async function doAction(fn:()=>Promise<void>){setBusy(true);setNotice("");setError("");try{await fn();}catch(e){setError(message(e));}finally{setBusy(false);}}
-  async function loadMoreFeed(){if(!db||moreBusy||loading||!feedMore)return;setMoreBusy(true);setError("");try{const offset=(feedPage+1)*100;const r=await db.from("fayda_stories").select(summary).eq("status","published").order("published_at",{ascending:false}).order("id").range(offset,offset+99);if(r.error)throw Error("Impossible de charger davantage de publications.");const rows=(r.data||[]) as unknown as Story[];setFeed(old=>[...new Map([...old,...rows].map(s=>[s.id,s])).values()]);setFeedPage(v=>v+1);setFeedMore(rows.length===100);setShown(n=>n+12);}catch(e){setError(message(e));}finally{setMoreBusy(false);}}
-  async function importDraft(file:File){if(!needProfile()||!userId)return;const owner=userId;if(file.size>2_000_000){setError("Fichier trop volumineux (2 Mo maximum).");return;}try{const imported=parseDraft(await file.text());if(identity.current!==owner)return;if((recovery||edit)&&!confirm("Remplacer le brouillon automatique de cet appareil ? Aucun brouillon en ligne ne sera supprimé."))return;setEdit({...fresh(),...imported});setEditorStep(0);setChapterIndex(0);setPreview(false);setNotice("Brouillon importé localement. Vérifie le contenu avant de l’enregistrer ou de le soumettre.");setError("");}catch(e){setError(message(e));}}
+  async function loadMoreFeed(){if(!db||moreRequest.current||loading||!feedMore||identity.current!==userId)return;const epoch=feedEpoch.current;moreRequest.current=true;setMoreBusy(true);setError("");try{const offset=(feedPage+1)*100;const r=await db.from("fayda_stories").select(summary).eq("status","published").order("published_at",{ascending:false}).order("id").range(offset,offset+99);if(epoch!==feedEpoch.current)return;if(r.error)throw Error("Impossible de charger davantage de publications.");const rows=(r.data||[]) as unknown as Story[];setFeed(old=>[...new Map([...old,...rows].map(s=>[s.id,s])).values()]);setFeedPage(v=>v+1);setFeedMore(rows.length===100);setShown(n=>n+12);}catch(e){if(epoch===feedEpoch.current)setError(message(e));}finally{if(epoch===feedEpoch.current){moreRequest.current=false;setMoreBusy(false);}}}
+  async function importDraft(file:File){if(!needProfile()||!userId)return;const owner=userId,request=++draftImportEpoch.current;if(file.size>2_000_000){setError("Fichier trop volumineux (2 Mo maximum).");return;}try{const imported=parseDraft(await file.text());if(identity.current!==owner||request!==draftImportEpoch.current)return;if((readDraft<Editor>(owner)||edit)&&!confirm("Remplacer le brouillon automatique de cet appareil ? Aucun brouillon en ligne ne sera supprimé."))return;setEdit({...fresh(),...imported});setEditorStep(0);setChapterIndex(0);setPreview(false);setNotice("Brouillon importé localement. Vérifie le contenu avant de l’enregistrer ou de le soumettre.");setError("");}catch(e){if(identity.current===owner&&request===draftImportEpoch.current)setError(message(e));}}
   function needProfile(){if(suspended){setNotice("Tes contributions sont suspendues. La lecture reste accessible.");return false;}if(!userId||!profile||!db){setNotice("Connecte-toi et complète ton profil public pour participer.");return false;}return true;}
   async function saveProfile(e:React.FormEvent){e.preventDefault();if(!db||!userId)return;await doAction(async()=>{const payload={display_name:name.trim(),bio:bio.trim()};const q=profile?db.from("fayda_profiles").update(payload).eq("id",userId):db.from("fayda_profiles").insert({id:userId,...payload});const r=await q.select("id,display_name,bio").single();if(r.error||!r.data)throw new Error("Le profil n’a pas pu être enregistré.");setProfile(r.data);setNotice("Profil public enregistré.");});}
   async function saveStory(submit:boolean){if(!needProfile()||!edit||!db||!userId)return;
