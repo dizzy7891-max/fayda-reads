@@ -41,3 +41,33 @@
 .poem:hover{background:#f6f8f3}.empty,.error{color:var(--fayda-muted);padding:14px 0}.error{color:#922e26}
 @media(max-width:600px){.root{padding-inline:12px}.hero{padding:14px;grid-template-columns:minmax(0,94px) minmax(0,1fr);gap:12px}.header{margin-bottom:12px}.contents{padding:12px;margin-top:14px}.filters{grid-template-columns:1fr}.readActions{gap:6px}.primary,.secondary{flex-basis:130px}.cover{gap:6px;padding:10px 8px}.coverTitle{font-size:.66rem}.coverAuthor{font-size:.55rem}}
 @media(max-width:350px){.brand{font-size:1.05rem}.brand>span{width:32px;height:32px}.back{font-size:.8rem}.hero{grid-template-columns:80px minmax(0,1fr)}.coverArabic{font-size:.82rem}.coverAuthor{display:none}.info h1{font-size:1.15rem}}
+
+/* V10.8.1 — Table des matières compacte, sans liste géante au chargement. */
+.filters{grid-template-columns:1fr}
+.hero{padding:15px;grid-template-columns:minmax(0,100px) minmax(0,1fr);gap:10px 14px}
+.info{gap:3px}.info h1{font-size:clamp(1.18rem,4.2vw,1.85rem)}
+.arabicTitle{font-size:clamp(1.15rem,3.7vw,1.5rem)}
+.cover{gap:5px;padding:9px 8px}.coverAuthor{display:none}
+.readActions{gap:6px}.source{padding-top:3px}.contents{margin-top:14px;scroll-margin-top:calc(12px + env(safe-area-inset-top,0px))}
+.treeActions{display:flex;justify-content:flex-end;gap:12px;margin:5px 0 7px;flex-wrap:wrap}
+.treeActions button{border:0;background:transparent;color:var(--fayda-forest);font-weight:650;font-size:.8rem;min-height:40px;padding:4px 2px;cursor:pointer}
+.treeActions button:disabled{opacity:.45;cursor:default}
+.branches,.nested{display:grid;gap:7px;min-width:0}
+.branch{min-width:0;border:1px solid var(--fayda-line);border-radius:10px;overflow:hidden}
+.branchButton{width:100%;display:flex;align-items:center;gap:9px;text-align:start;border:0;background:var(--fayda-surface);color:var(--fayda-ink);cursor:pointer;padding:10px;min-height:54px}
+.branchButton[aria-expanded=true]{background:var(--fayda-sage)}
+.branchButton:focus-visible{outline:2px solid var(--fayda-forest);outline-offset:-3px}
+.branchButton>svg{flex-shrink:0;color:var(--fayda-forest)}
+.branchNumber{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:7px;background:var(--fayda-sage);color:var(--fayda-forest);font-size:.8rem;font-weight:700}
+.branchTitle{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}.branchTitle strong{font-size:.85rem;line-height:1.35;font-weight:650}
+.branchArabic{font-family:var(--font-amiri),serif;font-size:1.15rem;line-height:1.5;text-align:start;color:var(--fayda-deep)}
+.branchCount{font-size:.75rem;color:var(--fayda-muted);font-variant-numeric:tabular-nums;flex-shrink:0}
+.branchBody{padding:6px 9px 9px}.nested{margin-top:4px}.nested .branchButton{padding:8px;min-height:48px}
+.fullTitle{font-size:.78rem;color:var(--fayda-muted);margin:4px 0 8px}
+.poems{list-style:none;padding:0;margin:0}.poems li+li{border-top:1px solid var(--fayda-line)}
+.poem[data-last=true]{background:var(--fayda-sage);border-radius:6px}.lastLabel{font-size:.7rem;font-weight:650;color:var(--fayda-forest)}
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--fayda-muted);font-size:.78rem;padding:5px 0 0}
+.pagination button{border:1px solid var(--fayda-line);border-radius:8px;display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--fayda-forest);background:var(--fayda-surface);cursor:pointer}.pagination button:disabled{opacity:.4;cursor:default}
+@media(max-width:600px){.hero{padding:12px;grid-template-columns:76px minmax(0,1fr);gap:9px}.cover{padding:8px 6px}.coverTitle{font-size:.6rem}.coverArabic{font-size:.8rem}.source summary{min-height:26px}.primary,.secondary{font-size:.8rem;padding:7px}.branchBody{padding:5px 6px 7px}.branchButton{gap:7px;padding:9px}.branchNumber{flex-basis:25px;height:25px}.contents{padding:11px}}
+@media(max-width:350px){.hero{grid-template-columns:65px minmax(0,1fr)}.branchNumber{display:none}.branchTitle strong{font-size:.8rem}.branchArabic{font-size:1.06rem}}
+.poems{scroll-margin-top:calc(12px + env(safe-area-inset-top,0px))}

@@ -47,6 +47,11 @@ const aliases = [
   "طَيِّبُ الْأَنْفَاسِ"
  ]
 ];
+export function chapterDisplay(title:string,collection:string,bookTitle:string,arabic?:string|null){
+ const jamiu=/jamiu|jami.*jawami/.test(normalize(bookTitle+" "+collection).replace(/'/g,""));
+ const alias=jamiu?aliases.find(a=>normalize(a[0])===normalize(title)):undefined;
+ return {shortTitle:alias?.[1]||title,shortArabic:alias?.[2]||arabic||undefined};
+}
 export function chapterCards(book:BookCard,index:{rows:PublicBookRow[];sections:LibrarySection[];placements:Placement[]}):ChapterCard[]{
  if(!canExpand(book))return [];
  const visible=index.sections.filter(s=>s.book_id===book.id&&s.status==="published");
@@ -57,12 +62,10 @@ export function chapterCards(book:BookCard,index:{rows:PublicBookRow[];sections:
   const root=sectionPath(placements.get(row.id)||"",visible)[0];
   if(root?.kind==="chapter")counts.set(root.id,(counts.get(root.id)||0)+1);
  }
- const jamiu=/jamiu|jami.*jawami/.test(normalize(book.title+" "+book.collection).replace(/'/g,""));
  return visible.filter(s=>s.parent_id===null&&s.kind==="chapter"&&counts.has(s.id))
   .sort((a,b)=>a.position-b.position||a.id.localeCompare(b.id))
   .map(s=>{
-   const alias=jamiu?aliases.find(a=>normalize(a[0])===normalize(s.title)):undefined;
-   return {id:s.id,sectionId:s.id,bookId:book.id,kind:"book",title:s.title,title_ar:s.title_ar||null,shortTitle:alias?.[1]||s.title,shortArabic:alias?.[2]||s.title_ar||undefined,author:book.author,collection:book.collection,text_count:counts.get(s.id)!};
+   return {id:s.id,sectionId:s.id,bookId:book.id,kind:"book",title:s.title,title_ar:s.title_ar||null,...chapterDisplay(s.title,book.collection,book.title,s.title_ar),author:book.author,collection:book.collection,text_count:counts.get(s.id)!};
   });
 }
 export function homeShelves(books:BookCard[],chapters:Record<string,ChapterCard[]>){
