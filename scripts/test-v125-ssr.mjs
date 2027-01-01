@@ -23,3 +23,7 @@ const missing=await html("/texte/33333333-3333-4333-8333-333333333333");
 assert.match(missing.body,/noindex/);
 assert.doesNotMatch(missing.body,/مِثَالٌ لِلاخْتِبَارِ/);
 console.log("SSR catalogue/texte/ancien lien/ouvrage, canonical, OG, sitemap et contenu absent : OK.");
+const heritage=await html("/bibliotheque-patrimoine");
+assert.match(heritage.body,/Ouvrage SSR témoin/);
+assert.match(heritage.body,new RegExp("/ouvrage/"+book));
+console.log("V13 : bibliothèque patrimoniale rendue côté serveur : OK.");

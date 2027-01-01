@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {cleanPrefs,defaults} from "../lib/reading.ts";
+import {registerHooks} from "node:module";
+registerHooks({resolve(specifier,context,next){try{return next(specifier,context)}catch(e){if(e.code==="ERR_MODULE_NOT_FOUND"&&specifier.startsWith(".")&&!specifier.endsWith(".ts"))return next(specifier+".ts",context);throw e;}}});
+const {importConflicts,importErrorMessage}=await import("../lib/hierarchy-import.ts");
+assert.equal(cleanPrefs({}).arabicAlign,"right");
+assert.equal(cleanPrefs({arabicAlign:"center"}).arabicAlign,"center");
+assert.equal(cleanPrefs({arabicAlign:"invalid"}).arabicAlign,"right");
+assert.equal(defaults.arabicAlign,"right");
+const m={texts:[{poem:{id:"a"},position:4},{poem:{id:"b"},position:8}]};
+assert.deepEqual(importConflicts(m,[],[]),[]);
+assert.match(importConflicts(m,[{source_id:"a"}],[])[0],/a/);
+assert.match(importConflicts(m,[],[{source_id:"c",book_position:8}])[0],/8/);
+assert.match(importErrorMessage("Existing section not found for key jabr-al-kasr"),/rubrique parente introuvable/);
+assert.match(importErrorMessage("duplicate key value"),/doublon/);
+console.log("V13 : préférences compatibles, préflight doublons et positions, messages d’erreur OK.");

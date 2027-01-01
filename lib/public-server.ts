@@ -62,3 +62,17 @@ export async function publicIndexPaths(){
  }catch{/* Omit individual links if the source is unavailable. */}
  return [];
 }
+
+export const publicHeritageSeed=cache(async()=>{
+ await connection();const db=anonymous();if(!db)return undefined;
+ try{
+  const rows:Pick<PublicEditorialEntry,"id"|"title"|"author"|"collection"|"edition">[]=[];
+  for(let offset=0;offset<10000;offset+=200){
+   const r=await db.from("fayda_heritage").select("id,title,author,collection,edition").order("id").range(offset,offset+199);
+   if(r.error||!r.data)return undefined;
+   rows.push(...r.data);
+   if(r.data.length<200)return rows;
+  }
+ }catch{/* Browser fallback preserves the existing access path. */}
+ return undefined;
+});

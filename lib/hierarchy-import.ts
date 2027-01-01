@@ -20,3 +20,16 @@ export function parseManifest(input:string):Manifest{
  parseCorpus(JSON.stringify(m.texts.map((t:Text)=>t.poem)));
  return m as Manifest;
 }
+
+// Read-only preflight; the atomic RPC remains the final authority.
+export function importConflicts(m:Manifest,known:{source_id:string}[],occupied:{source_id:string;book_position?:number}[]){
+ const ids=new Set(known.map(r=>r.source_id)),positions=new Set(occupied.map(r=>r.book_position));
+ const duplicate=m.texts.filter(t=>ids.has(t.poem.id)).map(t=>t.poem.id);
+ const collision=m.texts.filter(t=>positions.has(t.position)).map(t=>t.position);
+ return [duplicate.length?"Identifiants déjà présents ("+duplicate.length+") : "+duplicate.slice(0,8).join(", "):"",collision.length?"Positions déjà occupées dans cet ouvrage ("+collision.length+") : "+collision.slice(0,12).join(", "):""].filter(Boolean);
+}
+export function importErrorMessage(message:string){
+ if(/existing section not found/i.test(message))return "Import annulé : rubrique parente introuvable. Vérifie que l’ouvrage sélectionné est celui contenant le chapitre précédent (et non un doublon). Détail : "+message;
+ if(/duplicate key|unique constraint/i.test(message))return "Import annulé : doublon ou position déjà occupée. Vérifie le fichier et les rubriques existantes. Détail : "+message;
+ return "Import annulé : "+message;
+}

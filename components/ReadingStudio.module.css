@@ -164,3 +164,8 @@
 .continuousLabel span{font-size:.8rem;color:var(--muted)}
 /* Transliteration remains LTR even when the surrounding interface is Arabic. */
 .phonetic{direction:ltr;text-align:left;unicode-bidi:isolate}
+
+/* V13: presentation only; original line breaks and vocalization remain unchanged. */
+.shell[data-arabic-align=center]:is([data-reader-format=verse],:not([data-reader-format])) .arabic{text-align:center}
+.recitationToggle{display:block;width:100%;min-height:44px;margin:12px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;font-weight:650}
+.recitationToggle[aria-pressed=true]{background:var(--brand);color:var(--on)}
