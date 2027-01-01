@@ -69,9 +69,13 @@ export function chapterCards(book:BookCard,index:{rows:PublicBookRow[];sections:
   });
 }
 export function homeShelves(books:BookCard[],chapters:Record<string,ChapterCard[]>){
- return groupBooks(books).flatMap(g=>{
+ const groups=groupBooks(books).flatMap(g=>{
   const normal=g.books.filter(b=>!chapters[b.id]?.length);
   const expanded=g.books.filter(b=>chapters[b.id]?.length).map(b=>({key:"book:"+b.id,label:g.books.length===1?g.name:b.title,cards:chapters[b.id] as RailCard[],whole:b}));
   return [...(normal.length?[{key:"group:"+g.name,label:g.name,cards:normal as RailCard[],whole:undefined}]:[]),...expanded];
  });
+ const singles=groups.filter(g=>!g.whole&&g.cards.length===1&&g.label!=="Dawâwîn as-Sitta"&&g.cards[0].kind==="book");
+ if(singles.length<2)return groups;
+ const keys=new Set(singles.map(g=>g.key));
+ return [...groups.filter(g=>!keys.has(g.key)),{key:"independent",label:"Autres ouvrages",cards:singles.flatMap(g=>g.cards),whole:undefined}];
 }

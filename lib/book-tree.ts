@@ -2,7 +2,7 @@ import type {PublicBookRow} from "./public-reading";
 import {orderedSections,type LibrarySection} from "./library-structure";
 
 export type ContentsGroup={key:string;label:string;rows:PublicBookRow[]};
-export type ContentsNode={key:string;title:string;arabic?:string;position?:number;count:number;rows:PublicBookRow[];children:ContentsNode[]};
+export type ContentsNode={key:string;title:string;arabic?:string;position?:number;kind?:LibrarySection["kind"];count:number;rows:PublicBookRow[];children:ContentsNode[]};
 
 // Use the existing public index and counts. Keep every legacy/unclassified text reachable.
 export function contentsTree(sections:LibrarySection[],groups:ContentsGroup[],counts:Map<string,number>):ContentsNode[]{
@@ -12,7 +12,7 @@ export function contentsTree(sections:LibrarySection[],groups:ContentsGroup[],co
   const count=counts.get(s.id)||0;
   if(!count)continue;
   const key="section:"+s.id;
-  const node:ContentsNode={key,title:s.title,arabic:s.title_ar||undefined,position:s.position,count,rows:byGroup.get(key)?.rows||[],children:[]};
+  const node:ContentsNode={key,title:s.title,arabic:s.title_ar||undefined,position:s.position,kind:s.kind,count,rows:byGroup.get(key)?.rows||[],children:[]};
   nodes.set(key,node);
   const parent=s.parent_id?nodes.get("section:"+s.parent_id):undefined;
   if(parent)parent.children.push(node);else roots.push(node);

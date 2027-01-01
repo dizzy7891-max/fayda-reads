@@ -85,3 +85,8 @@
 .cover[data-tone="5"]{background:var(--fayda-cover-5)}
 .cover[data-tone="6"]{background:var(--fayda-cover-6)}
 .cover[data-tone="7"]{background:var(--fayda-cover-7)}
+.branchCount{display:grid;text-align:center;line-height:1.2;min-width:34px}
+.branchCount small{font-size:.62rem;font-weight:400}
+.branchButton{padding-block:8px}
+.branchArabic{line-height:1.25}
+.coverTitle,.coverArabic{overflow-wrap:anywhere;max-width:100%}

@@ -41,12 +41,12 @@ export default function BookContentsTree({nodes,titles,path,all,onToggle,last,co
    const label=chapterDisplay(n.title,collection,bookTitle,n.arabic);
    return <section className={styles.branch} key={n.key}>
     <button className={styles.branchButton} type="button" aria-expanded={open} onClick={()=>onToggle(next)} title={n.title}>
-     {!ancestors.length&&Number.isSafeInteger(n.position)&&<span className={styles.branchNumber}>{n.position}</span>}
+     {!ancestors.length&&Number.isSafeInteger(n.position)&&!/classement à confirmer|texte supplémentaire/i.test(n.title)&&<span className={styles.branchNumber}>{n.position}</span>}
      <span className={styles.branchTitle}>
       {label.shortArabic&&label.shortArabic!==label.shortTitle&&<span lang="ar" dir="rtl" className={styles.branchArabic}>{label.shortArabic}</span>}
       <strong dir="auto">{label.shortTitle}</strong>
      </span>
-     <span className={styles.branchCount}>{n.count}</span>
+     <span className={styles.branchCount}>{n.count} <small>{n.count===1?"texte":"textes"}</small></span>
      {open?<ChevronDown size={18} aria-hidden="true"/>:<ChevronRight size={18} aria-hidden="true"/>}
     </button>
     {open&&<div className={styles.branchBody}>

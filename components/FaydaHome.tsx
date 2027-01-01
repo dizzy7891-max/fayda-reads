@@ -10,10 +10,10 @@ import {useMobile} from "./MobileProvider";
 import {editorialDisplay} from "../lib/editorial-display";
 import {brandCover} from "../lib/brand";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import Link from "./SmartLink";
-import { BookOpen, Bookmark, ChevronRight, Compass, Feather, House, LibraryBig, Search, UserRound, Plus, ArrowLeft, Trash2, Check, LogOut, Headphones, Users, Bell, ShieldCheck } from "lucide-react";
+import { BookOpen, Bookmark, ChevronRight, Compass, Feather, House, LibraryBig, Search, UserRound, Plus, ArrowLeft, Trash2, Check, LogOut, Headphones, Users, Bell, ShieldCheck, SlidersHorizontal, List, LayoutGrid } from "lucide-react";
 import styles from "./FaydaHome.module.css";
 import {storageKeys,readerPath,type Position} from "../lib/reading";
 
@@ -59,6 +59,11 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
   const [section,setSection]=useState("Tout");
   const [showHeadings,setShowHeadings]=useState(false);
   const [limit,setLimit]=useState(48);
+  const [view,setView]=useState<"list"|"grid">("list");
+  const [sort,setSort]=useState<"title"|"edition">("title");
+  const [filtersOpen,setFiltersOpen]=useState(false);
+  const returnScroll=useRef<number|null>(null);
+  const [readCount,setReadCount]=useState(0);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [last, setLast] = useState<LastRead | null>(null);
   const [lastPosition,setLastPosition]=useState<{id:string;position:Position}|null>(null);
@@ -78,14 +83,19 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
     setFavorites(safeRead("fayda_v2_favorites", []));
     setLast(safeRead("fayda_last_read", null));
     const positions=Object.entries(safeRead<Record<string,Position>>(storageKeys.progress,{})).sort((a,b)=>b[1].updated-a[1].updated);
-    if(positions[0])setLastPosition({id:positions[0][0],position:positions[0][1]});
+    if(positions[0]){
+      setLastPosition({id:positions[0][0],position:positions[0][1]});
+      const completed=safeRead<Record<string,string[]>>(storageKeys.completed,{})[positions[0][0]];
+      setReadCount(Array.isArray(completed)?Math.min(new Set(completed).size,positions[0][1].total):0);
+    }
+    setView(safeRead<string>("fayda_v12_catalogue_view","list")==="grid"?"grid":"list");
     setDrafts(safeRead("fayda_v2_drafts", []));
     if (location.hash === "#profil") setPage("profile");
     const saved=history.state?.faydaHomeView;
     if(saved&&saved.path===location.pathname+location.search&&navigation.some(n=>n.id===saved.page)){
       setPage(saved.page);setQuery(typeof saved.query==="string"?saved.query:"");setFilter(scopes.includes(saved.filter)?saved.filter:"Tout");
       setCollection(saved.collection||"Tout");setSubCollection(saved.subCollection||"Tout");setSection(saved.section||"Tout");
-      setShowHeadings(Boolean(saved.showHeadings));setAudioOnly(Boolean(saved.audioOnly));setLimit(Math.min(10000,Math.max(48,Number(saved.limit)||48)));
+      setExcerptOnly(Boolean(saved.excerptOnly));setSort(saved.sort==="edition"?"edition":"title");setFiltersOpen(Boolean(saved.filtersOpen));returnScroll.current=typeof saved.scrollY==="number"?saved.scrollY:null;setShowHeadings(Boolean(saved.showHeadings));setAudioOnly(Boolean(saved.audioOnly));setLimit(Math.min(10000,Math.max(48,Number(saved.limit)||48)));
     }else if(initialPage==="discover"){const scope=new URLSearchParams(location.search).get("type");if(scope==="valide")setFilter("Patrimoine validé");else if(scope==="archives")setFilter("Archives");else if(scope==="communaute")setFilter("Communauté");else if(scope==="audio"){setFilter("Patrimoine validé");setAudioOnly(true);}}
     if(location.hash==="#profil")setPage("profile");else if(location.hash==="#bibliotheque")setPage("library");else if(location.hash==="#ecrire")setPage("write");
     setReady(true);
@@ -135,10 +145,18 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
 
   useEffect(()=>{
     if(!ready)return;
-    history.replaceState({...history.state,faydaHomeView:{path:location.pathname+location.search,page,query,filter,collection,subCollection,section,showHeadings,audioOnly,limit}},"",location.href);
-  },[ready,page,query,filter,collection,subCollection,section,showHeadings,audioOnly,limit]);
+    history.replaceState({...history.state,faydaHomeView:{path:location.pathname+location.search,page,query,filter,collection,subCollection,section,showHeadings,audioOnly,limit,excerptOnly,sort,filtersOpen,scrollY:history.state?.faydaHomeView?.scrollY??0}},"",location.href);
+  },[ready,page,query,filter,collection,subCollection,section,showHeadings,audioOnly,limit,excerptOnly,sort,filtersOpen]);
 
-  function navigate(next: Page) { setPage(next); setNotice(""); setQuery(""); setFilter("Tout"); setExcerptOnly(false); setCollection("Tout"); setSubCollection("Tout"); setSection("Tout"); setLimit(48); setShowHeadings(false); setAudioOnly(false);setPreview(false); window.scrollTo({top:0,behavior:"instant"}); }
+  useEffect(()=>{
+    if(!ready||!mobile.ready||loading||loadedScope===null||returnScroll.current===null)return;
+    const y=returnScroll.current;
+    const frame=requestAnimationFrame(()=>{returnScroll.current=null;window.scrollTo({top:y,behavior:"instant"});});
+    return()=>cancelAnimationFrame(frame);
+  },[ready,mobile.ready,loading,loadedScope]);
+  function rememberScroll(){if(history.state?.faydaHomeView)history.replaceState({...history.state,faydaHomeView:{...history.state.faydaHomeView,scrollY:window.scrollY}},"",location.href);}
+  function resetFilters(){setFilter("Tout");setExcerptOnly(false);setAudioOnly(false);setCollection("Tout");setSubCollection("Tout");setSection("Tout");setShowHeadings(false);setLimit(48);}
+  function navigate(next: Page) { returnScroll.current=null;if(history.state?.faydaHomeView)history.replaceState({...history.state,faydaHomeView:{...history.state.faydaHomeView,scrollY:0}},"",location.href);setSort("title");setFiltersOpen(false); setPage(next); setNotice(""); setQuery(""); setFilter("Tout"); setExcerptOnly(false); setCollection("Tout"); setSubCollection("Tout"); setSection("Tout"); setLimit(48); setShowHeadings(false); setAudioOnly(false);setPreview(false); window.scrollTo({top:0,behavior:"instant"}); }
   function discover(scope:string="Tout",audio=false){navigate("discover");setFilter(scope);setAudioOnly(audio);}
   function reloadCatalogue(){setLoadedScope(null);setRetry(n=>n+1);}
   function toggleFavorite(slug: string) {
@@ -168,7 +186,8 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
   const subCollections=[...new Set(inCollection.flatMap(w=>w.sub_collection?[w.sub_collection]:[]))].sort();
   const inSub=inCollection.filter(w=>subCollection==="Tout"||w.sub_collection===subCollection);
   const sections=[...new Set(inSub.flatMap(w=>w.sub_section?[w.sub_section]:[]))].sort();
-  const filtered=inSub.filter(w=>(!excerptOnly||!!w.excerpt)&&(section==="Tout"||w.sub_section===section)&&(showHeadings||!isHeading(w))&&matches(w,query)).sort((a,b)=>collection!=="Tout"&&subCollection!=="Tout"?(a.edition?.position??1000001)-(b.edition?.position??1000001):0);
+  const filtered=inSub.filter(w=>(!excerptOnly||!!w.excerpt)&&(section==="Tout"||w.sub_section===section)&&(showHeadings||!isHeading(w))&&matches(w,query)).sort((a,b)=>((sort==="edition"&&subCollection!=="Tout")?(a.edition?.position??1000001)-(b.edition?.position??1000001):0)||title(a).localeCompare(title(b),language,{sensitivity:"base",numeric:true})||favoriteKey(a).localeCompare(favoriteKey(b)));
+  const activeFilters=[excerptOnly,audioOnly,collection!=="Tout",subCollection!=="Tout",section!=="Tout",showHeadings].filter(Boolean).length;
   const community=works.filter(isCommunity);
   const heritage=works.filter(w=>w.source==="editorial");
   const archives=works.filter(w=>w.source==="legacy"&&!w.community&&!isHeading(w));
@@ -176,7 +195,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
   const empty = (message: string) => <div className={styles.empty}>{message}</div>;
   const tile = (w: Work) => (
     <article className={styles.book} key={w.source+":"+w.id}>
-      <Link href={w.href} className={styles.bookLink}>
+      <Link href={w.href} className={styles.bookLink} onClick={rememberScroll} prefetch={false}>
         <div className={`${styles.cover} ${styles["cover" + brandCover(w.source,w.cover_style,w.id)]}`} data-source={w.source}>
           <CoverArt key={w.cover_url} url={w.cover_url} enabled={mobile.ready&&!mobile.dataSaver}/>
           <span className={styles.coverKind}>{w.excerpt?tr("Extrait","Excerpt","مقتطف"):tr(sourceLabels[w.source],w.source==="legacy"?"Archive":w.source==="editorial"?"Heritage":"Community",w.source==="legacy"?"أرشيف":w.source==="editorial"?"تراث":"مجتمع")}</span>
@@ -190,6 +209,20 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
       <button className={`${styles.bookmark} ${favorites.includes(favoriteKey(w)) ? styles.bookmarked : ""}`} onClick={() => toggleFavorite(favoriteKey(w))} aria-label={favorites.includes(favoriteKey(w)) ? tr("Retirer des favoris","Remove from favourites","إزالة من المفضلة") : tr("Ajouter aux favoris","Add to favourites","أضف إلى المفضلة")} aria-pressed={favorites.includes(favoriteKey(w))}><Bookmark size={17} fill={favorites.includes(favoriteKey(w)) ? "currentColor" : "none"} /></button>
     </article>
   );
+  const compactTile=(w:Work)=><article key={w.source+":"+w.id} className={styles.compactTile}>
+    <Link href={w.href} onClick={rememberScroll} className={styles.compactMain} prefetch={false}>
+      <span className={styles.compactIcon} aria-hidden="true"><BookOpen size={21}/></span>
+      <span className={styles.compactText}>
+        {w.title_ar&&<strong lang="ar" dir="rtl" className={styles.compactArabic}>{w.title_ar}</strong>}
+        {(!w.title_ar||title(w)!==w.title_ar)&&<strong dir="auto">{title(w)}</strong>}
+        <small>{author(w)}</small>
+        {(!w.edition?.book_id||!w.sub_collection)&&<small>{w.collection}</small>}
+        {w.excerpt&&<small>{tr("Extrait · Vers","Excerpt · Verses","مقتطف")} {w.excerpt.start}–{w.excerpt.end}</small>}
+      </span><ChevronRight size={17}/>
+    </Link>
+    {w.edition?.book_id&&w.sub_collection&&<Link className={styles.compactBook} onClick={rememberScroll} href={"/ouvrage/"+encodeURIComponent(w.edition.book_id)} prefetch={false}>{w.sub_collection} <ChevronRight size={13}/></Link>}
+    <button className={styles.compactFavorite} aria-label={favorites.includes(favoriteKey(w))?tr("Retirer des favoris","Remove from favourites","إزالة من المفضلة"):tr("Ajouter aux favoris","Add to favourites","أضف إلى المفضلة")} aria-pressed={favorites.includes(favoriteKey(w))} onClick={()=>toggleFavorite(favoriteKey(w))}><Bookmark size={19} fill={favorites.includes(favoriteKey(w))?"currentColor":"none"}/></button>
+  </article>;
   const shelf = (name: string, list: Work[], showAll = false) => <section className={styles.shelf}><div className={styles.sectionHead}><h2>{name}</h2>{showAll && <button onClick={() => { navigate("discover"); setFilter(name.includes("condisciples") ? "Communauté" : name.includes("archives")?"Archives":"Patrimoine validé"); }}>{tr("Tout voir","See all","عرض الكل")} <ChevronRight size={16} /></button>}</div>{list.length ? <div className={styles.books}>{list.map(tile)}</div> : empty(loading ? tr("Chargement des textes…","Loading texts…","جارٍ تحميل النصوص…") : !configured ? "Catalogue non connecté dans cet aperçu." : error ? "Impossible de charger les textes." : "Aucun texte publié dans cette section.")}</section>;
   const rail=(name:string,list:Work[],scope:string)=> <section className={styles.homeShelf}><div className={styles.sectionHead}><h2>{name}</h2><button onClick={()=>discover(scope)}>{tr("Tout voir","See all","عرض الكل")} <ChevronRight size={16}/></button></div><HomeRail label={name}>{list.slice(0,6).map(tile)}</HomeRail></section>;
   const skeleton=<section className={styles.homeShelf} aria-label={tr("Chargement des œuvres","Loading works","جارٍ تحميل المؤلفات")} aria-busy="true"><div className={styles.sectionHead}><h2>{tr("Découvrir les œuvres","Explore the works","اكتشف المؤلفات")}</h2></div><div className={styles.skeletonRail} aria-hidden="true">{[0,1,2,3,4].map(i=><div key={i}><span/><i/></div>)}</div><span className="sr-only">{tr("Chargement des textes…","Loading texts…","جارٍ تحميل النصوص…")}</span></section>;
@@ -205,7 +238,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
     <main className={styles.main}>
       <header className={styles.top}>
         <button className={styles.mobileBrand} onClick={() => navigate("home")} aria-label={tr("Accueil FaydaReads","FaydaReads home","الصفحة الرئيسية")}><span className={styles.mark+" fayda-mark"} aria-hidden="true"/>FaydaReads</button>
-        {["home","discover"].includes(page)&&<label className={styles.search}><Search size={19}/><input aria-label={tr("Rechercher un texte ou un auteur","Search for a text or author","ابحث عن نص أو مؤلف")} value={query} placeholder={tr("Rechercher un texte, un auteur…","Search for a text or author…","ابحث عن نص أو مؤلف…")} onChange={e => {setQuery(e.target.value);setPage("discover");setFilter("Tout");setExcerptOnly(false);setCollection("Tout");setSubCollection("Tout");setSection("Tout");setAudioOnly(false);setLimit(48);}} /></label>}
+        {["home","discover"].includes(page)&&<label className={styles.search}><Search size={19}/><input aria-label={tr("Rechercher un texte ou un auteur","Search for a text or author","ابحث عن نص أو مؤلف")} value={query} placeholder={tr("Rechercher un texte, un auteur…","Search for a text or author…","ابحث عن نص أو مؤلف…")} onChange={e => {setQuery(e.target.value);if(page!=="discover"){resetFilters();setPage("discover");}setLimit(48);}} /></label>}
         <LanguageSelector/><Link className={styles.notificationButton} href="/communaute?onglet=inbox" aria-label={tr("Notifications","Notifications","الإشعارات")}><Bell size={20}/></Link>
         <button className={styles.profileButton} onClick={() => navigate("profile")} aria-label={user?tr("Mon profil","My profile","ملفي الشخصي"):tr("Se connecter","Sign in","تسجيل الدخول")}><UserRound size={21}/>{!user&&<span>{tr("Se connecter","Sign in","تسجيل الدخول")}</span>}</button>
       </header>
@@ -223,7 +256,7 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
           <Link href="/audio"><span><Headphones size={22}/></span>{t.audio}</Link>
           <Link href="/communaute?onglet=clubs"><span><Users size={22}/></span>{t.clubs}</Link>
         </nav>
-        {ready && lastPosition && <section className={styles.homeShelf}><h2>{tr("Reprendre ma lecture","Continue reading","متابعة القراءة")}</h2><Link className={styles.resume} href={readerPath(lastPosition.id,lastPosition.position.passageId)||"/"}><span className={styles.resumeIcon}><BookOpen size={24}/></span><div><strong>{lastPosition.id.startsWith("editorial:")?editorialDisplay(lastPosition.position.title).title:lastPosition.position.title}</strong><p>{tr("Passage","Passage","المقطع")} {lastPosition.position.index+1} {tr("sur","of","من")} {lastPosition.position.total}</p><progress className={styles.readProgress} aria-label={tr("Position dans le texte","Reading position","موضع القراءة")} value={Math.max(0,Math.min(lastPosition.position.index+1,lastPosition.position.total))} max={Math.max(1,lastPosition.position.total)}/></div><ChevronRight size={20}/></Link></section>}
+        {ready && lastPosition && <section className={styles.homeShelf}><h2>{tr("Reprendre ma lecture","Continue reading","متابعة القراءة")}</h2><Link className={styles.resume} href={readerPath(lastPosition.id,lastPosition.position.passageId)||"/"}><span className={styles.resumeIcon}><BookOpen size={24}/></span><div><strong>{lastPosition.id.startsWith("editorial:")?editorialDisplay(lastPosition.position.title).title:lastPosition.position.title}</strong><p>{tr("Passage","Passage","المقطع")} {lastPosition.position.index+1} {tr("sur","of","من")} {lastPosition.position.total}</p><progress className={styles.readProgress} aria-label={tr("Passages marqués lus","Passages marked read","المقاطع المقروءة")} value={readCount} max={Math.max(1,lastPosition.position.total)}/><small className={styles.muted}>{readCount} / {lastPosition.position.total} {tr("passages marqués lus","passages marked read","مقاطع مقروءة")}</small></div><ChevronRight size={20}/></Link></section>}
         {ready && !lastPosition && last && <section className={styles.homeShelf}><h2>{tr("Reprendre ma lecture","Continue reading","متابعة القراءة")}</h2><Link className={styles.resume} href={`/read/${encodeURIComponent(last.slug)}`}><span className={styles.resumeIcon}><BookOpen size={25}/></span><div><strong>{last.title_phonetic || last.title_ar}</strong><p>{last.title_fr} · {last.total_verses} vers</p></div><ChevronRight size={21}/></Link></section>}
         {loading&&!works.length&&skeleton}
         <HomeDiscovery items={works}/>
@@ -237,20 +270,27 @@ export default function FaydaHome({initialPage="home"}:{initialPage?:Page}) {
         <MobileSettings compact/>
         <Link href="/aide" className={styles.secondary}>{tr("Centre d’aide","Help centre","مركز المساعدة")} <ChevronRight size={16}/></Link>
       </div>}
-      {page === "discover" && <><div className={styles.pageHeading}><Link href="/explorer" className={styles.textLink}>{tr("Explorer les espaces","Explore spaces","استكشف الأقسام")} <ChevronRight size={16}/></Link><h1>{audioOnly?tr("Récitations disponibles","Available recitations","التلاوات المتاحة"):tr("Découvrir le catalogue","Discover the catalogue","اكتشف الفهرس")}</h1></div>
-        <div className={styles.filters}>{scopes.map(x=><button key={x} aria-pressed={filter===x} className={filter===x?styles.selected:""} onClick={()=>{setFilter(x);setExcerptOnly(false);setAudioOnly(false);setCollection("Tout");setSubCollection("Tout");setSection("Tout");setLimit(48);}}>{x==="Tout"?tr("Tout","All","الكل"):x==="Patrimoine validé"?tr("Patrimoine de la Fayḍa","Fayḍa heritage","تراث الفيضة"):x==="Archives"?tr("Archives du patrimoine","Heritage archives","أرشيف التراث"):tr("Plumes de la Fayḍa","Voices in writing","أقلام الفيضة")}</button>)}</div>
-        <div className={styles.catalogueFilters}>
-          {(filter==="Tout"||filter==="Patrimoine validé")&&<label className={styles.check}><input type="checkbox" checked={excerptOnly} onChange={e=>{setExcerptOnly(e.target.checked);setLimit(48);}}/> {tr("Extraits identifiés","Identified excerpts","المقتطفات المحددة")}</label>}
-          <label className={styles.check}><input type="checkbox" checked={audioOnly} onChange={e=>{setAudioOnly(e.target.checked);setExcerptOnly(false);setFilter(e.target.checked?"Patrimoine validé":"Tout");setCollection("Tout");setSubCollection("Tout");setSection("Tout");setLimit(48);}}/> {tr("Avec récitation audio","With audio recitation","مع تلاوة صوتية")}</label>
-          <label>{tr("Recueil ou catégorie","Collection or category","الديوان أو الفئة")}<select value={collection} onChange={e=>{setCollection(e.target.value);setSubCollection("Tout");setSection("Tout");setLimit(48);}}><option value="Tout">{tr("Tous les recueils","All collections","جميع الدواوين")}</option>{collections.map(c=><option key={c}>{c}</option>)}</select></label>
-          {subCollections.length>0&&<label>Ouvrage<select value={subCollection} onChange={e=>{setSubCollection(e.target.value);setSection("Tout");setLimit(48);}}><option value="Tout">{tr("Tous les ouvrages","All works","جميع المؤلفات")}</option>{subCollections.map(c=><option key={c}>{c}</option>)}</select></label>}
-          {sections.length>0&&<label>Section<select value={section} onChange={e=>{setSection(e.target.value);setLimit(48);}}><option value="Tout">{tr("Toutes les sections","All sections","جميع الأقسام")}</option>{sections.map(c=><option key={c}>{c}</option>)}</select></label>}
-          {scoped.some(isHeading)&&<label className={styles.check}><input type="checkbox" checked={showHeadings} onChange={e=>{setShowHeadings(e.target.checked);setLimit(48);}}/> Inclure les rubriques à vérifier</label>}
+      {page === "discover" && <><div className={styles.discoverHeading}><Link href="/explorer" className={styles.textLink}>{tr("Explorer les espaces","Explore spaces","استكشف الأقسام")} <ChevronRight size={16}/></Link><h1>{audioOnly?tr("Récitations disponibles","Available recitations","التلاوات المتاحة"):tr("Découvrir","Discover","اكتشف")}</h1></div>
+        <div className={styles.filters}>{scopes.map(x=><button key={x} aria-pressed={filter===x} className={filter===x?styles.selected:""} onClick={()=>{setFilter(x);setExcerptOnly(false);setAudioOnly(false);setCollection("Tout");setSubCollection("Tout");setSection("Tout");setLimit(48);}}>{x==="Tout"?tr("Tout","All","الكل"):x==="Patrimoine validé"?tr("Patrimoine","Heritage","التراث"):x==="Archives"?tr("Archives","Archives","الأرشيف"):tr("Plumes","Writings","الأقلام")}</button>)}</div>
+        <div className={styles.resultToolbar}>
+          <p role="status" className={styles.muted}>{loading?tr("Chargement…","Loading…","جارٍ التحميل…"):`${filtered.length} ${tr("textes","texts","نص")}${error||sample?" · sélection partielle":""}`}</p>
+          <button className={styles.secondary} aria-expanded={filtersOpen} aria-controls="catalogue-filters" onClick={()=>setFiltersOpen(v=>!v)}><SlidersHorizontal size={16}/> {tr("Filtres","Filters","الفلاتر")}{activeFilters>0&&` (${activeFilters})`}</button>
+          <div className={styles.viewToggle} role="group" aria-label={tr("Affichage","Display","العرض")}><button aria-label={tr("Liste compacte","Compact list","قائمة")} aria-pressed={view==="list"} onClick={()=>{setView("list");safeWrite("fayda_v12_catalogue_view","list");}}><List size={19}/></button><button aria-label={tr("Grille","Grid","شبكة")} aria-pressed={view==="grid"} onClick={()=>{setView("grid");safeWrite("fayda_v12_catalogue_view","grid");}}><LayoutGrid size={18}/></button></div>
         </div>
+        {filtersOpen&&<div id="catalogue-filters" className={styles.catalogueFilters}>
+          {(filter==="Tout"||filter==="Patrimoine validé")&&<label className={styles.check}><input type="checkbox" checked={excerptOnly} onChange={e=>{setExcerptOnly(e.target.checked);setLimit(48);}}/> {tr("Extraits identifiés","Identified excerpts","المقتطفات المحددة")}</label>}
+          <label className={styles.check}><input type="checkbox" checked={audioOnly} onChange={e=>{setAudioOnly(e.target.checked);setCollection("Tout");setSubCollection("Tout");setSection("Tout");setLimit(48);}}/> {tr("Avec récitation audio","With audio recitation","مع تلاوة صوتية")}</label>
+          <label>{tr("Recueil ou catégorie","Collection or category","الديوان أو الفئة")}<select value={collection} onChange={e=>{setCollection(e.target.value);setSubCollection("Tout");setSection("Tout");setLimit(48);}}><option value="Tout">{tr("Tous les recueils","All collections","جميع الدواوين")}</option>{collections.map(c=><option key={c}>{c}</option>)}</select></label>
+          {subCollections.length>0&&<label>{tr("Ouvrage","Work","المؤلف")}<select value={subCollection} onChange={e=>{setSubCollection(e.target.value);setSection("Tout");setLimit(48);}}><option value="Tout">{tr("Tous les ouvrages","All works","جميع المؤلفات")}</option>{subCollections.map(c=><option key={c}>{c}</option>)}</select></label>}
+          {sections.length>0&&<label>{tr("Section","Section","القسم")}<select value={section} onChange={e=>{setSection(e.target.value);setLimit(48);}}><option value="Tout">{tr("Toutes les sections","All sections","جميع الأقسام")}</option>{sections.map(c=><option key={c}>{c}</option>)}</select></label>}
+          {scoped.some(isHeading)&&<label className={styles.check}><input type="checkbox" checked={showHeadings} onChange={e=>{setShowHeadings(e.target.checked);setLimit(48);}}/> Inclure les rubriques à vérifier</label>}
+          <label>{tr("Trier","Sort","الترتيب")}<select value={sort} onChange={e=>{setSort(e.target.value==="edition"?"edition":"title");setLimit(48);}}><option value="title">{tr("Titre A–Z","Title A–Z","العنوان")}</option><option value="edition" disabled={subCollection==="Tout"}>{tr("Ordre de l’ouvrage","Book order","ترتيب الكتاب")}</option></select></label>
+          <button className={styles.secondary} onClick={resetFilters}>{tr("Réinitialiser","Reset","إعادة الضبط")}</button>
+          <Link href="/lectures-populaires" className={styles.textLink}>{tr("Les plus lus","Most read","الأكثر قراءة")} <ChevronRight size={16}/></Link>
+        </div>}
         {filter==="Archives"&&<p className={styles.muted}>Textes du catalogue historique. Leur classement et leur attribution restent à vérifier.</p>}
-        <Link href={"/recherche"+(query.trim()?"?"+new URLSearchParams({q:query.trim().slice(0,120)}).toString():"")} className={styles.secondary}><Search size={16}/> {tr("Rechercher aussi dans les vers","Search within verses","البحث في الأبيات")}</Link>
-        <p role="status" className={styles.muted}>{loading?tr("Chargement du catalogue…","Loading catalogue…","جارٍ تحميل الفهرس…"):`${filtered.length} résultat(s)${error?" · catalogue partiel":""}`}</p>
-        {filtered.length?<><div className={styles.books}>{filtered.slice(0,limit).map(tile)}</div>{filtered.length>limit&&<button className={styles.secondary} style={{marginTop:24}} onClick={()=>setLimit(n=>n+48)}>{tr("Afficher plus de textes","Show more texts","عرض المزيد من النصوص")}</button>}</>:empty(loading?tr("Chargement du catalogue…","Loading catalogue…","جارٍ تحميل الفهرس…"):!configured?"Configure Supabase pour accéder aux textes.":error?"Aucun résultat dans les sources accessibles.":tr("Aucun texte correspondant.","No matching texts.","لا توجد نصوص مطابقة."))}</>}
+        <Link href={"/recherche"+(query.trim()?"?"+new URLSearchParams({q:query.trim().slice(0,120)}).toString():"")} className={styles.verseSearch} onClick={rememberScroll}><Search size={16}/> {tr("Rechercher aussi dans les vers","Search within verses","البحث في الأبيات")}</Link>
+        {filtered.length?<><div className={view==="list"?styles.compactList:styles.books}>{filtered.slice(0,limit).map(view==="list"?compactTile:tile)}</div>{filtered.length>limit&&<button className={styles.secondary} style={{marginTop:16}} onClick={()=>setLimit(n=>n+48)}>{tr("Afficher plus de textes","Show more texts","عرض المزيد من النصوص")}</button>}</>:<>{empty(loading?tr("Chargement du catalogue…","Loading catalogue…","جارٍ تحميل الفهرس…"):!configured?"Configure Supabase pour accéder aux textes.":error?"Aucun résultat dans les sources accessibles.":tr("Aucun texte correspondant.","No matching texts.","لا توجد نصوص مطابقة."))}{!loading&&configured&&!error&&<button className={styles.secondary} onClick={()=>{resetFilters();setQuery("");}}>{tr("Parcourir tous les textes","Browse all texts","تصفح كل النصوص")}</button>}</>}</>}
       {page === "library" && <><div className={styles.pageHeading}><h1>{tr("Ma bibliothèque","My library","مكتبتي")}</h1></div><p className={styles.muted}>Tes favoris sont locaux. Tu peux les sauvegarder dans ton compte depuis Profil → Synchroniser mes lectures.</p><a href="/hors-connexion/index.html" className={styles.resume}><BookOpen/><div><strong>Ma bibliothèque hors connexion</strong><p>Retrouve les textes enregistrés sur cet appareil.</p></div><ChevronRight/></a><PersonalReadingLibrary/>{shelf(tr("Mes œuvres favorites","My favourites","مؤلفاتي المفضلة"), favoriteWorks)}</>}
       {page === "write" && <><div className={styles.pageHeading}><h1>{tr("Mon atelier","My writing studio","ورشة الكتابة")}</h1></div>
         {!draft&&<section className={styles.studioEntry}><span className={styles.studioIcon}><Feather size={25}/></span><div><h2>{tr("Mes œuvres","My works","مؤلفاتي")}</h2><p>Écris, retrouve tes œuvres en ligne et soumets-les à validation.</p></div><Link href="/communaute?onglet=works" className={styles.primary}>{user?"Ouvrir mon espace auteur":"Écrire avec mon compte"} <ChevronRight size={16}/></Link></section>}

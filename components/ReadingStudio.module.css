@@ -154,3 +154,11 @@
 .shell[data-theme=paper]{--bg:#F1ECE4;--card:#FFFCF8;--ink:#272D50;--muted:#575E78;--line:#D8D3CE;--brand:#272D50;--accent:#E5E2EE}
 .shell[data-theme=night]{--bg:#191D33;--card:#252B45;--ink:#F4EDE6;--muted:#BCC3D9;--line:#4B526E;--brand:#DDA781;--on:#272D50;--accent:#45364A}
 .shell .controls .mainBtn{background:#DDA781;color:#272D50;border-color:#DDA781}
+/* V12 : continuous mode does not record a read until explicitly selected. */
+.readModes{display:flex;gap:8px;margin:9px 0 12px}
+.readModes button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:9px;color:var(--ink);font:inherit;font-size:.85rem;background:var(--card)}
+.readModes button[aria-pressed=true]{border-color:var(--brand);background:var(--accent);font-weight:700}
+.continuous{display:grid;gap:10px}
+.continuous .passage{margin:0}
+.continuousLabel{display:flex;align-items:center;gap:10px;justify-content:space-between;width:100%;min-height:44px;color:var(--ink);font-weight:700;text-align:start}
+.continuousLabel span{font-size:.8rem;color:var(--muted)}

@@ -45,3 +45,9 @@
 .card .cover[data-tone="5"]{background:var(--fayda-cover-5)}
 .card .cover[data-tone="6"]{background:var(--fayda-cover-6)}
 .card .cover[data-tone="7"]{background:var(--fayda-cover-7)}
+.shelf{margin-block:4px 12px;gap:9px}
+.group{gap:5px}
+.rail{padding-bottom:5px}
+.card .name{display:block;min-height:2.7em}
+.cover strong{line-height:1.17;overflow-wrap:anywhere}
+@media(max-width:450px){.cover{gap:3px;padding:8px 7px}.cover:not(:has(img))::before{width:19px;height:19px;flex-basis:19px}.cover strong{font-size:clamp(.66rem,2.5vw,.83rem)}.cover .ar{font-size:clamp(.85rem,3vw,1.05rem)}}
