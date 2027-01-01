@@ -7,6 +7,7 @@ import {contentsPage,contentsPageSize,type ContentsNode} from "../lib/book-tree"
 import {bookTextTitle} from "../lib/book-contents";
 import type {PublicBookRow as Row} from "../lib/public-reading";
 import styles from "./PublicBook.module.css";
+import HeritageReportButton from "./HeritageReportButton";
 
 export const readHref=(id:string)=>"/patrimoine?oeuvre="+encodeURIComponent(id);
 type Titles=Map<string,ReturnType<typeof bookTextTitle>>;
@@ -52,6 +53,7 @@ export default function BookContentsTree({nodes,titles,path,all,onToggle,last,co
     {open&&<div className={styles.branchBody}>
      {label.shortTitle!==n.title&&<p className={styles.fullTitle} dir="auto">{n.title}</p>}
      {n.rows.length>0&&<TextList rows={n.rows} titles={titles} last={last} all={all}/>}
+     {n.key.startsWith("section:")&&<HeritageReportButton kind="section" id={n.key.slice(8)} label={n.title}/>}
      {n.children.length>0&&<div className={styles.nested}>{render(n.children,next)}</div>}
     </div>}
    </section>;

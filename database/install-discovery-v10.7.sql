@@ -1,7 +1,5 @@
 -- Après V10.0. Classements publics agrégés. Aucun texte ni événement modifié.
 begin;
--- La fonction privilégiée reste dans le schéma privé pour agréger les lectures consenties.
--- Aucun ID de lecteur ni événement individuel n'est retourné. Seulement 2 fenêtres fixes.
 create or replace function fayda_discovery_private.popular_period_v107(days_count integer)
 returns table(id uuid,title text,author text,collection text,edition jsonb,incipit text,incipit_ar text,reads bigint)
 language sql stable security definer set search_path='' as $$

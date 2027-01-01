@@ -1,6 +1,6 @@
-# FaydaReads V10.3
+# FaydaReads V13.3
 
-Voir [README-V10.3.md](README-V10.3.md) pour les nouveautés, les décisions éditoriales et la mise à jour.
+Voir [README-V13.3.md](README-V13.3.md) pour la mise à jour cumulative, la migration SQL et les tests. Ne pas déployer automatiquement.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

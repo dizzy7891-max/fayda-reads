@@ -9,6 +9,7 @@ import {ArrowLeft,ChevronRight,Search,X} from "lucide-react";
 import {safeHttps} from "../lib/books";
 import styles from "./PublicBook.module.css";
 import {lastBookPosition,type LibrarySection,type Placement} from "../lib/library-structure";
+import HeritageReportButton from "./HeritageReportButton";
 import BookContentsTree,{TextList,readHref} from "./BookContentsTree";
 import {contentsTree,branchPath,toggleBranch} from "../lib/book-tree";
 import {bookContents} from "../lib/book-contents";
@@ -74,6 +75,7 @@ export default function PublicBook({id,initialSection="",initialData}:{id:string
      {resume?<><Link className={styles.primary} href={"/patrimoine?"+new URLSearchParams({oeuvre:resume.id,passage:resume.passageId}).toString()}>{tr("Reprendre la lecture","Continue reading","متابعة القراءة")} <ChevronRight size={17}/></Link><Link className={styles.secondary} href={readHref(book.id)+"&debut=1"}>{tr("Lire depuis le début","Read from the beginning","القراءة من البداية")}</Link></>:<Link className={styles.primary} href={readHref(book.id)}>{tr("Commencer la lecture","Start reading","بدء القراءة")} <ChevronRight size={17}/></Link>}
      {resume&&<p className={styles.resume}>Dernière lecture : <bdi>{resume.title}</bdi></p>}
     </div>
+    <HeritageReportButton kind="book" id={id} label={title}/>
     {book.edition.book_reference&&<details className={styles.source}><summary>{tr("Source et édition","Source and edition","المصدر والطبعة")}</summary><p>{book.edition.book_reference}</p></details>}
    </section>
    <section id="sommaire" className={styles.contents} aria-labelledby="contents-title">
