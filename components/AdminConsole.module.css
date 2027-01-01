@@ -53,3 +53,6 @@
 .removalDialogBody>.actions button{flex:1 1 140px}
 .removalDialogBody>.primary,.removalDialogBody>.danger{width:100%}
 @media(max-width:600px){.removalDialogHeader{padding:12px 14px}.removalDialogBody{padding:8px 14px 16px}.removalDialogBody>.actions button{flex:1 1 100px}}
+
+.revisionDiff{padding:.65rem 0;border-top:1px solid currentColor;overflow-wrap:anywhere}
+.revisionDiff p{margin:.3rem 0;white-space:pre-wrap}

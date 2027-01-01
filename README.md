@@ -1,6 +1,6 @@
-# FaydaReads V13.5
+# FaydaReads V13.6
 
-Voir [README-V13.5.md](README-V13.5.md) pour le studio de récitation, les tests et l’installation manuelle. Ne pas déployer automatiquement.
+Voir [README-V13.6.md](README-V13.6.md) pour la mise à jour des ouvrages existants, les tests et l’installation manuelle. Ne pas déployer automatiquement.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
