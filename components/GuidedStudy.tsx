@@ -6,17 +6,17 @@ import type {StudyPlan} from "../lib/study-plan";
 import {targetFor,studyHint,studyLanguage,type StudyTarget} from "../lib/study-session";
 import {fetchPublicEditorial,fetchPublicCommunity,fetchPublicHeritage} from "../lib/public-reading";
 import {memoryKey,memoryTitlesKey,rateMemory,type MemoryMap} from "../lib/learning";
-import {readLocal,writeLocal} from "../lib/reading";
+import {type ReadingBook,readLocal,writeLocal} from "../lib/reading";
 import Link from "./SmartLink";
 import css from "./NextStage.module.css";
 type Item=ReturnType<typeof reviewItems>[number];
 export default function GuidedStudy({items,focus,onExit,onRated}:{items:Item[];focus:StudyPlan["focus"];onExit:()=>void;onRated:()=>void}){
  const [index,setIndex]=useState(0),[target,setTarget]=useState<StudyTarget|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[hint,setHint]=useState(false),[revealed,setRevealed]=useState(false),[answer,setAnswer]=useState(""),[label,setLabel]=useState(""),[unverified,setUnverified]=useState(false),[results,setResults]=useState<("remembered"|"again"|"skipped")[]>([]),[attempt,setAttempt]=useState(0);
- const item=items[index],lastAdvanced=useRef(-1);
+ const item=items[index],lastAdvanced=useRef(-1),books=useRef(new Map<string,ReadingBook>());
  useEffect(()=>{if(!item)return;let live=true;const t=setTimeout(()=>{setLoading(true);setTarget(null);setError("");setHint(false);setRevealed(false);setAnswer("");setLabel("");setUnverified(false);
   const pos=item.book.indexOf(":"),kind=item.book.slice(0,pos),id=item.book.slice(pos+1);
   const fetcher=kind==="editorial"?fetchPublicEditorial:kind==="community"?fetchPublicCommunity:kind==="heritage"?fetchPublicHeritage:null;
-  void (async()=>{try{if(!fetcher)throw Error();const book=await fetcher(id);const p=book.passages.find(p=>p.id===item.passage);if(!p||book.id!==item.book)throw Error();const chosen=targetFor(p,focus);if(!chosen)throw Error();if(live){setTarget(chosen);setLabel(p.label);setUnverified(p.verified===false);}}catch{if(live)setError("Passage indisponible ou retiré. Réessaie ou passe à la suite.");}finally{if(live)setLoading(false);}})();
+  void (async()=>{try{if(!fetcher)throw Error();const book=books.current.get(item.book)||await fetcher(id);if(book.id===item.book&&live)books.current.set(item.book,book);const p=book.passages.find(p=>p.id===item.passage);if(!p||book.id!==item.book)throw Error();const chosen=targetFor(p,focus);if(!chosen)throw Error();if(live){setTarget(chosen);setLabel(p.label);setUnverified(p.verified===false);}}catch{if(live)setError("Passage indisponible ou retiré. Réessaie ou passe à la suite.");}finally{if(live)setLoading(false);}})();
  },0);return()=>{live=false;clearTimeout(t);};},[item,focus,attempt]);
  function advance(result:"remembered"|"again"|"skipped"){if(!item||lastAdvanced.current===index)return;lastAdvanced.current=index;setLoading(true);setRevealed(false);setTarget(null);setResults(old=>[...old,result]);setIndex(n=>n+1);}
  function rate(ok:boolean){if(!item||!target||!revealed||loading||lastAdvanced.current===index)return;const map=readLocal<MemoryMap>(memoryKey,{});if(!writeLocal(memoryKey,{...map,[item.key]:rateMemory(map[item.key],ok)})){setError("Stockage indisponible. La révision n’a pas été enregistrée.");return;}writeLocal(memoryTitlesKey,{...readLocal<Record<string,string>>(memoryTitlesKey,{}),[item.key]:item.title});advance(ok?"remembered":"again");onRated();}

@@ -1,6 +1,6 @@
-# FaydaReads V13.3.1
+# FaydaReads V13.4
 
-Voir [README-V13.3.1.md](README-V13.3.1.md) pour la stabilisation cumulative, les tests et l’installation manuelle. Ne pas déployer automatiquement.
+Voir [README-V13.4.md](README-V13.4.md) pour l’apprentissage cumulatif, les tests et l’installation manuelle. Ne pas déployer automatiquement.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

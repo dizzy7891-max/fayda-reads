@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||"playwright");
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE,args:["--no-sandbox"]}:{})});
+try{
+ const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
+ const page=await ctx.newPage(),base=process.env.TEST_BASE_URL||"http://127.0.0.1:3334",id="11111111-1111-4111-8111-111111111111";
+ const calls=[];await ctx.route("https://example.supabase.co/**",r=>{calls.push(r.request().url());return r.fulfill({status:200,headers:{"access-control-allow-origin":"*","access-control-allow-headers":"*","content-type":"application/json"},body:"[]"});});
+ await page.goto(base+"/texte/"+id);await page.getByRole("button",{name:"Mémoriser ce texte",exact:true}).click();
+ const panel=page.getByRole("region",{name:"Entraînement de mémorisation"});
+ await panel.getByRole("button",{name:"Commencer l’entraînement"}).waitFor();
+ const before=calls.length;
+ const readingBefore=await page.evaluate(()=>localStorage.getItem("fayda_v35_completed"));
+ await panel.getByLabel("Répétitions par passage").selectOption("1");
+ await panel.getByRole("button",{name:"Commencer l’entraînement"}).click();
+ await panel.getByText("مِثَالٌ لِلاخْتِبَارِ",{exact:true}).waitFor();
+ await panel.getByRole("button",{name:/Répétition faite/}).click();
+ await panel.getByText("مِثَالٌ ────",{exact:true}).waitFor();
+ assert.equal(await panel.getByText("مِثَالٌ لِلاخْتِبَارِ",{exact:true}).count(),0);
+ await panel.getByRole("button",{name:"Masquer tout le passage"}).click();
+ await panel.getByLabel("Ma réponse (facultative)").fill("مِثَالٌ");
+ await panel.getByRole("button",{name:"Révéler le passage"}).click();
+ await panel.getByText("مِثَالٌ لِلاخْتِبَارِ",{exact:true}).waitFor();
+ await panel.getByRole("button",{name:"Je m’en souviens"}).click();
+ await panel.getByRole("heading",{name:"Séance terminée"}).waitFor();
+ const result=await page.evaluate(()=>JSON.parse(localStorage.getItem("fayda_v28_memory")||"{}"));
+ assert.equal(result[JSON.stringify(["editorial:"+id,"v1"])].stage,1);
+ assert.equal(await page.evaluate(()=>localStorage.getItem("fayda_v35_completed")),readingBefore);
+ assert.equal(calls.length,before);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await panel.getByRole("link",{name:"Mon apprentissage"}).click();await page.getByRole("heading",{name:"Mes textes travaillés"}).waitFor();
+ await page.setViewportSize({width:320,height:650});await page.evaluate(()=>localStorage.setItem("fayda-interface-v47","ar"));
+ await page.goto(base+"/texte/"+id);await page.getByRole("button",{name:"حفظ هذا النص",exact:true}).click();
+ await page.getByRole("heading",{name:"حفظ هذا النص"}).waitFor();
+ assert.equal(await page.locator("html").getAttribute("dir"),"rtl");
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ console.log("V13.4 mobile simulé : répétition, masquage, rappel, évaluation, calendrier, zéro appel supplémentaire, progression de lecture intacte, RTL 320px : OK.");
+}finally{await browser.close();}
