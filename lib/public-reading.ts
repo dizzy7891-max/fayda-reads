@@ -90,9 +90,45 @@ export async function searchPublicLibrary(q:string,field:import("./search-text")
  return {hits,more:hits.length>=25&&page<200,legacy:true};
 }
 
-// Cheap existence check; only load the published index for genuinely structured books.
-export async function fetchPublicHomeChapterIndex(bookId:string){
- const r=await publicDb().from("fayda_library_sections").select("id").eq("book_id",bookId).eq("status","published").eq("kind","chapter").is("parent_id",null).limit(1);
- if(r.error){if(["42P01","PGRST205"].includes(r.error.code))return null;throw r.error;}
- return r.data?.length?fetchPublicBookIndex(bookId):null;
+// Home shelves only need published document IDs and hierarchy, not titles or incipits.
+export type HomeChapterIndex={
+ rows:{id:string;edition:{book_id?:string}}[];
+ sections:import("./library-structure").LibrarySection[];
+ placements:import("./library-structure").Placement[];
+};
+async function readHomePages<T>(query:(offset:number,end:number)=>PromiseLike<{data:unknown;error:{code?:string}|null}>):Promise<T[]>{
+ const rows:T[]=[];
+ for(let offset=0;offset<10000;offset+=200){
+  const r=await query(offset,offset+199);
+  if(r.error)throw r.error;
+  if(!Array.isArray(r.data))throw Error("Structure indisponible.");
+  rows.push(...r.data as T[]);
+  if(r.data.length<200)return rows;
+ }
+ throw Error("Structure trop volumineuse.");
+}
+export async function fetchPublicHomeChapterIndexes(bookIds:string[],db=publicDb()):Promise<Record<string,HomeChapterIndex>>{
+ const ids=[...new Set(bookIds.filter(Boolean))];
+ const result:Record<string,HomeChapterIndex>=Object.create(null);
+ const {sectionColumns}=await import("./library-structure");
+ // Bound PostgREST URLs and parallelism; every lookup uses published anonymous rows.
+ for(let i=0;i<ids.length;i+=50){
+  const batch=ids.slice(i,i+50);
+  let roots:{book_id:string}[];
+  try{
+   roots=await readHomePages((a,b)=>db.from("fayda_library_sections").select("book_id,id").in("book_id",batch).eq("status","published").eq("kind","chapter").is("parent_id",null).order("id").range(a,b));
+  }catch(e){if(["42P01","PGRST205"].includes((e as {code?:string})?.code||""))return result;continue;}
+  const matches=batch.filter(id=>roots.some(r=>r.book_id===id));
+  for(let j=0;j<matches.length;j+=3)await Promise.all(matches.slice(j,j+3).map(async id=>{
+   try{
+    const [rows,sections,placements]=await Promise.all([
+     readHomePages<HomeChapterIndex["rows"][number]>((a,b)=>db.from("fayda_heritage").select("id,edition").eq("edition->>book_id",id).order("id").range(a,b)),
+     readHomePages<HomeChapterIndex["sections"][number]>((a,b)=>db.from("fayda_library_sections").select(sectionColumns).eq("book_id",id).eq("status","published").order("id").range(a,b)),
+     readHomePages<HomeChapterIndex["placements"][number]>((a,b)=>db.from("fayda_library_placements").select("corpus_id,book_id,section_id").eq("book_id",id).order("corpus_id").range(a,b))
+    ]);
+    result[id]={rows:rows.filter(r=>r.edition?.book_id===id),sections:sections.filter(s=>s.book_id===id&&s.status==="published"),placements:placements.filter(p=>p.book_id===id)};
+   }catch{/* keep the accessible full-book card */}
+  }));
+ }
+ return result;
 }

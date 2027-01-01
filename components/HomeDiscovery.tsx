@@ -5,7 +5,7 @@ import Link from "./SmartLink";
 import {useInterfaceLanguage} from "./InterfaceLanguage";
 import {useMobile} from "./MobileProvider";
 import {cardTitle,fallbackBooks,type BookCard,type PopularRow,loadPopularPeriod,type PopularPeriod} from "../lib/discovery-v10";
-import {editorialItem,loadCatalogue,recommendCatalogue,title,author,type CatalogueItem} from "../lib/catalogue";
+import {editorialItem,recommendCatalogue,title,author,type CatalogueItem} from "../lib/catalogue";
 import {readLocal,storageKeys} from "../lib/reading";
 import {editorialDisplay} from "../lib/editorial-display";
 import {configured} from "../lib/supabase-config";
@@ -33,26 +33,27 @@ export default function HomeDiscovery({items,initialBooks}:{items:CatalogueItem[
  const mobile=useMobile();
  const [period,setPeriod]=useState<PopularPeriod>(30),[actualPeriod,setActualPeriod]=useState<PopularPeriod>(30),[legacy,setLegacy]=useState(false);
  const [popularStatus,setPopularStatus]=useState<"loading"|"ready"|"error">("loading");
+ const [booksResolved,setBooksResolved]=useState(initialBooks!==undefined);
  const [books,setBooks]=useState<BookCard[]|null>(initialBooks??null),[popular,setPopular]=useState<PopularRow[]>([]),[curated,setCurated]=useState<BookCard[]>([]),[personal,setPersonal]=useState<{work:CatalogueItem;reason:string}[]>([]);
- useEffect(()=>{if(!configured)return;let live=true;void(async()=>{try{const {getSupabase}=await import("../lib/supabase");const db=getSupabase();const [b,c]=await Promise.all([initialBooks?Promise.resolve({data:initialBooks,error:null}):db.rpc("fayda_home_books_v10").range(0,999),db.rpc("fayda_curated_v10").limit(12)]);if(!live)return;if(!b.error)setBooks(b.data||[]);if(!c.error)setCurated(c.data||[]);}catch{/* keep catalogue fallback */}})();return()=>{live=false};},[]);
+ useEffect(()=>{if(!configured)return;let live=true;void(async()=>{try{const {getSupabase}=await import("../lib/supabase");const db=getSupabase();const [b,c]=await Promise.all([initialBooks?Promise.resolve({data:initialBooks,error:null}):db.rpc("fayda_home_books_v10").range(0,999),db.rpc("fayda_curated_v10").limit(12)]);if(!live)return;if(!b.error)setBooks(b.data||[]);if(!c.error)setCurated(c.data||[]);}catch{/* keep catalogue fallback */}finally{if(live)setBooksResolved(true);}})();return()=>{live=false};},[]);
  useEffect(()=>{let live=true;const t=setTimeout(()=>{setPopularStatus("loading");setPopular([]);if(!configured){setPopularStatus("error");return;}void loadPopularPeriod(period,5).then(r=>{if(live){setPopular(r.rows);setActualPeriod(r.period);setLegacy(r.legacy);setPopularStatus("ready");}}).catch(()=>{if(live)setPopularStatus("error");});},0);return()=>{live=false;clearTimeout(t);};},[period]);
- useEffect(()=>{if(!configured||!mobile.ready||mobile.dataSaver||readLocal<boolean>("fayda_v8_recommend",false)!==true)return;let live=true;void(async()=>{try{const f=readLocal<string[]>("fayda_v2_favorites",[]),r=Object.keys(readLocal<Record<string,unknown>>(storageKeys.progress,{})),i=readLocal<string[]>("fayda_v8_interests",[]);if(!Array.isArray(f)||!Array.isArray(i)||!(f.length||r.length||i.length))return;const {getSupabase}=await import("../lib/supabase");const result=await loadCatalogue(getSupabase(),60);if(live)setPersonal(recommendCatalogue(result.items,f,r,i,5).filter(x=>x.score>1));}catch{}})();return()=>{live=false};},[mobile.ready,mobile.dataSaver]);
+ // Personal suggestions use the already loaded public catalogue (no extra fetch).
+ useEffect(()=>{if(!configured||!mobile.ready||mobile.dataSaver||readLocal<boolean>("fayda_v8_recommend",false)!==true){setPersonal([]);return;}try{const f=readLocal<string[]>("fayda_v2_favorites",[]),r=Object.keys(readLocal<Record<string,unknown>>(storageKeys.progress,{})),i=readLocal<string[]>("fayda_v8_interests",[]);if(!Array.isArray(f)||!Array.isArray(i)||!(f.length||r.length||i.length)){setPersonal([]);return;}setPersonal(recommendCatalogue(items,f,r,i,5).filter(x=>x.score>1));}catch{setPersonal([]);}},[mobile.ready,mobile.dataSaver,items]);
  const base=useMemo(()=>books??fallbackBooks(items),[books,items]);
- const [chapters,setChapters]=useState<Record<string,ChapterCard[]>>({});
+ const key=JSON.stringify(base.filter(canExpand).map(b=>b.id).sort());
+ const [indexes,setIndexes]=useState<Record<string,import("../lib/public-reading").HomeChapterIndex>>({});
  useEffect(()=>{
-  if(!configured)return;
+  if(!configured||!booksResolved)return;
   let live=true;
-  void(async()=>{
-   const candidates=base.filter(canExpand);
-   const {fetchPublicHomeChapterIndex}=await import("../lib/public-reading");
-   const result:Record<string,ChapterCard[]>={};
-   for(let i=0;i<candidates.length&&live;i+=3)await Promise.all(candidates.slice(i,i+3).map(async b=>{
-    try{const index=await fetchPublicHomeChapterIndex(b.id);if(index)result[b.id]=chapterCards(b,index);}catch{/* keep the accessible full-book card */}
-   }));
-   if(live)setChapters(result);
-  })().catch(()=>{if(live)setChapters({});});
+  const ids=JSON.parse(key) as string[];
+  if(ids.length)void import("../lib/public-reading").then(({fetchPublicHomeChapterIndexes})=>fetchPublicHomeChapterIndexes(ids)).then(result=>{if(live)setIndexes(result);}).catch(()=>{if(live)setIndexes({});});
   return()=>{live=false};
- },[base]);
+ },[key,booksResolved]);
+ const chapters=useMemo(()=>{
+  const result:Record<string,ChapterCard[]>={};
+  for(const b of base)if(indexes[b.id])result[b.id]=chapterCards(b,indexes[b.id]);
+  return result;
+ },[base,indexes]);
  const groups=homeShelves(base,chapters);
  const recent=(books||[]).filter(b=>b.published_at&&Date.parse(b.published_at)>0).sort((a,b)=>Date.parse(b.published_at!)-Date.parse(a.published_at!)).slice(0,8);
  return <>

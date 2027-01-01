@@ -1,7 +1,7 @@
 import {bookHref,collectionName,groupBooks,type BookCard} from "./discovery-v10";
 import {normalize} from "./catalogue";
-import {sectionPath,type LibrarySection,type Placement} from "./library-structure";
-import type {PublicBookRow} from "./public-reading";
+import {sectionPath} from "./library-structure";
+import type {HomeChapterIndex} from "./public-reading";
 
 export type ChapterCard=BookCard&{sectionId:string;shortTitle:string;shortArabic?:string;bookId:string};
 export type RailCard=BookCard|ChapterCard;
@@ -52,7 +52,7 @@ export function chapterDisplay(title:string,collection:string,bookTitle:string,a
  const alias=jamiu?aliases.find(a=>normalize(a[0])===normalize(title)):undefined;
  return {shortTitle:alias?.[1]||title,shortArabic:alias?.[2]||arabic||undefined};
 }
-export function chapterCards(book:BookCard,index:{rows:PublicBookRow[];sections:LibrarySection[];placements:Placement[]}):ChapterCard[]{
+export function chapterCards(book:BookCard,index:HomeChapterIndex):ChapterCard[]{
  if(!canExpand(book))return [];
  const visible=index.sections.filter(s=>s.book_id===book.id&&s.status==="published");
  const placements=new Map(index.placements.filter(p=>p.book_id===book.id).map(p=>[p.corpus_id,p.section_id]));
