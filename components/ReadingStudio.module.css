@@ -162,3 +162,5 @@
 .continuous .passage{margin:0}
 .continuousLabel{display:flex;align-items:center;gap:10px;justify-content:space-between;width:100%;min-height:44px;color:var(--ink);font-weight:700;text-align:start}
 .continuousLabel span{font-size:.8rem;color:var(--muted)}
+/* Transliteration remains LTR even when the surrounding interface is Arabic. */
+.phonetic{direction:ltr;text-align:left;unicode-bidi:isolate}

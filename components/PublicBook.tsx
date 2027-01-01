@@ -1,4 +1,5 @@
 "use client";
+import {useInterfaceLanguage} from "./InterfaceLanguage";
 import {brandCover} from "../lib/brand";
 import {editorialTitle,editorialDisplay} from "../lib/editorial-display";
 import {useEffect,useMemo,useState} from "react";
@@ -27,15 +28,16 @@ function BookCover({title,arabic,author,url,tone}:{title:string;arabic?:string;a
  </div>;
 }
 const quantity=(n:number)=>n+" texte"+(n===1?"":"s");
-export default function PublicBook({id,initialSection=""}:{id:string;initialSection?:string}){
- const [sections,setSections]=useState<LibrarySection[]>([]),[placements,setPlacements]=useState<Placement[]>([]);
- const [rows,setRows]=useState<Row[]>([]),[error,setError]=useState(""),[loading,setLoading]=useState(true);
+export default function PublicBook({id,initialSection="",initialData}:{id:string;initialSection?:string;initialData?:Awaited<ReturnType<typeof fetchPublicBookIndex>>}){
+ const {tr}=useInterfaceLanguage();
+ const [sections,setSections]=useState<LibrarySection[]>(initialData?.sections??[]),[placements,setPlacements]=useState<Placement[]>(initialData?.placements??[]);
+ const [rows,setRows]=useState<Row[]>(initialData?.rows??[]),[error,setError]=useState(""),[loading,setLoading]=useState(!initialData);
  const [attempt,setAttempt]=useState(0);
  const [resume,setResume]=useState<{id:string;passageId:string;title:string}|null>(null);
  const [query,setQuery]=useState(""),[path,setPath]=useState<string[]>([]),[all,setAll]=useState(false);
  useEffect(()=>{let active=true;void(async()=>{
   try{
-   const data=await fetchPublicBookIndex(id);
+   const data=initialData&&attempt===0?initialData:await fetchPublicBookIndex(id);
    if(!active)return;
    setRows(data.rows);setSections(data.sections);setPlacements(data.placements);
    const positions=readLocal<Record<string,Position>>(storageKeys.progress,{});
@@ -47,7 +49,7 @@ export default function PublicBook({id,initialSection=""}:{id:string;initialSect
    setResume(last?{id:last.id,passageId:positions["editorial:"+last.id].passageId,title:editorialTitle(last.title)}:null);
   }catch(e){if(active)setError(e instanceof Error?e.message:"Ouvrage indisponible.");}
   finally{if(active)setLoading(false);}
- })();return()=>{active=false;};},[id,initialSection,attempt]);
+ })();return()=>{active=false;};},[id,initialSection,attempt,initialData]);
  useEffect(()=>{if(!loading&&initialSection&&!error&&rows.length){const frame=requestAnimationFrame(()=>document.getElementById("sommaire")?.scrollIntoView({block:"start"}));return()=>cancelAnimationFrame(frame);}},[loading,initialSection,error,rows.length]);
  const book=rows[0];
  const {shown,groups,allGroups,counts,titles}=useMemo(()=>bookContents(rows,sections,placements,query,""),[rows,sections,placements,query]);
@@ -57,7 +59,7 @@ export default function PublicBook({id,initialSection=""}:{id:string;initialSect
  const arabic=book?.edition.book_title_ar?editorialTitle(book.edition.book_title_ar):undefined;
  const author=book?editorialDisplay(book.title,book.author).author||book.author:"";
  return <main className={styles.root}>
-  <header className={styles.header}><Link href="/" className={styles.brand}><span className="fayda-mark" aria-hidden="true"/>FaydaReads</Link><Link href="/bibliotheque-patrimoine" className={styles.back}><ArrowLeft size={17}/> Patrimoine</Link></header>
+  <header className={styles.header}><Link href="/" className={styles.brand}><span className="fayda-mark" aria-hidden="true"/>FaydaReads</Link><Link href="/bibliotheque-patrimoine" className={styles.back}><ArrowLeft size={17}/> {tr("Patrimoine","Heritage","التراث")}</Link></header>
   {loading?<p role="status">Chargement…</p>:error?<div><p role="alert" className={styles.error}>{error}</p><button type="button" className={styles.secondary} onClick={()=>{setError("");setLoading(true);setAttempt(n=>n+1);}}>Réessayer</button></div>:!book?<p>Aucun texte publié dans cet ouvrage.</p>:<>
    <section className={styles.hero} aria-labelledby="book-title">
     <BookCover key={book.edition.cover_url||id} title={title} arabic={arabic} author={author} url={book.edition.cover_url} tone={brandCover("editorial",undefined,id)}/>
@@ -69,15 +71,15 @@ export default function PublicBook({id,initialSection=""}:{id:string;initialSect
      <p className={styles.count}>{quantity(rows.length)} publié{rows.length===1?"":"s"}</p>
     </div>
     <div className={styles.readActions}>
-     {resume?<><Link className={styles.primary} href={"/patrimoine?"+new URLSearchParams({oeuvre:resume.id,passage:resume.passageId}).toString()}>Reprendre la lecture <ChevronRight size={17}/></Link><Link className={styles.secondary} href={readHref(book.id)+"&debut=1"}>Lire depuis le début</Link></>:<Link className={styles.primary} href={readHref(book.id)}>Commencer la lecture <ChevronRight size={17}/></Link>}
+     {resume?<><Link className={styles.primary} href={"/patrimoine?"+new URLSearchParams({oeuvre:resume.id,passage:resume.passageId}).toString()}>{tr("Reprendre la lecture","Continue reading","متابعة القراءة")} <ChevronRight size={17}/></Link><Link className={styles.secondary} href={readHref(book.id)+"&debut=1"}>{tr("Lire depuis le début","Read from the beginning","القراءة من البداية")}</Link></>:<Link className={styles.primary} href={readHref(book.id)}>{tr("Commencer la lecture","Start reading","بدء القراءة")} <ChevronRight size={17}/></Link>}
      {resume&&<p className={styles.resume}>Dernière lecture : <bdi>{resume.title}</bdi></p>}
     </div>
-    {book.edition.book_reference&&<details className={styles.source}><summary>Source et édition</summary><p>{book.edition.book_reference}</p></details>}
+    {book.edition.book_reference&&<details className={styles.source}><summary>{tr("Source et édition","Source and edition","المصدر والطبعة")}</summary><p>{book.edition.book_reference}</p></details>}
    </section>
    <section id="sommaire" className={styles.contents} aria-labelledby="contents-title">
-    <div className={styles.heading}><h2 id="contents-title">Sommaire</h2><span role="status">{quantity(shown.length)}{shown.length!==rows.length?" sur "+rows.length:""}</span></div>
+    <div className={styles.heading}><h2 id="contents-title">{tr("Sommaire","Contents","الفهرس")}</h2><span role="status">{quantity(shown.length)}{shown.length!==rows.length?" sur "+rows.length:""}</span></div>
     <div className={styles.filters}>
-     <label className={styles.search}><Search size={18} aria-hidden="true"/><input aria-label="Rechercher dans tout l’ouvrage" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Titre arabe ou phonétique…"/>{query&&<button type="button" aria-label="Effacer la recherche" onClick={()=>setQuery("")}><X size={18}/></button>}</label>
+     <label className={styles.search}><Search size={18} aria-hidden="true"/><input aria-label="Rechercher dans tout l’ouvrage" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={tr("Titre arabe ou phonétique…","Arabic or transliterated title…","عنوان عربي أو بالنقل الصوتي…")}/>{query&&<button type="button" aria-label="Effacer la recherche" onClick={()=>setQuery("")}><X size={18}/></button>}</label>
     </div>
     {searching?<div className={styles.groups} key={query}>
       {!shown.length?<p className={styles.empty}>Aucun texte publié correspondant.</p>:<>
@@ -86,8 +88,8 @@ export default function PublicBook({id,initialSection=""}:{id:string;initialSect
       </>}
     </div>:<>
      <div className={styles.treeActions}>
-      <button type="button" onClick={()=>{setAll(true);setPath([]);}} disabled={all}>Tout déplier</button>
-      <button type="button" onClick={()=>{setAll(false);setPath([]);}} disabled={!all&&!path.length}>Tout replier</button>
+      <button type="button" onClick={()=>{setAll(true);setPath([]);}} disabled={all}>{tr("Tout déplier","Expand all","توسيع الكل")}</button>
+      <button type="button" onClick={()=>{setAll(false);setPath([]);}} disabled={!all&&!path.length}>{tr("Tout replier","Collapse all","طي الكل")}</button>
      </div>
      <BookContentsTree nodes={tree} titles={titles} path={path} all={all} collection={book.collection} bookTitle={title} last={resume?.id} onToggle={next=>{setPath(all?next.slice(0,-1):toggleBranch(path,next));setAll(false);}}/>
     </>}

@@ -9,6 +9,7 @@ export const useInterfaceLanguage=()=>useContext(C);
 export function LanguageProvider({children}:{children:ReactNode}){
  const [lang,setLang]=useState<InterfaceLanguage>("fr");
  useEffect(()=>{const timer=setTimeout(()=>{try{const saved=localStorage.getItem(languageKey);const valid=cleanLanguage(saved);setLang(valid);if(saved&&saved!==valid)localStorage.setItem(languageKey,valid);}catch{}},0);return()=>clearTimeout(timer);},[]);
+ useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";},[lang]);
  function setLanguage(l:InterfaceLanguage){setLang(l);try{localStorage.setItem(languageKey,l);}catch{}}
  const tr:Translator=(fr,en,ar)=>lang==="en"?en:lang==="ar"?ar:fr;
  return <C.Provider value={{language:lang,setLanguage,t:copy[lang],tr}}>{children}</C.Provider>;

@@ -13,7 +13,7 @@ assert.equal(intercept('/hors-connexion/reader.js?private=1'),undefined);
 assert.equal(intercept('/hors-connexion/index.html','POST'),undefined);
 assert.equal(intercept('/admin'),undefined);
 assert.equal(intercept('https://external.invalid/hors-connexion/index.html'),undefined);
-for(const file of ['../public/sw.js','../public/hors-connexion/sw.js'])assert.match(await readFile(new URL(file,import.meta.url),'utf8'),/shell-v1200/);
+for(const file of ['../public/sw.js','../public/hors-connexion/sw.js'])assert.match(await readFile(new URL(file,import.meta.url),'utf8'),/shell-v1250/);
 console.log('V11.0.1 : isolation du cache hors connexion, ressources publiques et version des caches vérifiées.');
 
 const css=await readFile(new URL('../app/globals.css',import.meta.url),'utf8');

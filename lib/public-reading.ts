@@ -47,8 +47,8 @@ export async function searchDocuments(q:string,field:import("./documentary").Fie
 
 // Only public records, anonymous even when the reader is an administrator.
 export type PublicBookRow={id:string;title:string;author:string;collection:string;edition:import("./books").Edition;incipit_ar?:string|null;incipit_transliteration?:string|null;first_arabic?:string|null;first_phonetic?:string|null};
-export async function fetchPublicBookIndex(bookId:string){
- const db=publicDb();
+export type PublicEditorialEntry={id:string;title:string;author:string;collection:string;poem:import("./editorial").CorpusPoem;edition?:import("./books").Edition};
+export async function fetchPublicBookIndex(bookId:string,db=publicDb()){
  const {sectionColumns,orderBookTexts}=await import("./library-structure");
  const rows:PublicBookRow[]=[];
  for(let offset=0;;offset+=200){

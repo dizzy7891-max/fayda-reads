@@ -289,3 +289,11 @@
  .compactList{padding:0 9px}
 }
 @media(min-width:1100px){.compactList{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}.compactTile:last-child{border-bottom:1px solid var(--line)}}
+
+/* Clear editorial provenance; color is supplementary to the explicit label. */
+.sourceLabel{display:inline-block!important;width:fit-content;max-width:100%;font-size:.72rem!important;line-height:1.4;font-weight:650;padding:3px 8px;border-radius:5px;margin-block:4px;color:#292d50;background:#e5e1f0}
+.sourceLabel[data-source=legacy]{background:#ebe0d3;color:#634638}
+.sourceLabel[data-source=community]{background:#dbe8ed;color:#264b5b}
+.moreHome{border:1px solid var(--fayda-line,#d5d0c9);border-radius:14px;padding:14px;margin-block:12px}
+.moreHome>summary{cursor:pointer;font-weight:650}
+.moreHome[open]>summary{margin-block-end:16px}

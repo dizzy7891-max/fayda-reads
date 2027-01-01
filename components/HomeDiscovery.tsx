@@ -18,7 +18,7 @@ function Rail({books,label,whole,headingLevel=3}:{books:RailCard[];label:string;
  const {tr}=useInterfaceLanguage();
  const ref=useRef<HTMLDivElement>(null);
  const mobile=useMobile();
- const move=(n:number)=>ref.current?.scrollBy({left:n*(ref.current.clientWidth*.8),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+ const move=(n:number)=>ref.current?.scrollBy({left:n*(getComputedStyle(ref.current).direction==="rtl"?-1:1)*(ref.current.clientWidth*.8),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
  return <div className={css.group}><div className={css.heading}>{headingLevel===2?<h2>{label}</h2>:<h3>{label}</h3>}{books.length>2&&<div className={css.nav}><button type="button" aria-label={label+" ←"} onClick={()=>move(-1)}><ChevronLeft size={17}/></button><button type="button" aria-label={label+" →"} onClick={()=>move(1)}><ChevronRight size={17}/></button></div>}</div>
  <div ref={ref} className={css.rail} role="region" tabIndex={0} aria-label={label}>{books.map(b=>{
   const chapter=isChapter(b),name=chapter?b.shortTitle:cardTitle(b),arabic=chapter?b.shortArabic:b.title_ar;
@@ -28,13 +28,13 @@ function Rail({books,label,whole,headingLevel=3}:{books:RailCard[];label:string;
 export function PopularList({rows}:{rows:PopularRow[]}){
  return <div className={css.list}>{rows.map(r=>{const w=editorialItem(r);return <Link key={r.id} href={w.href}><BookOpen size={21}/><div><strong dir="auto">{title(w)}</strong><small>{w.sub_collection||w.collection} · {r.reads} lecture{r.reads===1?"":"s"}</small></div><ChevronRight size={16}/></Link>})}</div>;
 }
-export default function HomeDiscovery({items}:{items:CatalogueItem[]}){
+export default function HomeDiscovery({items,initialBooks}:{items:CatalogueItem[];initialBooks?:BookCard[]}){
  const {tr}=useInterfaceLanguage();
  const mobile=useMobile();
  const [period,setPeriod]=useState<PopularPeriod>(30),[actualPeriod,setActualPeriod]=useState<PopularPeriod>(30),[legacy,setLegacy]=useState(false);
  const [popularStatus,setPopularStatus]=useState<"loading"|"ready"|"error">("loading");
- const [books,setBooks]=useState<BookCard[]|null>(null),[popular,setPopular]=useState<PopularRow[]>([]),[curated,setCurated]=useState<BookCard[]>([]),[personal,setPersonal]=useState<{work:CatalogueItem;reason:string}[]>([]);
- useEffect(()=>{if(!configured)return;let live=true;void(async()=>{try{const {getSupabase}=await import("../lib/supabase");const db=getSupabase();const [b,c]=await Promise.all([db.rpc("fayda_home_books_v10").range(0,999),db.rpc("fayda_curated_v10").limit(12)]);if(!live)return;if(!b.error)setBooks(b.data||[]);if(!c.error)setCurated(c.data||[]);}catch{/* keep catalogue fallback */}})();return()=>{live=false};},[]);
+ const [books,setBooks]=useState<BookCard[]|null>(initialBooks??null),[popular,setPopular]=useState<PopularRow[]>([]),[curated,setCurated]=useState<BookCard[]>([]),[personal,setPersonal]=useState<{work:CatalogueItem;reason:string}[]>([]);
+ useEffect(()=>{if(!configured)return;let live=true;void(async()=>{try{const {getSupabase}=await import("../lib/supabase");const db=getSupabase();const [b,c]=await Promise.all([initialBooks?Promise.resolve({data:initialBooks,error:null}):db.rpc("fayda_home_books_v10").range(0,999),db.rpc("fayda_curated_v10").limit(12)]);if(!live)return;if(!b.error)setBooks(b.data||[]);if(!c.error)setCurated(c.data||[]);}catch{/* keep catalogue fallback */}})();return()=>{live=false};},[]);
  useEffect(()=>{let live=true;const t=setTimeout(()=>{setPopularStatus("loading");setPopular([]);if(!configured){setPopularStatus("error");return;}void loadPopularPeriod(period,5).then(r=>{if(live){setPopular(r.rows);setActualPeriod(r.period);setLegacy(r.legacy);setPopularStatus("ready");}}).catch(()=>{if(live)setPopularStatus("error");});},0);return()=>{live=false;clearTimeout(t);};},[period]);
  useEffect(()=>{if(!configured||!mobile.ready||mobile.dataSaver||readLocal<boolean>("fayda_v8_recommend",false)!==true)return;let live=true;void(async()=>{try{const f=readLocal<string[]>("fayda_v2_favorites",[]),r=Object.keys(readLocal<Record<string,unknown>>(storageKeys.progress,{})),i=readLocal<string[]>("fayda_v8_interests",[]);if(!Array.isArray(f)||!Array.isArray(i)||!(f.length||r.length||i.length))return;const {getSupabase}=await import("../lib/supabase");const result=await loadCatalogue(getSupabase(),60);if(live)setPersonal(recommendCatalogue(result.items,f,r,i,5).filter(x=>x.score>1));}catch{}})();return()=>{live=false};},[mobile.ready,mobile.dataSaver]);
  const base=useMemo(()=>books??fallbackBooks(items),[books,items]);

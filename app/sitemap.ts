@@ -1,6 +1,6 @@
 import type {MetadataRoute} from "next";
 import {siteUrl} from "../lib/site-url";
-export default function sitemap():MetadataRoute.Sitemap{
- // Public landing pages only: no private routes, no unverified individual titles.
- return ["/","/bibliotheque-patrimoine","/catalogue","/patrimoine","/recherche","/explorer","/audio","/communaute","/apprendre","/intelligence","/aide"].map(path=>({url:siteUrl()+path}));
+import {publicIndexPaths} from "../lib/public-server";
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{
+ return [...new Set(["/","/bibliotheque-patrimoine","/catalogue","/recherche","/explorer","/audio","/communaute","/apprendre","/aide",...await publicIndexPaths()])].map(path=>({url:siteUrl()+path}));
 }

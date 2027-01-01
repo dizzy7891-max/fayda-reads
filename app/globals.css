@@ -80,3 +80,9 @@ body:has([data-fayda-reader][data-theme=night]) #fayda-safe-top{background:#191D
  --fayda-cover-0:#272D50;--fayda-cover-1:#754A43;--fayda-cover-2:#374B68;--fayda-cover-3:#55506B;
  --fayda-cover-4:#50364F;--fayda-cover-5:#424A60;--fayda-cover-6:#304F60;--fayda-cover-7:#6B5349;
 }
+
+/* Interface direction is independent of the text's language. */
+html[dir=rtl] :is(.lucide-arrow-left,.lucide-arrow-right,.lucide-chevron-left,.lucide-chevron-right){transform:scaleX(-1)}
+html[dir=rtl] :is(input[type=search],textarea){text-align:start}
+html[dir=rtl] [lang=ar]{letter-spacing:normal}
+html[dir=rtl] [lang=ar-Latn]{direction:ltr;unicode-bidi:isolate}
