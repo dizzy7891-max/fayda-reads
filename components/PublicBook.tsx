@@ -30,6 +30,7 @@ const quantity=(n:number)=>n+" texte"+(n===1?"":"s");
 export default function PublicBook({id,initialSection=""}:{id:string;initialSection?:string}){
  const [sections,setSections]=useState<LibrarySection[]>([]),[placements,setPlacements]=useState<Placement[]>([]);
  const [rows,setRows]=useState<Row[]>([]),[error,setError]=useState(""),[loading,setLoading]=useState(true);
+ const [attempt,setAttempt]=useState(0);
  const [resume,setResume]=useState<{id:string;passageId:string;title:string}|null>(null);
  const [query,setQuery]=useState(""),[path,setPath]=useState<string[]>([]),[all,setAll]=useState(false);
  useEffect(()=>{let active=true;void(async()=>{
@@ -46,7 +47,7 @@ export default function PublicBook({id,initialSection=""}:{id:string;initialSect
    setResume(last?{id:last.id,passageId:positions["editorial:"+last.id].passageId,title:editorialTitle(last.title)}:null);
   }catch(e){if(active)setError(e instanceof Error?e.message:"Ouvrage indisponible.");}
   finally{if(active)setLoading(false);}
- })();return()=>{active=false;};},[id,initialSection]);
+ })();return()=>{active=false;};},[id,initialSection,attempt]);
  useEffect(()=>{if(!loading&&initialSection&&!error&&rows.length){const frame=requestAnimationFrame(()=>document.getElementById("sommaire")?.scrollIntoView({block:"start"}));return()=>cancelAnimationFrame(frame);}},[loading,initialSection,error,rows.length]);
  const book=rows[0];
  const {shown,groups,allGroups,counts,titles}=useMemo(()=>bookContents(rows,sections,placements,query,""),[rows,sections,placements,query]);
@@ -57,7 +58,7 @@ export default function PublicBook({id,initialSection=""}:{id:string;initialSect
  const author=book?editorialDisplay(book.title,book.author).author||book.author:"";
  return <main className={styles.root}>
   <header className={styles.header}><Link href="/" className={styles.brand}><span className="fayda-mark" aria-hidden="true"/>FaydaReads</Link><Link href="/bibliotheque-patrimoine" className={styles.back}><ArrowLeft size={17}/> Patrimoine</Link></header>
-  {loading?<p role="status">Chargement…</p>:error?<p role="alert" className={styles.error}>{error}</p>:!book?<p>Aucun texte publié dans cet ouvrage.</p>:<>
+  {loading?<p role="status">Chargement…</p>:error?<div><p role="alert" className={styles.error}>{error}</p><button type="button" className={styles.secondary} onClick={()=>{setError("");setLoading(true);setAttempt(n=>n+1);}}>Réessayer</button></div>:!book?<p>Aucun texte publié dans cet ouvrage.</p>:<>
    <section className={styles.hero} aria-labelledby="book-title">
     <BookCover key={book.edition.cover_url||id} title={title} arabic={arabic} author={author} url={book.edition.cover_url} tone={brandCover("editorial",undefined,id)}/>
     <div className={styles.info}>
