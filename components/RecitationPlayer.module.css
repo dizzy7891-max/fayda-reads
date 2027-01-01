@@ -1,0 +1,17 @@
+.studio{display:grid;gap:12px;min-width:0}
+.heading{display:flex;align-items:center;gap:10px}
+.heading h3{margin:0;font-size:1.05rem}
+.heading small{display:block;color:var(--muted);margin-top:3px}
+.badge{display:grid;place-items:center;background:var(--accent);color:var(--ink);width:42px;height:42px;border-radius:12px;flex:none}
+.studio audio{margin:0;width:100%;max-width:100%}
+.transport{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:6px}
+.time{font-size:.8rem;color:var(--muted);text-align:center;margin:0;font-variant-numeric:tabular-nums}
+.fields,.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fields label,.studio label{min-width:0}
+.fields select,.studio select{width:100%;min-width:0}
+.current{background:var(--accent);padding:12px;border-radius:10px;border-inline-start:3px solid #A66D4D}
+.current small{color:var(--muted);font-size:.8rem}
+.current p{font-size:1.15rem;margin:8px 0;white-space:pre-wrap}
+.current p[lang=ar]{font-family:var(--font-amiri),serif;font-size:clamp(1.55rem,5vw,2rem);line-height:1.9}
+.session{display:grid;gap:8px;background:var(--accent);padding:10px;border-radius:10px;font-size:.85rem}
+@media(max-width:360px){.studio{padding:10px}.transport button{padding:8px 5px;gap:3px}.actions button{font-size:12px}}

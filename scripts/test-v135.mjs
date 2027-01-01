@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import ts from "typescript";
+const enc=s=>"data:text/javascript;base64,"+Buffer.from(s).toString("base64");
+const compile=async(name,deps={})=>{let s=ts.transpileModule(await readFile(new URL("../lib/"+name+".ts",import.meta.url),"utf8"),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;for(const [from,to] of Object.entries(deps))s=s.replaceAll(JSON.stringify("./"+from),JSON.stringify(to));return enc(s);};
+const m=await import(await compile("recitation-session",{"recitation-range":await compile("recitation-range")}));
+const cues=[{verse_id:"a",start:0,end:1},{verse_id:"b",start:1.5,end:2.5}],ids=["a","b"];
+let x=m.createAudioSession(cues,ids,0,1,3,true);
+assert.deepEqual(x.segments,[{start:0,end:1},{start:1.5,end:2.5}]);
+const rows=[];while(x){rows.push([x.index,x.round]);x=m.nextAudioSegment(x);}
+assert.deepEqual(rows,[[0,1],[0,2],[0,3],[1,1],[1,2],[1,3]]);
+x=m.createAudioSession(cues,ids,0,1,2,false);assert.deepEqual(x.segments,[{start:0,end:2.5}]);assert.equal(m.nextAudioSegment(x).round,2);assert.equal(m.nextAudioSegment(m.nextAudioSegment(x)),null);
+assert.equal(m.createAudioSession(cues.slice(0,1),ids,0,1,3,true),null);
+assert.equal(m.createAudioSession(cues,ids,1,0,3,true),null);
+assert.equal(m.createAudioSession(cues,ids,0,1,100,true),null);
+assert.deepEqual(m.cleanAudioPrefs({speed:99,repeat:-1,sync:"false"}),m.defaultAudioPrefs);
+assert.deepEqual(m.cleanAudioPrefs({speed:.65,repeat:5,sync:false}),{speed:.65,repeat:5,sync:false});
+assert.equal(m.seekAudioTime(3,-10,20),0);assert.equal(m.seekAudioTime(19,10,20),20);assert.equal(m.seekAudioTime(2,10,NaN),12);assert.equal(m.seekAudioTime(NaN,10,20),0);
+assert.equal(m.createAudioSession([{verse_id:"a",start:0,end:2},{verse_id:"b",start:1,end:3}],ids,0,1,3,true),null);
+console.log("V13.5 : 15 contrôles des séries, répétitions, minutages, préférences et sauts réussis.");
