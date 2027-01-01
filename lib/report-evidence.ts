@@ -4,7 +4,7 @@ export async function compressEvidence(file:File):Promise<Blob>{
  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10_000_000)throw new Error("Choisis une image JPEG, PNG ou WebP de 10 Mo maximum.");
  const url=URL.createObjectURL(file);
  try{
-  const img=new Image();img.src=url;await img.decode();
+  const img=new Image();img.src=url;try{await img.decode();}catch{throw new Error("Photo illisible.");}
   if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>60_000_000)throw new Error("Image trop grande.");
   const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
   if(!ctx)throw new Error("Compression indisponible.");

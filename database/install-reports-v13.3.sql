@@ -37,7 +37,7 @@ end $$;
 revoke all on function public.fayda_event_seen_guard_v133() from public,anon,authenticated;
 drop trigger if exists event_seen_guard_v133 on public.fayda_report_events_v133;
 create trigger event_seen_guard_v133 before update on public.fayda_report_events_v133 for each row execute function public.fayda_event_seen_guard_v133();
-
+-- A restricted trigger writes the events atomically with existing guarded report transitions.
 create or replace function public.fayda_report_event_v133() returns trigger language plpgsql security definer set search_path='' as $$
 begin
  if tg_op='INSERT' then
@@ -53,7 +53,7 @@ end $$;
 revoke all on function public.fayda_report_event_v133() from public,anon,authenticated;
 drop trigger if exists report_event_v133 on public.fayda_heritage_reports_v132;
 create trigger report_event_v133 after insert or update of status on public.fayda_heritage_reports_v132 for each row execute function public.fayda_report_event_v133();
-
+-- Existing events remain visible in history, without flooding notifications.
 insert into public.fayda_report_events_v133(report_id,kind,actor_id,occurred_at,read_at)
  select id,'submitted',reporter_id,created_at,now() from public.fayda_heritage_reports_v132 on conflict do nothing;
 insert into public.fayda_report_events_v133(report_id,kind,note,actor_id,occurred_at,read_at)
@@ -61,7 +61,7 @@ insert into public.fayda_report_events_v133(report_id,kind,note,actor_id,occurre
 insert into public.fayda_report_events_v133(report_id,kind,note,actor_id,occurred_at,read_at)
  select id,status,decision_note,decided_by,decided_at,now() from public.fayda_heritage_reports_v132 where status in ('accepted','rejected') and decided_at is not null on conflict do nothing;
 
-
+-- Private photographic evidence. Never expose via public URL. One JPEG per report.
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('fayda-report-evidence-v133','fayda-report-evidence-v133',false,800000,array['image/jpeg'])
 on conflict(id) do nothing;
@@ -81,7 +81,7 @@ create policy evidence_select_v133 on storage.objects for select to authenticate
  bucket_id='fayda-report-evidence-v133' and exists(select 1 from public.fayda_heritage_reports_v132 r where storage.objects.name=r.id::text||'.jpg'));
 create policy evidence_insert_v133 on storage.objects for insert to authenticated with check (
  bucket_id='fayda-report-evidence-v133' and (select public.fayda_can_participate()) and exists(select 1 from public.fayda_heritage_reports_v132 r where storage.objects.name=r.id::text||'.jpg' and r.reporter_id=(select auth.uid()) and r.status='pending'));
-
+-- Restrictive guards also protect against unrelated permissive storage policies.
 create policy evidence_select_guard_v133 on storage.objects as restrictive for select to authenticated using (
  bucket_id<>'fayda-report-evidence-v133' or exists(select 1 from public.fayda_heritage_reports_v132 r where storage.objects.name=r.id::text||'.jpg'));
 create policy evidence_insert_guard_v133 on storage.objects as restrictive for insert to authenticated with check (

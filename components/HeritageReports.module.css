@@ -19,3 +19,8 @@
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.root a,.queue a,.dialog a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .snapshot{padding:10px;background:var(--fayda-ivory);border-radius:9px}.snapshot p[lang=ar]{font-family:var(--font-amiri),serif;font-size:1.3rem;line-height:1.8}
 .timeline{display:grid;gap:10px;margin-top:12px;min-width:0}.event{border-inline-start:3px solid var(--fayda-copper);padding:10px 12px;display:grid;gap:5px;overflow-wrap:anywhere}.event small{color:var(--fayda-muted)}.evidence{display:block;width:100%;max-width:650px;height:auto;border-radius:8px;background:var(--fayda-ivory)}.form input[type=file]{font-size:14px;max-width:100%}
+.dialog{box-sizing:border-box;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px)}
+.dialogInner,.form,.form label,.card,.snapshot,.root{min-width:0}
+.dialogInner{overflow-wrap:anywhere}
+.dialog :is(input,textarea,select):focus-visible,.root :is(button,a):focus-visible,.queue :is(button,a):focus-visible{outline:2px solid var(--fayda-copper);outline-offset:2px}
+@media(max-width:360px){.dialogInner{padding:14px}.card{padding:12px}.snapshot{padding:8px}.root{padding-inline:10px}}
