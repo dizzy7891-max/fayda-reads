@@ -25,7 +25,7 @@ async function imageFile(file:File){
   if(!width||!height||width*height>100_000_000)throw Error("Dimensions de la photo trop importantes.");
   const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;
   const context=canvas.getContext("2d");if(!context)throw Error("Conversion de l’image indisponible.");
-  const side=Math.min(width,height);context.fillStyle="#F7F5EE";context.fillRect(0,0,512,512);context.drawImage(source,(width-side)/2,(height-side)/2,side,side,0,0,512,512);
+  const side=Math.min(width,height);context.fillStyle="#F1ECE4";context.fillRect(0,0,512,512);context.drawImage(source,(width-side)/2,(height-side)/2,side,side,0,0,512,512);
   for(const type of ["image/webp","image/jpeg"]){for(const quality of [.82,.65,.45]){const blob=await new Promise<Blob|null>(r=>canvas.toBlob(r,type,quality));if(blob&&blob.type===type&&blob.size<=512*1024)return blob;}}
   throw Error("Compression impossible à 512 Ko. Essaie une autre photo.");
  }finally{bitmap?.close();if(url)URL.revokeObjectURL(url);}

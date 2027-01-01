@@ -1,6 +1,6 @@
 import type {Source} from "./catalogue";
 const explicitStyles=["forest","sand","ink","olive"] as const;
-export const palette={forest:"#23563F",deep:"#173F32",gold:"#DCC38B",ivory:"#F7F5EE",sage:"#E6EDE4",ink:"#23342B"} as const;
+export const palette={forest:"#272D50",deep:"#20243F",gold:"#DDA781",ivory:"#F1ECE4",sage:"#E5E2EE",ink:"#272D50"} as const;
 export function brandCover(source:Source,style:unknown,stableId:string){
  const explicit=explicitStyles.findIndex(v=>v===style);if(explicit>=0&&source!=="legacy")return explicit;
  let hash=2166136261;

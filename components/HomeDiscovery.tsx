@@ -10,6 +10,7 @@ import {readLocal,storageKeys} from "../lib/reading";
 import {editorialDisplay} from "../lib/editorial-display";
 import {configured} from "../lib/supabase-config";
 import {canExpand,chapterCards,homeShelves,isChapter,railHref,type RailCard,type ChapterCard} from "../lib/home-chapters";
+import {brandCover} from "../lib/brand";
 import CoverArt from "./CoverArt";
 import css from "./HomeDiscovery.module.css";
 
@@ -21,7 +22,7 @@ function Rail({books,label,whole}:{books:RailCard[];label:string;whole?:BookCard
  return <div className={css.group}><div className={css.heading}><h3>{label}</h3>{books.length>2&&<div className={css.nav}><button type="button" aria-label={label+" ←"} onClick={()=>move(-1)}><ChevronLeft size={17}/></button><button type="button" aria-label={label+" →"} onClick={()=>move(1)}><ChevronRight size={17}/></button></div>}</div>
  <div ref={ref} className={css.rail} role="region" tabIndex={0} aria-label={label}>{books.map(b=>{
   const chapter=isChapter(b),name=chapter?b.shortTitle:cardTitle(b),arabic=chapter?b.shortArabic:b.title_ar;
-  return <Link className={css.card} key={(chapter?"chapter":b.kind)+":"+b.id} href={railHref(b)} aria-label={chapter?b.title:undefined} title={chapter?b.title:undefined}><div className={css.cover}><CoverArt url={b.cover_url||undefined} enabled={mobile.ready&&!mobile.dataSaver}/>{arabic&&<span className={css.ar} lang="ar" dir="rtl">{editorialDisplay(arabic).arabic||arabic}</span>}{(!arabic||arabic!==name)&&<strong dir="auto">{name}</strong>}</div><span className={css.name} dir="auto">{name}</span>{chapter?<small className={css.meta}>{b.text_count} {tr(b.text_count===1?"texte":"textes",b.text_count===1?"text":"texts","نص")}</small>:b.kind==="text"&&editorialDisplay(b.title).excerpt&&<small className={css.meta}>Extrait</small>}</Link>
+  return <Link className={css.card} key={(chapter?"chapter":b.kind)+":"+b.id} href={railHref(b)} aria-label={chapter?b.title:undefined} title={chapter?b.title:undefined}><div className={css.cover} data-tone={brandCover("editorial",undefined,b.id)}><CoverArt url={b.cover_url||undefined} enabled={mobile.ready&&!mobile.dataSaver}/>{arabic&&<span className={css.ar} lang="ar" dir="rtl">{editorialDisplay(arabic).arabic||arabic}</span>}{(!arabic||arabic!==name)&&<strong dir="auto">{name}</strong>}</div><span className={css.name} dir="auto">{name}</span>{chapter?<small className={css.meta}>{b.text_count} {tr(b.text_count===1?"texte":"textes",b.text_count===1?"text":"texts","نص")}</small>:b.kind==="text"&&editorialDisplay(b.title).excerpt&&<small className={css.meta}>Extrait</small>}</Link>
  })}</div>{whole&&<Link className={css.whole} href={railHref(whole)}>{label==="Al-Jamiu"?tr("Voir tout Al-Jamiu","View all Al-Jamiu","عرض الجامع كاملاً"):tr("Voir tout l’ouvrage","View the entire book","عرض الكتاب كاملاً")} <ChevronRight size={15}/></Link>}</div>;
 }
 export function PopularList({rows}:{rows:PopularRow[]}){

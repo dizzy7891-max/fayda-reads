@@ -1,4 +1,5 @@
 "use client";
+import {brandCover} from "../lib/brand";
 import {editorialTitle,editorialDisplay} from "../lib/editorial-display";
 import {useEffect,useMemo,useState} from "react";
 import Link from "./SmartLink";
@@ -13,11 +14,11 @@ import {bookContents} from "../lib/book-contents";
 import {fetchPublicBookIndex,type PublicBookRow as Row} from "../lib/public-reading";
 import {readLocal,storageKeys,type Position} from "../lib/reading";
 
-function BookCover({title,arabic,author,url}:{title:string;arabic?:string;author:string;url?:string}){
+function BookCover({title,arabic,author,url,tone}:{title:string;arabic?:string;author:string;url?:string;tone:number}){
  const mobile=useMobile();
  const [failed,setFailed]=useState(false);
  const safe=safeHttps(url);
- return <div className={styles.cover} aria-hidden="true">
+ return <div className={styles.cover} data-tone={tone} aria-hidden="true">
   {arabic&&<span lang="ar" dir="rtl" className={styles.coverArabic}>{arabic}</span>}
   {title!==arabic&&<span dir="auto" className={styles.coverTitle}>{title}</span>}
   <span className={styles.coverAuthor}>{author}</span>
@@ -58,7 +59,7 @@ export default function PublicBook({id,initialSection=""}:{id:string;initialSect
   <header className={styles.header}><Link href="/" className={styles.brand}><span className="fayda-mark" aria-hidden="true"/>FaydaReads</Link><Link href="/bibliotheque-patrimoine" className={styles.back}><ArrowLeft size={17}/> Patrimoine</Link></header>
   {loading?<p role="status">Chargement…</p>:error?<p role="alert" className={styles.error}>{error}</p>:!book?<p>Aucun texte publié dans cet ouvrage.</p>:<>
    <section className={styles.hero} aria-labelledby="book-title">
-    <BookCover key={book.edition.cover_url||id} title={title} arabic={arabic} author={author} url={book.edition.cover_url}/>
+    <BookCover key={book.edition.cover_url||id} title={title} arabic={arabic} author={author} url={book.edition.cover_url} tone={brandCover("editorial",undefined,id)}/>
     <div className={styles.info}>
      <p className={styles.collection}>{book.collection}</p>
      <h1 id="book-title" dir="auto">{title}</h1>

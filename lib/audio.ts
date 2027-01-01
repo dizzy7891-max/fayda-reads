@@ -2,7 +2,7 @@ function safeHttps(value:string){try{const u=new URL(value);return u.protocol===
 export const audioBucket="fayda-audio-v41";
 export const maxAudioBytes=25*1024*1024;
 export const audioCategories=["Zikr","Qasida","Invocation","Conférence","Autre"] as const;
-export const audioColors={forest:"#23563F",sand:"#795737",ink:"#254658",olive:"#50583D"} as const;
+export const audioColors={forest:"#272D50",sand:"#754A43",ink:"#374B68",olive:"#55506B"} as const;
 export type AudioCategory=typeof audioCategories[number];
 export type Track={id:string;title:string;title_ar:string;reciter:string;category:AudioCategory;description:string;cover_style:keyof typeof audioColors;cover_url:string;heritage_id:string|null;status:"draft"|"published";rights_confirmed:boolean;download_allowed:boolean;created_at:string;updated_at:string};
 export type TrackFields=Pick<Track,"title"|"title_ar"|"reciter"|"category"|"description"|"cover_style"|"cover_url"|"heritage_id"|"rights_confirmed"|"download_allowed">;

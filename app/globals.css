@@ -30,9 +30,9 @@ body {
 
 /* FaydaReads — shared design tokens, RC2. */
 :root{
- --fayda-forest:#23563F;--fayda-deep:#173F32;--fayda-gold:#DCC38B;
- --fayda-ivory:#F7F5EE;--fayda-sage:#E6EDE4;--fayda-ink:#23342B;
- --fayda-muted:#596A60;--fayda-surface:#FFFEFA;--fayda-line:#DADFD4;
+ --fayda-forest:#272D50;--fayda-deep:#20243F;--fayda-gold:#DDA781;
+ --fayda-ivory:#F1ECE4;--fayda-sage:#E5E2EE;--fayda-ink:#272D50;
+ --fayda-muted:#575E78;--fayda-surface:#FFFCF8;--fayda-line:#D8D3CE;
  --fayda-serif:var(--font-lora),Georgia,serif;
  --fayda-sans:var(--font-inter),system-ui,sans-serif;
  --fayda-radius:14px;
@@ -42,16 +42,16 @@ body {
 @theme inline{--font-sans:var(--font-inter),system-ui,sans-serif}
 body{background:var(--fayda-ivory);color:var(--fayda-ink);font-family:var(--fayda-sans)}
 .fayda-mark{display:block!important;background:transparent url("/brand/mark.svg") center/contain no-repeat!important;flex-shrink:0}
-:focus-visible{outline:2px solid #936E35;outline-offset:3px}
-body:has([data-fayda-reader][data-theme=night]){background:#111E19;color:#F5F0DE;color-scheme:dark}
-main:has([data-fayda-reader][data-theme=night]){background:#111E19!important;color:#F5F0DE!important}
+:focus-visible{outline:2px solid #8D573D;outline-offset:3px}
+body:has([data-fayda-reader][data-theme=night]){background:#191D33;color:#F4EDE6;color-scheme:dark}
+main:has([data-fayda-reader][data-theme=night]){background:#191D33!important;color:#F4EDE6!important}
 main:has([data-fayda-reader][data-theme=night]) > header,
 main:has([data-fayda-reader][data-theme=night]) > header a,
 main:has([data-fayda-reader][data-theme=night]) > a,
-main:has([data-fayda-reader][data-theme=night]) > div:first-child > a{color:#DCE9DD!important;border-color:#405348}
-main:has([data-fayda-reader][data-theme=night]) > section:not([data-fayda-reader]){background:#20312A;color:#F5F0DE;border-color:#405348}
+main:has([data-fayda-reader][data-theme=night]) > div:first-child > a{color:#DCE9DD!important;border-color:#4B526E}
+main:has([data-fayda-reader][data-theme=night]) > section:not([data-fayda-reader]){background:#252B45;color:#F4EDE6;border-color:#4B526E}
 /* Night reading: keep the return link readable when it has a filled surface. */
-main:has([data-fayda-reader][data-theme=night]) > a{background:#20312A!important;color:#F5F0DE!important;border-color:#405348!important}
+main:has([data-fayda-reader][data-theme=night]) > a{background:#252B45!important;color:#F4EDE6!important;border-color:#4B526E!important}
 @media(max-width:700px){
  main:has([data-fayda-reader]){padding-bottom:calc(85px + env(safe-area-inset-bottom,0px))}
 }
@@ -71,4 +71,12 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
 /* Keep iOS safe area outside scrollable text; fallback for exposed insets. */
 html{background:var(--fayda-ivory)}
 #fayda-safe-top{position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--fayda-ivory);z-index:2147483647;pointer-events:none}
-body:has([data-fayda-reader][data-theme=night]) #fayda-safe-top{background:#111E19}
+body:has([data-fayda-reader][data-theme=night]) #fayda-safe-top{background:#191D33}
+
+/* V11 — Transmission. Semantic aliases preserve legacy components. */
+:root{
+ --fayda-indigo:#272D50;--fayda-copper:#DDA781;--fayda-parchment:#F1ECE4;--fayda-slate:#6E789B;
+ --fayda-forest:var(--fayda-indigo);--fayda-gold:var(--fayda-copper);--fayda-ivory:var(--fayda-parchment);
+ --fayda-cover-0:#272D50;--fayda-cover-1:#754A43;--fayda-cover-2:#374B68;--fayda-cover-3:#55506B;
+ --fayda-cover-4:#50364F;--fayda-cover-5:#424A60;--fayda-cover-6:#304F60;--fayda-cover-7:#6B5349;
+}

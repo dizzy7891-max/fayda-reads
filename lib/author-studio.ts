@@ -1,4 +1,4 @@
-export const coverOptions=[["auto","Automatique"],["forest","Vert forêt"],["sand","Terre et or"],["ink","Bleu nuit"],["olive","Olivier"]] as const;
+export const coverOptions=[["auto","Automatique"],["forest","Indigo"],["sand","Cuivre"],["ink","Bleu nuit"],["olive","Ardoise"]] as const;
 export type CoverStyle=typeof coverOptions[number][0];
 export function coverIndex(value:unknown,fallback=0){const i=coverOptions.findIndex(([key])=>key===value);return i>0?i-1:Math.abs(fallback)%4;}
 export function wordCount(value:string){return value.trim().split(/\s+/u).filter(Boolean).length;}
